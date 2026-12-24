@@ -1,10 +1,396 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <title>طیبات</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طیبات | دفترچه مرغداری</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="icon" href="icon-512.png">
+<style>
+  :root{
+    --bg:#f5f7f6; --card:#ffffff; --ink:#16211f; --muted:#66786f;
+    --line:#e2e8e5; --brand:#0f766e; --ok:#0d9488; --warn:#b45309; --bad:#be123c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:Tahoma,"Segoe UI",Vazirmatn,system-ui,sans-serif;
+    font-size:15px;line-height:1.9;padding-bottom:40px;
+  }
+  header{
+    background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;
+    padding:16px 16px 14px;text-align:center;
+  }
+  header h1{margin:0;font-size:20px;letter-spacing:.3px}
+  header p{margin:2px 0 0;font-size:12.5px;opacity:.85}
+  main{max-width:560px;margin:0 auto;padding:12px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(18,40,34,.04);
+  }
+  .card h2{margin:0 0 10px;font-size:15px;color:var(--brand)}
+  label{display:block;margin:0 0 9px;font-size:13px;color:var(--muted)}
+  input{
+    display:block;width:100%;margin-top:3px;padding:10px 11px;font:inherit;font-size:15px;
+    border:1px solid var(--line);border-radius:10px;background:#fbfcfc;color:var(--ink);
+  }
+  input:focus{outline:2px solid #99f6e4;border-color:var(--brand)}
+  button,.filebtn{
+    display:block;width:100%;margin-top:4px;padding:11px;font:inherit;font-size:15px;font-weight:700;
+    border:0;border-radius:10px;background:var(--brand);color:#fff;cursor:pointer;
+  }
+  button:active{transform:scale(.99)}
+  .ghost{background:#e7f3f1;color:#0b5f58;font-size:13.5px;font-weight:600}
+  .danger{background:#fdeaee;color:#9f1239;font-size:13px;font-weight:600;margin-top:8px}
+  .row{display:flex;gap:8px;margin-top:8px}
+  .row>*{flex:1;margin-top:0}
+  .filebtn{text-align:center}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stat{background:#f8fbfa;border:1px solid var(--line);border-radius:11px;padding:9px 10px}
+  .stat b{display:block;font-size:19px;line-height:1.5;font-variant-numeric:tabular-nums}
+  .stat span{font-size:11.5px;color:var(--muted)}
+  .stat.good b{color:var(--ok)} .stat.warn b{color:var(--warn)} .stat.bad b{color:var(--bad)}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:380px}
+  th,td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+  th{color:var(--muted);font-weight:600;font-size:11.5px}
+  td button{width:auto;margin:0;padding:2px 8px;font-size:12px;background:#fdeaee;color:#9f1239}
+  .hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+  .empty{text-align:center;color:var(--muted);font-size:13px;padding:12px 0}
+  #toast{
+    position:fixed;left:50%;bottom:18px;transform:translate(-50%,80px);opacity:0;
+    background:#16211f;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;
+    transition:.25s;max-width:90vw;text-align:center;pointer-events:none;z-index:9
+  }
+  #toast.show{transform:translate(-50%,0);opacity:1}
+</style>
 </head>
 <body>
-  <h1>سلام! این برنامه من است 🐔</h1>
+
+<header>
+  <h1>🐔 طیبات</h1>
+  <p id="today">دفترچه روزانه مرغداری</p>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>۱. گله را معرفی کن (فقط یک‌بار)</h2>
+    <label>نام سالن
+      <input id="fName" placeholder="مثلا سالن ۱" autocomplete="off">
+    </label>
+    <label>تعداد جوجه
+      <input id="fBirds" type="number" inputmode="numeric" min="0" placeholder="مثلا 5000">
+    </label>
+    <label>تاریخ جوجه‌ریزی
+      <input id="fStart" type="date">
+    </label>
+    <button id="saveFarm">ذخیره</button>
+    <p class="hint" id="farmState">هنوز ذخیره نشده.</p>
+  </section>
+
+  <section class="card">
+    <h2>وضعیت امروز</h2>
+    <div class="stats">
+      <div class="stat"><b id="sAge">—</b><span>سن گله (روز)</span></div>
+      <div class="stat"><b id="sAlive">—</b><span>تعداد زنده</span></div>
+      <div class="stat"><b id="sMort">—</b><span>تلفات کل / درصد</span></div>
+      <div class="stat"><b id="sFeed">—</b><span>دان خورده (کیلو)</span></div>
+      <div class="stat" id="boxW"><b id="sW">—</b><span>وزن میانگین (گرم)</span></div>
+      <div class="stat" id="boxFcr"><b id="sFcr">—</b><span>ضریب تبدیل FCR</span></div>
+    </div>
+    <p class="hint" id="verdict"></p>
+  </section>
+
+  <section class="card">
+    <h2>۲. هر روز فقط این‌ها را بنویس</h2>
+    <form id="dayForm">
+      <label>تاریخ
+        <input id="dDate" type="date" required>
+      </label>
+      <label>تلفات امروز (قطعه)
+        <input id="dMort" type="number" inputmode="numeric" min="0" value="0">
+      </label>
+      <label>دان امروز (کیلوگرم)
+        <input id="dFeed" type="number" inputmode="decimal" min="0" step="0.1" value="0">
+      </label>
+      <label>وزن میانگین (گرم) — اگر وزن نکردی، خالی بگذار
+        <input id="dW" type="number" inputmode="numeric" min="0" placeholder="مثلا 780">
+      </label>
+      <button type="submit">ثبت</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>۳. دفترچه</h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>تاریخ</th><th>سن</th><th>تلفات</th><th>دان</th><th>وزن</th><th></th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="empty">هنوز چیزی ثبت نشده.</p>
+    <div class="row">
+      <button id="expJson" class="ghost">پشتیبان JSON</button>
+      <button id="expCsv" class="ghost">خروجی CSV</button>
+    </div>
+    <label class="filebtn ghost" style="margin-top:8px">بازگردانی از پشتیبان
+      <input id="impJson" type="file" accept=".json,application/json" hidden>
+    </label>
+    <button id="wipe" class="danger">پاک کردن همه اطلاعات</button>
+  </section>
+
+</main>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+var KEY = "teyebat";
+/* استاندارد تقریبی وزن جوجه گوشتی راس 308 (گرم) بر حسب سن */
+var STD = { 7:185, 14:465, 21:900, 28:1450, 35:2100, 42:2800 };
+
+var $ = function (id) { return document.getElementById(id); };
+var db = { farm: { name: "", birds: 0, start: "" }, days: [] };
+
+/* ---------- خواندن و ذخیره ---------- */
+function load() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) return;
+    var o = JSON.parse(raw);
+    if (o && o.farm) db.farm = { name: o.farm.name || "", birds: +o.farm.birds || 0, start: o.farm.start || "" };
+    if (o && Array.isArray(o.days)) db.days = o.days;
+  } catch (e) { /* حافظه در دسترس نیست */ }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(db)); }
+  catch (e) { toast("⚠️ ذخیره نشد. از دکمه «پشتیبان JSON» استفاده کن."); }
+}
+
+/* ---------- کمکی ---------- */
+function toast(msg) {
+  var t = $("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function () { t.classList.remove("show"); }, 2600);
+}
+function todayISO() {
+  var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+  return d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+}
+function faDate(iso) {
+  if (!iso) return "—";
+  var p = iso.split("-");
+  try {
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("fa-IR",
+      { year: "numeric", month: "2-digit", day: "2-digit" });
+  } catch (e) { return iso; }
+}
+function nf(n, d) {
+  d = (d === undefined) ? 0 : d;
+  var v = Number(n) || 0;
+  try { return v.toLocaleString("fa-IR", { maximumFractionDigits: d }); }
+  catch (e) { return String(Math.round(v)); }
+}
+function diffDays(a, b) {
+  var A = new Date(a + "T00:00:00"), B = new Date(b + "T00:00:00");
+  return Math.round((B - A) / 86400000);
+}
+function ageNow() {
+  if (!db.farm.start) return 0;
+  return Math.max(0, diffDays(db.farm.start, todayISO()));
+}
+function standard(age) {
+  var keys = Object.keys(STD).map(Number).sort(function (a, b) { return a - b; });
+  var v = 0;
+  keys.forEach(function (k) { if (age >= k) v = STD[k]; });
+  return v;
+}
+function totals() {
+  var mort = 0, feed = 0, i, d;
+  for (i = 0; i < db.days.length; i++) {
+    d = db.days[i];
+    mort += +d.mort || 0;
+    feed += +d.feed || 0;
+  }
+  var birds = +db.farm.birds || 0;
+  var alive = Math.max(0, birds - mort);
+  var wRow = null;
+  for (i = 0; i < db.days.length; i++) {
+    d = db.days[i];
+    if ((+d.w || 0) > 0 && (!wRow || d.date > wRow.date)) wRow = d;
+  }
+  var avgW = wRow ? +wRow.w : 0;
+  var fcr = (feed > 0 && alive > 0 && avgW > 0) ? feed / ((alive * avgW) / 1000) : 0;
+  var age = ageNow();
+  var std = standard(age);
+  return {
+    mort: mort, feed: feed, birds: birds, alive: alive, avgW: avgW, fcr: fcr,
+    age: age, std: std,
+    mortPct: birds ? (mort / birds) * 100 : 0,
+    pct: std ? (avgW / std) * 100 : 0
+  };
+}
+
+/* ---------- نمایش ---------- */
+function render() {
+  var t = totals();
+
+  $("sAge").textContent = db.farm.start ? nf(t.age) : "—";
+  $("sAlive").textContent = t.birds ? nf(t.alive) : "—";
+  $("sMort").textContent = t.birds ? nf(t.mort) + " / " + nf(t.mortPct, 1) + "٪" : "—";
+  $("sFeed").textContent = t.feed ? nf(t.feed, 1) : "—";
+  $("sW").textContent = t.avgW ? nf(t.avgW) : "—";
+  $("sFcr").textContent = t.fcr ? nf(t.fcr, 2) : "—";
+
+  $("boxW").className = "stat";
+  $("boxFcr").className = "stat";
+  $("verdict").textContent = "";
+
+  if (t.avgW && t.std) {
+    var p = t.pct;
+    var cls = p >= 95 ? "good" : (p >= 90 ? "warn" : "bad");
+    $("boxW").className = "stat " + cls;
+    if (p >= 95) $("verdict").textContent = "✅ وزن گله " + nf(p, 0) + "٪ استاندارد است. خوب پیش می‌روی.";
+    else if (p >= 90) $("verdict").textContent = "⚠️ وزن گله " + nf(p, 0) + "٪ استاندارد است. کمی عقب است، مدیریت دان و دما را چک کن.";
+    else $("verdict").textContent = "🚨 وزن گله فقط " + nf(p, 0) + "٪ استاندارد است. عقب‌ماندگی جدی — سریع با دامپزشک تماس بگیر.";
+  } else if (db.farm.start && t.age > 0 && !t.avgW) {
+    $("verdict").textContent = "برای مقایسه با استاندارد، وزن میانگین را ثبت کن.";
+  }
+
+  if (t.fcr) {
+    $("boxFcr").className = "stat " + (t.fcr <= 1.7 ? "good" : (t.fcr <= 2.0 ? "warn" : "bad"));
+  }
+
+  var rows = db.days.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  var html = "";
+  rows.forEach(function (d) {
+    var age = db.farm.start ? diffDays(db.farm.start, d.date) : "";
+    html += "<tr><td>" + faDate(d.date) + "</td>" +
+      "<td>" + (age === "" ? "—" : nf(age)) + "</td>" +
+      "<td>" + nf(d.mort) + "</td>" +
+      "<td>" + nf(d.feed, 1) + "</td>" +
+      "<td>" + (d.w ? nf(d.w) : "—") + "</td>" +
+      "<td><button data-del=\"" + d.date + "\">حذف</button></td></tr>";
+  });
+  $("tbody").innerHTML = html;
+  $("empty").style.display = rows.length ? "none" : "block";
+  $("farmState").textContent = db.farm.start
+    ? "ذخیره شد: " + (db.farm.name || "بدون نام") + " — " + nf(db.farm.birds) + " قطعه — شروع " + faDate(db.farm.start)
+    : "هنوز ذخیره نشده.";
+}
+
+/* ---------- رویدادها ---------- */
+$("saveFarm").onclick = function () {
+  var birds = +$("fBirds").value || 0;
+  var start = $("fStart").value;
+  if (!birds) { toast("تعداد جوجه را بنویس."); return; }
+  if (!start) { toast("تاریخ جوجه‌ریزی را انتخاب کن."); return; }
+  db.farm = { name: $("fName").value.trim(), birds: birds, start: start };
+  save(); render(); toast("✅ گله ذخیره شد.");
+};
+
+$("dayForm").onsubmit = function (ev) {
+  ev.preventDefault();
+  var date = $("dDate").value;
+  if (!date) { toast("تاریخ را انتخاب کن."); return; }
+  var row = {
+    date: date,
+    mort: +$("dMort").value || 0,
+    feed: +$("dFeed").value || 0,
+    w: +$("dW").value || 0
+  };
+  var idx = -1, i;
+  for (i = 0; i < db.days.length; i++) if (db.days[i].date === date) idx = i;
+  if (idx > -1) { db.days[idx] = row; toast("این تاریخ بود، به‌روز شد."); }
+  else { db.days.push(row); toast("✅ ثبت شد."); }
+  save(); render();
+  $("dMort").value = 0; $("dFeed").value = 0; $("dW").value = "";
+};
+
+$("tbody").onclick = function (ev) {
+  var b = ev.target.closest("button[data-del]");
+  if (!b) return;
+  var date = b.getAttribute("data-del");
+  if (!confirm("ثبت " + faDate(date) + " حذف شود؟")) return;
+  db.days = db.days.filter(function (d) { return d.date !== date; });
+  save(); render(); toast("حذف شد.");
+};
+
+function download(text, name, type) {
+  try {
+    var blob = new Blob([text], { type: (type || "text/plain") + ";charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    toast("دانلود شد: " + name);
+  } catch (e) { toast("دانلود نشد. از «پشتیبان به کلیپ‌بورد» استفاده کن."); }
+}
+
+$("expJson").onclick = function () {
+  download(JSON.stringify(db, null, 2), "teyebat-backup-" + todayISO() + ".json", "application/json");
+};
+$("expCsv").onclick = function () {
+  var rows = db.days.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  var csv = "\uFEFF" + "تاریخ,سن,تلفات,دان(کیلو),وزن(گرم)\n";
+  rows.forEach(function (d) {
+    var age = db.farm.start ? diffDays(db.farm.start, d.date) : "";
+    csv += [d.date, age, d.mort, d.feed, d.w || ""].join(",") + "\n";
+  });
+  download(csv, "teyebat-" + todayISO() + ".csv", "text/csv");
+};
+$("impJson").onchange = function (ev) {
+  var f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function () {
+    try {
+      var o = JSON.parse(String(r.result));
+      if (!o || !o.farm || !Array.isArray(o.days)) throw new Error("bad");
+      if (!confirm("اطلاعات فعلی با فایل پشتیبان جایگزین شود؟")) return;
+      db = { farm: o.farm, days: o.days };
+      save(); init(true); render(); toast("✅ بازگردانی شد.");
+    } catch (e) { toast("فایل معتبر نیست."); }
+  };
+  r.readAsText(f);
+  ev.target.value = "";
+};
+$("wipe").onclick = function () {
+  if (!confirm("همه اطلاعات پاک شود؟ این کار برگشت ندارد.")) return;
+  if (!confirm("مطمئنی؟ اول پشتیبان بگیر!")) return;
+  db = { farm: { name: "", birds: 0, start: "" }, days: [] };
+  save(); init(true); render(); toast("پاک شد.");
+};
+
+/* ---------- شروع ---------- */
+function init(force) {
+  if (force || !$("fName").value) $("fName").value = db.farm.name || "";
+  if (force || !$("fBirds").value) $("fBirds").value = db.farm.birds || "";
+  if (force || !$("fStart").value) $("fStart").value = db.farm.start || "";
+  if (force || !$("dDate").value) $("dDate").value = todayISO();
+  try {
+    $("today").textContent = new Date().toLocaleDateString("fa-IR",
+      { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  } catch (e) { $("today").textContent = todayISO(); }
+}
+
+load();
+init(true);
+render();
+
+/* ثبت سرویس‌ورکر برای کار آفلاین */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () { /* در پیش‌نمایش محلی کار نمی‌کند */ });
+  });
+}
+</script>
 </body>
 </html>
