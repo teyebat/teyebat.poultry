@@ -93,7 +93,7 @@
     backdrop-filter:blur(8px);
   }
   nav button{
-    flex:1;background:none;color:var(--muted);font-size:10.5px;font-weight:600;padding:5px 2px;
+    flex:1;background:none;color:var(--muted);font-size:9.5px;font-weight:600;padding:5px 2px;white-space:nowrap;
     display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px;
   }
   nav button i{font-style:normal;font-size:18px;line-height:1.2}
@@ -165,6 +165,15 @@
         <h2>دان و تلفات ۱۰ روز اخیر</h2>
         <div id="chartF"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= امروز من ================= -->
+  <section class="tab" id="tab-today">
+    <div class="card">
+      <h2>امروز من <span class="tag" id="prioTag">—</span></h2>
+      <p class="sub">اولویت‌های امروز همهٔ فارم‌ها در یک فهرست: کجا ثبت نشده، کجا تلفات بالا رفته، کجا دان رو به اتمام است.</p>
+      <div id="prioList"></div>
     </div>
   </section>
 
@@ -266,9 +275,10 @@
     <div class="card">
       <h2>سالن‌ها</h2>
       <div id="houseList"></div>
-      <div class="grid2" style="margin-top:8px">
+      <div class="grid3" style="margin-top:8px">
         <label>نام سالن<input id="hName" placeholder="سالن ۱"></label>
         <label>ظرفیت<input id="hCap" type="number" min="0" inputmode="numeric" placeholder="5000"></label>
+        <label>فارم<select id="hFarm"></select></label>
       </div>
       <button class="btn-ghost btn-sm" id="btnAddHouse">+ افزودن سالن</button>
     </div>
@@ -360,6 +370,43 @@
     <div class="card">
       <h2>علت تلفات — تفکیک</h2>
       <div id="causeTable"></div>
+    </div>
+  </section>
+
+  <!-- ================= فارم ================= -->
+  <section class="tab" id="tab-farm">
+    <div class="card">
+      <h2>فارم‌ها <span class="tag" id="farmTag">—</span></h2>
+      <p class="sub">هر فارم: قرارداد، سررسید اجاره (هشدار ۳۰ روزه) و اینکه هر تجهیز مال مالک است یا تو.</p>
+      <div id="farmList"></div>
+      <div class="grid2" style="margin-top:8px">
+        <label>نام فارم<input id="fmName" placeholder="فارم مرکزی"></label>
+        <label>پایان اجاره<input id="fmLease" readonly placeholder="تاریخ قرارداد"></label>
+      </div>
+      <label>مالکیت تجهیزات و تعهد تعمیرات<textarea id="fmNote" rows="2" placeholder="مثلاً: تهویه و سوله مال مالک؛ تعهد تعمیر بخاری با مستأجر تا پایان قرارداد"></textarea></label>
+      <button class="btn-ghost btn-sm" id="btnAddFarm">+ ثبت فارم</button>
+    </div>
+    <div class="card">
+      <h2>سالن‌های فارم انتخاب‌شده</h2>
+      <select id="fFarmSel"></select>
+      <div id="fHouseList" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>مجوزهای هر دوره <span class="tag" id="permitTag">—</span></h2>
+      <p class="sub">کد سماصط، کد بازارگاه و گواهی حمل — دورهٔ بدون مدرک علامت‌دار می‌شود.</p>
+      <select id="pCycleSel"></select>
+      <div class="grid2" style="margin-top:8px">
+        <label>کد سماصط<input id="pSma" placeholder="کد پروانه بهره‌برداری"></label>
+        <label>کد بازارگاه<input id="pMkt" placeholder="کد معامله"></label>
+      </div>
+      <label>گواهی حمل<input id="pCert" placeholder="شماره گواهی حمل"></label>
+      <button class="btn-ghost btn-sm" id="btnSavePermit">ذخیرهٔ مجوز</button>
+      <div id="permitList" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>گزارش بانکی (برای وام)</h2>
+      <p class="sub">خلاصهٔ عملکرد و مالی همهٔ دوره‌ها — دکمهٔ چاپ، PDF می‌شود.</p>
+      <button class="btn-dark btn-sm" id="btnBank">ساخت گزارش و چاپ</button>
     </div>
   </section>
 
@@ -511,6 +558,23 @@
       <h2>مقایسهٔ دوره‌ها</h2>
       <div class="scroll" id="cycleCompare"></div>
     </div>
+    <div class="card">
+      <h2>سهم شریک <span class="tag" id="shareTag">—</span></h2>
+      <p class="sub">تقسیم هزینه و درآمد دورهٔ انتخاب‌شده بین شریک‌ها — جمع سهم‌ها دقیقاً برابر کل، بدون اختلاف ریالی.</p>
+      <div id="shareList"></div>
+      <div class="grid2" style="margin-top:8px">
+        <label>نام شریک<input id="shName" placeholder="علی"></label>
+        <label>سهم ٪<input id="shPct" type="number" min="1" max="100" inputmode="numeric" placeholder="50"></label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnAddShare">+ افزودن شریک</button>
+    </div>
+    <div class="card" id="bankCard">
+      <h2>گزارش بانکی</h2>
+      <div id="bankRep"></div>
+      <div class="row noprint">
+        <button class="btn-dark" id="btnBankPrint">چاپ / PDF گزارش بانکی</button>
+      </div>
+    </div>
   </section>
 
   <!-- ================= بیشتر ================= -->
@@ -556,8 +620,10 @@
 
 <nav>
   <button data-tab="home" class="on"><i>🏠</i>خانه</button>
+  <button data-tab="today"><i>📋</i>امروز من</button>
   <button data-tab="log"><i>✍️</i>ثبت</button>
   <button data-tab="flock"><i>🐔</i>گله</button>
+  <button data-tab="farm"><i>🏡</i>فارم</button>
   <button data-tab="money"><i>💰</i>پول</button>
   <button data-tab="report"><i>📊</i>گزارش</button>
   <button data-tab="more"><i>⚙️</i>بیشتر</button>
@@ -840,7 +906,7 @@ function calc(cid) {
     saleKg: saleKg, saleAmount: saleAmount, received: received,
     balance: saleAmount - received,
     profit: saleAmount - totalCost,
-    stock: stock, daysLeft: daysLeft,
+    stock: stock, daysLeft: daysLeft, dailyFeed: dailyFeed,
     lastDate: logs.length ? logs[logs.length - 1].date : null
   };
 }
@@ -1350,6 +1416,10 @@ function renderFlock() {
   hs.innerHTML = S.house.length
     ? S.house.map(function (h) { return "<option value=\"" + h.id + "\">" + h.name + "</option>"; }).join("")
     : "<option value=\"\">اول سالن بساز</option>";
+  var hf = $("hFarm");
+  hf.innerHTML = S.farm.length
+    ? S.farm.map(function (f) { return "<option value=\"" + f.id + "\">" + f.name + "</option>"; }).join("")
+    : "<option value=\"\">— ساخته می‌شود —</option>";
 
   /* واکسن */
   if (ACTIVE) {
@@ -1612,6 +1682,19 @@ function renderReport() {
       "<td>" + (c.costPerKg ? fa(c.costPerKg) : "—") + "</td></tr>";
   }).join("");
   $("cycleCompare").innerHTML = "<table>" + head + body + "</table>";
+
+  /* فاز ۳: سهم شریک */
+  var ps3 = partnerShares(ACTIVE);
+  $("shareTag").textContent = ps3.rows.length ? fa(ps3.totalPct, 0) + "٪ تقسیم‌شده" : "—";
+  $("shareList").innerHTML = ps3.rows.length ? ps3.rows.map(function (r, ix) {
+    return "<div class=\"item\"><div class=\"t\"><b>" + r.partner + " — " + fa(r.pct, 0) + "٪</b>" +
+      "<button class=\"x\" data-del-share=\"" + ix + "\">حذف</button></div>" +
+      "<div class=\"d\">سهم هزینه " + fa(r.cost) + " · سهم درآمد " + fa(r.rev) +
+      " · <b>سود " + fa(r.profit) + "</b> تومان</div></div>";
+  }).join("") : "<p class=\"empty\">شریکی ثبت نشده.</p>";
+
+  /* فاز ۳: گزارش بانکی */
+  renderBank();
 }
 
 /* ---------------- رندر: بیشتر ---------------- */
@@ -1630,6 +1713,214 @@ function renderMore() {
 function renderAll() {
   renderCycleSelect();
   renderHome(); renderLog(); renderFlock(); renderMoney(); renderReport(); renderMore();
+  renderToday(); renderFarm();
+}
+
+/* ---------------- فاز ۳: دفتر مرکزی ---------------- */
+function farmOfHouse(hid) {
+  var i, h = null;
+  for (i = 0; i < S.house.length; i++) if (S.house[i].id === hid) h = S.house[i];
+  if (!h) return null;
+  if (h.farmId) {
+    for (i = 0; i < S.farm.length; i++) if (S.farm[i].id === h.farmId) return S.farm[i];
+  }
+  return S.farm.length ? S.farm[0] : null;
+}
+function farmOfCycle(cid) {
+  var cy = cycleOf(cid);
+  return cy ? farmOfHouse(cy.houseId) : null;
+}
+function leaseDays(f) {
+  if (!f || !f.leaseEnd) return null;
+  return diffDays(todayISO(), f.leaseEnd);
+}
+function permitOf(cid) {
+  var ps = arr("permit"), i;
+  for (i = 0; i < ps.length; i++) if (ps[i].cycleId === cid) return ps[i];
+  return null;
+}
+function permitMissing(cid) {
+  var p = permitOf(cid);
+  return !p || !p.smasetCode || !p.certTransport;
+}
+function priorities() {
+  var out = [];
+  var open = cyclesSorted().filter(function (cy) { return cy.status !== "closed"; });
+  open.forEach(function (cy) {
+    var f = farmOfCycle(cy.id);
+    var tag = (f ? f.name : "بدون فارم") + " / " + houseName(cy.houseId);
+    var c = calc(cy.id);
+    var logs = logsOf(cy.id);
+    var last = logs.length ? logs[logs.length - 1] : null;
+    if (!last || last.date !== todayISO()) {
+      out.push({ lv: "warn", t: "📝 " + tag + ": امروز ثبت نشده." });
+    } else if (+last.mort > 0) {
+      var base = c.alive + (+last.mort);
+      if (base > 0 && (+last.mort) / base * 100 >= 0.5) {
+        out.push({ lv: "bad", t: "🔴 " + tag + ": تلفات امروز " + fa(last.mort) + " قطعه (" + fa((+last.mort) / base * 100, 1) + "٪ زنده‌ها) — فوری پیگیری کن." });
+      }
+    }
+    var br = batchReport(cy.id);
+    if (br.length && c.dailyFeed > 0 && c.daysLeft < 1.5) {
+      out.push({ lv: "bad", t: "🌾 " + tag + ": دان رو به اتمام — حدود " + fa(Math.max(0, c.daysLeft), 1) + " روز مانده." });
+    } else if (br.length && c.dailyFeed > 0 && c.daysLeft < 3) {
+      out.push({ lv: "warn", t: "🌾 " + tag + ": دان کم است — حدود " + fa(c.daysLeft, 1) + " روز مانده." });
+    }
+    if (permitMissing(cy.id)) {
+      out.push({ lv: "warn", t: "📄 " + tag + ": مجوز سماصط یا گواهی حمل ثبت نشده." });
+    }
+  });
+  S.farm.forEach(function (f) {
+    var d = leaseDays(f);
+    if (d !== null && d <= 30) {
+      out.push({ lv: d < 0 ? "bad" : "warn", t: "🏠 " + f.name + (d < 0
+        ? ": اجاره تمام شده (" + faDate(f.leaseEnd) + ") — قرارداد را تمدید کن."
+        : ": " + fa(d) + " روز تا پایان اجاره (" + faDate(f.leaseEnd) + ").") });
+    }
+  });
+  return out;
+}
+function partnerShares(cid) {
+  var cy = cycleOf(cid);
+  if (!cy) return { rows: [], totalPct: 0, totalCost: 0, totalRev: 0, totalProfit: 0 };
+  var c = calc(cid);
+  var shares = Array.isArray(cy.share) ? cy.share.filter(function (s) { return s.partner && +s.pct > 0; }) : [];
+  var totalPct = shares.reduce(function (a, s) { return a + (+s.pct || 0); }, 0);
+  var costAlloc = shares.map(function (s) { return Math.round(c.totalCost * (+s.pct || 0) / 100); });
+  var revAlloc = shares.map(function (s) { return Math.round(c.saleAmount * (+s.pct || 0) / 100); });
+  if (shares.length) {
+    var tCost = Math.round(c.totalCost * totalPct / 100), tRev = Math.round(c.saleAmount * totalPct / 100);
+    var sCost = costAlloc.reduce(function (a, b) { return a + b; }, 0);
+    var sRev = revAlloc.reduce(function (a, b) { return a + b; }, 0);
+    costAlloc[shares.length - 1] += tCost - sCost;
+    revAlloc[shares.length - 1] += tRev - sRev;
+  }
+  var rows = shares.map(function (s, ix) {
+    return { partner: s.partner, pct: +s.pct || 0, cost: costAlloc[ix], rev: revAlloc[ix], profit: revAlloc[ix] - costAlloc[ix] };
+  });
+  return { rows: rows, totalPct: totalPct, totalCost: c.totalCost, totalRev: c.saleAmount, totalProfit: c.saleAmount - c.totalCost };
+}
+function bankReport() {
+  var cs = cyclesSorted();
+  var rows = cs.map(function (cy) {
+    var c = calc(cy.id);
+    return {
+      start: cy.start, farm: (farmOfCycle(cy.id) || {}).name || "—", house: houseName(cy.houseId),
+      birds: c.birds, mortPct: c.mortPct, fcr: c.fcr, saleKg: c.saleKg,
+      revenue: c.saleAmount, cost: c.totalCost, profit: c.saleAmount - c.totalCost, status: cy.status
+    };
+  });
+  return {
+    rows: rows,
+    totals: {
+      n: rows.length,
+      birds: rows.reduce(function (a, r) { return a + r.birds; }, 0),
+      saleKg: rows.reduce(function (a, r) { return a + r.saleKg; }, 0),
+      revenue: rows.reduce(function (a, r) { return a + r.revenue; }, 0),
+      cost: rows.reduce(function (a, r) { return a + r.cost; }, 0),
+      profit: rows.reduce(function (a, r) { return a + r.profit; }, 0)
+    }
+  };
+}
+function renderBank() {
+  var b = bankReport();
+  if (!b.rows.length) { $("bankRep").innerHTML = "<p class=\"empty\">هنوز دوره‌ای برای گزارش نیست.</p>"; return; }
+  var head = "<tr><th>شروع</th><th>فارم / سالن</th><th>جوجه</th><th>تلفات٪</th><th>FCR</th><th>فروش کیلو</th><th>درآمد</th><th>هزینه</th><th>سود</th></tr>";
+  var body = b.rows.map(function (r) {
+    return "<tr><td>" + faDate(r.start) + "</td><td>" + r.farm + " · " + r.house + "</td><td>" + fa(r.birds) +
+      "</td><td>" + fa(r.mortPct, 1) + "</td><td>" + (r.fcr ? fa(r.fcr, 2) : "—") + "</td><td>" + fa(r.saleKg, 1) +
+      "</td><td>" + fa(r.revenue) + "</td><td>" + fa(r.cost) + "</td><td>" + fa(r.profit) + "</td></tr>";
+  }).join("");
+  var t = b.totals;
+  var foot = "<tr><th colspan=\"4\">جمع " + fa(t.n) + " دوره</th><th>—</th><th>" + fa(t.saleKg, 1) +
+    "</th><th>" + fa(t.revenue) + "</th><th>" + fa(t.cost) + "</th><th>" + fa(t.profit) + "</th></tr>";
+  $("bankRep").innerHTML = "<p class=\"sub\">تاریخ گزارش: " + faDate(todayISO()) + " — برای درخواست تسهیلات بانکی</p>" +
+    "<div class=\"scroll\"><table>" + head + body + foot + "</table></div>";
+}
+function renderToday() {
+  var pr = priorities();
+  $("prioTag").textContent = pr.length ? fa(pr.length) + " مورد" : "✅ رو به راه";
+  $("prioList").innerHTML = pr.length ? pr.map(function (a) {
+    return "<div class=\"al " + a.lv + "\">" + a.t + "</div>";
+  }).join("") : "<p class=\"empty\">امروز موردی برای پیگیری نیست ✅</p>";
+}
+function renderFarm() {
+  $("farmTag").textContent = fa(S.farm.length) + " فارم";
+  $("farmList").innerHTML = S.farm.length ? S.farm.map(function (f) {
+    var d = leaseDays(f);
+    var leaseTxt = !f.leaseEnd ? "قرارداد ثبت نشده"
+      : d < 0 ? "🔴 اجاره تمام شد — " + faDate(f.leaseEnd)
+      : d <= 30 ? "⚠️ " + fa(d) + " روز تا پایان اجاره (" + faDate(f.leaseEnd) + ")"
+      : "✅ " + fa(d) + " روز مانده (" + faDate(f.leaseEnd) + ")";
+    return "<div class=\"item\"><div class=\"t\"><b>" + f.name + "</b>" +
+      "<button class=\"x\" data-del-farm=\"" + f.id + "\">حذف</button></div>" +
+      "<div class=\"d\">" + leaseTxt + "</div>" +
+      (f.ownerNote ? "<div class=\"d\">📝 " + f.ownerNote + "</div>" : "") + "</div>";
+  }).join("") : "<p class=\"empty\">هنوز فارمی ثبت نشده.</p>";
+
+  var sel = $("fFarmSel"), keep = sel.value;
+  sel.innerHTML = S.farm.length
+    ? S.farm.map(function (f) { return "<option value=\"" + f.id + "\">" + f.name + "</option>"; }).join("")
+    : "<option value=\"\">فارمی نیست</option>";
+  if (keep) sel.value = keep;
+  if (!sel.value && S.farm.length) sel.value = S.farm[0].id;
+  var fid = sel.value;
+  var hss = S.house.filter(function (h) { return h.farmId === fid || (!h.farmId && fid === (S.farm[0] || {}).id); });
+  $("fHouseList").innerHTML = hss.length ? hss.map(function (h) {
+    var n = S.cycle.filter(function (c) { return c.houseId === h.id; }).length;
+    return "<div class=\"item\"><div class=\"t\"><b>" + h.name + "</b></div>" +
+      "<div class=\"d\">ظرفیت " + fa(h.cap) + " · " + fa(n) + " گله</div></div>";
+  }).join("") : "<p class=\"empty\">این فارم سالنی ندارد — سالن را در تب گله بساز.</p>";
+
+  var csel = $("pCycleSel"), ckeep = csel.value;
+  var cs = cyclesSorted();
+  csel.innerHTML = cs.length ? cs.map(function (cy) {
+    return "<option value=\"" + cy.id + "\">" + houseName(cy.houseId) + " — " + faDate(cy.start) +
+      (cy.status === "closed" ? " (بسته)" : "") + "</option>";
+  }).join("") : "<option value=\"\">دوره‌ای نیست</option>";
+  if (ckeep) csel.value = ckeep;
+  if (!csel.value && cs.length) csel.value = cs[0].id;
+  var pcount = 0;
+  $("permitList").innerHTML = cs.length ? cs.map(function (cy) {
+    var p = permitOf(cy.id);
+    var ok = p && p.smasetCode && p.certTransport;
+    if (ok) pcount++;
+    return "<div class=\"item\"><div class=\"t\"><b>" + houseName(cy.houseId) + " — " + faDate(cy.start) +
+      "</b><span>" + (ok ? "✅" : "⚠️") + "</span></div>" +
+      "<div class=\"d\">سماصط " + (p && p.smasetCode ? p.smasetCode : "—") +
+      " · بازارگاه " + (p && p.marketCode ? p.marketCode : "—") +
+      " · حمل " + (p && p.certTransport ? p.certTransport : "—") + "</div></div>";
+  }).join("") : "<p class=\"empty\">دوره‌ای نیست.</p>";
+  $("permitTag").textContent = cs.length ? fa(pcount) + " از " + fa(cs.length) + " کامل" : "—";
+}
+function enqueue(entity, op, payload) {
+  if (!Array.isArray(S.syncQueue)) S.syncQueue = [];
+  if (S.syncQueue.length > 500) S.syncQueue.splice(0, S.syncQueue.length - 500);
+  S.syncQueue.push({ id: uid("u"), entity: entity, op: op, payload: JSON.parse(JSON.stringify(payload)), ts: Date.now(), tries: 0 });
+}
+function flushQueue() {
+  /* سرور هنوز وصل نیست (بخش ۶) — داده محلی می‌ماند تا بک‌اند بیاید */
+  if (typeof SERVER_URL === "undefined" || !SERVER_URL) return { sent: 0, reason: "no-server" };
+  return { sent: 0, reason: "not-implemented" };
+}
+function syncApply(rec) {
+  if (!rec || !rec.id || !rec.entity || !rec.payload) return false;
+  if (!Array.isArray(S.audit)) S.audit = [];
+  var i;
+  for (i = 0; i < S.audit.length; i++) if (S.audit[i].syncId === rec.id) return false; /* idempotent */
+  var col = S[rec.entity];
+  if (Array.isArray(col)) {
+    if (rec.op === "delete") {
+      S[rec.entity] = col.filter(function (x) { return x.id !== rec.payload.id; });
+    } else {
+      var ix = -1, j;
+      for (j = 0; j < col.length; j++) if (col[j] && col[j].id === rec.payload.id) ix = j;
+      if (ix >= 0) col[ix] = rec.payload; else col.push(rec.payload);
+    }
+  }
+  S.audit.push({ id: uid("a"), ts: Date.now(), entity: rec.entity, entityId: rec.payload.id, action: rec.op, syncId: rec.id, by: "sync" });
+  save();
+  return true;
 }
 
 /* ---------------- عملیات ---------------- */
@@ -1641,6 +1932,7 @@ function upsertLog(cid, date, patch) {
     S.log.push(found);
   }
   Object.keys(patch).forEach(function (k) { found[k] = patch[k]; });
+  enqueue("log", "upsert", found);
   return found;
 }
 function saveDaily(normal) {
@@ -1701,7 +1993,7 @@ function bind() {
   });
   $("cycleSel").onchange = function () { ACTIVE = this.value; renderAll(); };
 
-  ["lDate", "wDate", "cStart", "mStart", "fDate", "kDate", "sDate", "hwDate", "gDate", "bDate", "nDate"].forEach(function (id) {
+  ["lDate", "wDate", "cStart", "mStart", "fDate", "kDate", "sDate", "hwDate", "gDate", "bDate", "nDate", "fmLease"].forEach(function (id) {
     var el = $(id);
     if (el) el.onclick = function () { openCal(el); };
   });
@@ -1724,7 +2016,9 @@ function bind() {
   $("btnAddHouse").onclick = function () {
     var name = $("hName").value.trim();
     if (!name) { toast("نام سالن را بنویس."); return; }
-    S.house.push({ id: uid("h"), name: name, cap: nv($("hCap")) });
+    if (!S.farm.length) S.farm.push({ id: uid("f"), name: "فارم مرکزی", leaseEnd: "", ownerNote: "" });
+    var hid2 = $("hFarm").value || S.farm[0].id;
+    S.house.push({ id: uid("h"), name: name, cap: nv($("hCap")), farmId: hid2 });
     $("hName").value = ""; $("hCap").value = "";
     save(); renderAll(); toast("✅ سالن اضافه شد.");
   };
@@ -1780,8 +2074,9 @@ function bind() {
     if (locked()) return;
     var kg = nv($("fKg")), price = nv($("fPrice"));
     if (!kg) { toast("مقدار دان را بنویس."); return; }
-    S.feed.push({ id: uid("f"), cycleId: ACTIVE, date: $("fDate").value || todayISO(), kg: kg, price: price,
-      batch: $("fBatch").value.trim(), planKg: nv($("fPlan")) });
+    var recF = { id: uid("f"), cycleId: ACTIVE, date: $("fDate").value || todayISO(), kg: kg, price: price,
+      batch: $("fBatch").value.trim(), planKg: nv($("fPlan")) };
+    S.feed.push(recF); enqueue("feed", "upsert", recF);
     $("fKg").value = ""; $("fPrice").value = ""; $("fBatch").value = ""; $("fPlan").value = "";
     save(); renderAll(); toast("✅ خرید دان ثبت شد.");
   };
@@ -1790,7 +2085,8 @@ function bind() {
     if (locked()) return;
     var t = $("kTitle").value.trim(), a = nv($("kAmount"));
     if (!t || !a) { toast("شرح و مبلغ را بنویس."); return; }
-    S.cost.push({ id: uid("k"), cycleId: ACTIVE, date: $("kDate").value || todayISO(), title: t, amount: a });
+    var recK = { id: uid("k"), cycleId: ACTIVE, date: $("kDate").value || todayISO(), title: t, amount: a };
+    S.cost.push(recK); enqueue("cost", "upsert", recK);
     $("kTitle").value = ""; $("kAmount").value = "";
     save(); renderAll(); toast("✅ هزینه ثبت شد.");
   };
@@ -1802,10 +2098,11 @@ function bind() {
     var farmKg = nv($("sFarmKg")), buyerKg = nv($("sBuyerKg")), price = nv($("sPrice"));
     var kg = buyerKg || farmKg;
     if (!kg) { toast("وزن فارم یا خریدار را بنویس."); return; }
-    S.sale.push({
+    var recS = {
       id: uid("s"), cycleId: ACTIVE, date: $("sDate").value || todayISO(),
       kg: kg, farmKg: farmKg, buyerKg: buyerKg, price: price, ded: nv($("sDed")), paid: nv($("sPaid"))
-    });
+    };
+    S.sale.push(recS); enqueue("sale", "upsert", recS);
     $("sFarmKg").value = ""; $("sBuyerKg").value = ""; $("sPrice").value = ""; $("sDed").value = ""; $("sPaid").value = "";
     save(); renderAll(); toast("✅ فروش ثبت شد.");
   };
@@ -1927,6 +2224,16 @@ function bind() {
     else if ((a = b.getAttribute("data-del-late"))) { if (locked()) return; S.lateCost = S.lateCost.filter(function (x) { return x.id !== a; }); save(); renderAll(); }
     else if ((a = b.getAttribute("data-del-shared"))) { S.sharedCost = S.sharedCost.filter(function (x) { return x.id !== a; }); save(); renderAll(); }
     else if ((a = b.getAttribute("data-del-formula"))) { S.feedFormula = S.feedFormula.filter(function (x) { return x.id !== a; }); save(); renderAll(); }
+    else if ((a = b.getAttribute("data-del-farm"))) {
+      if (!confirm("این فارم حذف شود؟ سالن‌ها و گله‌ها می‌مانند.")) return;
+      S.farm = S.farm.filter(function (x) { return x.id !== a; });
+      save(); renderAll();
+    }
+    else if ((a = b.getAttribute("data-del-share"))) {
+      if (!ACTIVE) return;
+      var cyD = cycleOf(ACTIVE);
+      if (cyD && Array.isArray(cyD.share)) { cyD.share.splice(+a, 1); save(); renderAll(); }
+    }
   });
 
   $("btnBestDay").onclick = function () {
@@ -1989,6 +2296,47 @@ function bind() {
     $("fmStage").value = "";
     save(); renderAll(); toast("✅ فرمول ثبت شد.");
   };
+  $("btnAddFarm").onclick = function () {
+    var name = $("fmName").value.trim();
+    if (!name) { toast("نام فارم را بنویس."); return; }
+    S.farm.push({ id: uid("f"), name: name, leaseEnd: $("fmLease").value || "", ownerNote: $("fmNote").value.trim() });
+    $("fmName").value = ""; $("fmLease").value = ""; $("fmNote").value = "";
+    save(); renderAll(); toast("✅ فارم ثبت شد.");
+  };
+  $("fFarmSel").onchange = function () { renderFarm(); };
+  $("pCycleSel").onchange = function () {
+    var p = permitOf(this.value);
+    $("pSma").value = p ? (p.smasetCode || "") : "";
+    $("pMkt").value = p ? (p.marketCode || "") : "";
+    $("pCert").value = p ? (p.certTransport || "") : "";
+  };
+  $("btnSavePermit").onclick = function () {
+    var cid = $("pCycleSel").value;
+    if (!cid) { toast("دوره‌ای انتخاب نشده."); return; }
+    var ps = arr("permit"), p = null, i;
+    for (i = 0; i < ps.length; i++) if (ps[i].cycleId === cid) p = ps[i];
+    if (!p) { p = { cycleId: cid }; ps.push(p); }
+    p.smasetCode = $("pSma").value.trim();
+    p.marketCode = $("pMkt").value.trim();
+    p.certTransport = $("pCert").value.trim();
+    enqueue("permit", "upsert", p);
+    $("pSma").value = ""; $("pMkt").value = ""; $("pCert").value = "";
+    save(); renderAll(); toast("✅ مجوز ثبت شد.");
+  };
+  $("btnAddShare").onclick = function () {
+    if (!ACTIVE) { toast("گله‌ای انتخاب نشده."); return; }
+    var name = $("shName").value.trim(), pct = nv($("shPct"));
+    if (!name || !pct) { toast("نام و درصد شریک را بنویس."); return; }
+    var cyS = cycleOf(ACTIVE);
+    if (!Array.isArray(cyS.share)) cyS.share = [];
+    var sumP = cyS.share.reduce(function (a, s) { return a + (+s.pct || 0); }, 0);
+    if (sumP + pct > 100.001) { toast("جمع سهم‌ها از ۱۰۰٪ بیشتر می‌شود — الان " + fa(sumP) + "٪ است."); return; }
+    cyS.share.push({ partner: name, pct: pct });
+    $("shName").value = ""; $("shPct").value = "";
+    save(); renderAll(); toast("✅ سهم شریک ثبت شد.");
+  };
+  $("btnBank").onclick = function () { renderBank(); go("report"); window.print(); };
+  $("btnBankPrint").onclick = function () { renderBank(); window.print(); };
   $("btnSaveSet").onclick = function () {
     S.settings.mortTh = nv($("setMort")) || 0.2;
     S.settings.feedPrice = nv($("setFeedPrice"));
@@ -2097,7 +2445,11 @@ window.__T = {
   tomorrowISO: tomorrowISO, weatherOn: weatherOn, lastGenTest: lastGenTest, activeWithdrawal: activeWithdrawal,
   nextKgCost: nextKgCost, scaleDiff: scaleDiff, batchReport: batchReport, sharedShares: sharedShares,
   birdDays: birdDays, formulaCost: formulaCost, matPrices: matPrices, avgBuyPrice: avgBuyPrice,
-  sharedAlloc: sharedAlloc, locked: locked, cycleOf: cycleOf
+  sharedAlloc: sharedAlloc, locked: locked, cycleOf: cycleOf,
+  priorities: priorities, partnerShares: partnerShares, bankReport: bankReport, renderBank: renderBank,
+  syncApply: syncApply, enqueue: enqueue, flushQueue: flushQueue,
+  permitOf: permitOf, permitMissing: permitMissing, leaseDays: leaseDays,
+  farmOfCycle: farmOfCycle, farmOfHouse: farmOfHouse, renderToday: renderToday, renderFarm: renderFarm
 };
 
 </script>
