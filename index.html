@@ -1,635 +1,2105 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>طیبات | دفترچه مرغداری</title>
-<meta name="theme-color" content="#0f766e">
-<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%D8%B7%DB%8C%D8%A8%D8%A7%D8%AA%20%E2%80%94%20%D8%AF%D9%81%D8%AA%D8%B1%DA%86%D9%87%20%D9%85%D8%B1%D8%BA%D8%AF%D8%A7%D8%B1%DB%8C%22%2C%22short_name%22%3A%22%D8%B7%DB%8C%D8%A8%D8%A7%D8%AA%22%2C%22lang%22%3A%22fa%22%2C%22dir%22%3A%22rtl%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f5f7f6%22%2C%22theme_color%22%3A%22%230f766e%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAMAAADDpiTIAAAAYFBMVEUPdm4RXln%2F%2F%2F8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACn%2FVrzAAAAIHRSTlP%2F%2F%2F8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOaMvrwAAAivSURBVHja7dsBduO2EkXBBrX%2FPef%2FnEni8ci2ZEkmul9hBSRunQZNynX5gVXWt9aPtBE%2BG0Jpn62gxM9GUOJnIyj1sw2U%2BtkGSv5sAqV%2BtoGSP5tAyZ9NoOTPJlDyZxMo%2BbMJlPzZBEr%2BbAKlf7aAkj%2BbQMmfTaD0zxZQ%2BmcLKPmzCZT%2B2QJK%2F2wBJX82gdI%2FW0Dpny2g9M8WUPpnCyj9swWU%2FNkESv9sAaV%2FtoDSP1tA6Z8tAAAA9E8WUPpnCyj9swWU%2FtkCSv9sAaV%2FtgAAANA%2FWUDpny2g9M8WAAAA%2BicLKP2zBZT%2B2QIAAED%2FZAEAAKB%2FsoDSP1sAAADonywAAAD0TxYAAAD6JwsAAAD9kwUAAID%2ByQIAAED%2FZAEAAKB%2FsgAAAIgDsD5euQCis0dSyAGwHlkpALTPUzAcwHr2AiA4%2FkgEbwGIn4hgHoD1UwuA5PpjDPwHQP1MA1MArPMWAMn12xvoD2DtsboDkD%2BVQGsAa68FQHL9rga6Ali7rp4A5M8l0BDA2n0BEJ2%2FGYFmAFaXBUB0%2FkYE%2Fg9A%2FmQCXQCsjguA6Pw9CLQAsBYBwQBW7wVAdP7tCewOYC0CggGsKWtnAPI7B%2FQnQH4E9CdAfwLkR0B%2FAvQnQH4E9CdAfwLkR0B%2FAvQnQH8C9CdAfgT0J0B%2FAvQnQH8C9CdAfwL0J0B%2FAvQnQH8C9CdAfwL0J0B%2FAvQnYN%2F%2Bx9tFQFb%2F49oiIATA8fECYHz%2F46tFwOT%2Bxy2LgKn9j1sXAdn9CZjY%2F7hvETAMwHF0EaD%2FDvnPJKD%2FHv0JSO9PwBAAx9FNgP575D%2BPgP679CcgvT8BrQEcR1cB%2Bm%2FTn4D0%2FgQEPwB4DDAAjAD9CUjvT0A7AMcxQID%2B%2B%2FQnAAAAovsTkN6fAAAAiO5PQBMAxzFJgP7hAJb%2B%2B%2FQnIPsAcAjEDwAjIH0AGAHhA8AISB8ARkD4ADAC0geAEZDenwAAAIjuTwAAAKT%2BCeAPAQPACIgfAEZA%2BgAwAsIHgBGQPgCMgPABYASkDwAjAAAAkk8AZ0D6ADACwgeAEZA%2BAIyA8AFgBAAAQPQJ4AwIHwBGAAAARJ8AzoDwAWAEAABA9AngDAgfAEYAAABEnwDOgPABYAQAAAAAAOT2JwAAAAAAAAAAQvsTAAAAAAAAAACh%2FQkAAAAAAAAAgAVAtoDQ%2FkYAAAAAAAAA6QAWANkCYvsbAQAAAAAAAGQDWABkCwAAgNT%2BzgAAAAAAAAAAACAWwAIgWwAAAAAAQI%2F%2Bvy7ZQ0AmgDcXDUAggN%2BuGoA4AO8uG4AwAH9cNwBRAK5cOAAAAJDyGuDqpXsRAAAAAAAAAACJz4CeAgEAAAAAUl8EehUIAADB34J8Dcr%2BGux7cPbvQfwiJPIXYS%2FpD0AfAC%2F5TSAAnQD41xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID9BaQDKAAAAAAAAAAAAAAAAAAAAAAA8CbIeyAAAHAGOAEAAAAAAAAAAAAAAAAAAADGCYgGUAAA4AxwAgAAAAAAeAjwCAAAAAAAAAAAAABAgP4AAAAAAAC8ZP26XQDOF3Bi%2FrcE9A8C8NsNAxB3Bry7YydAGIA%2FbhmAqDPgyi07AQAAIAXA1XsGIOch4DoAjwAxI2ATAAUAAAAAQEAogALgLAF73DEAW40AJ0D4GeAESAJwbPAaCICdBHgNmDYCjrM%2FBBQA%2B3wRPgAIBPDuN4EABAo48QfBBQAAAABAQCiAAmAvAQZA%2BAjQHwAAggXoDwAAAACQKkB%2FAADYQkAEgAJgMwEGQPgI0B8AAIIF6A8AAMEC9AcAgI0EzAZQAOwmwAAIHwH6Z48AAyB8BOifPQIMgPARoH%2F2CDAAwkeA%2FnsKGAmgANhOgAEQPgL0zx4BBkC2AP3DDwH9s0eAARA%2BAvTPHgEGQPgI0D9bgP7Zh4ADIHwE6J8tQP9sAfoDAECwAP2zBejfSUBvAAXAfgIMgGwB%2BmcL0D9bgP7ZHwV8AggfAfpnC9A%2FW4D%2B2QL0zxagf%2FafAv4AaC9gdcmf07%2BNAP2zBeifLUD%2FQQLW5vnz%2Bu8uQP9xAta%2B%2BTP7byxA%2F6EC1pb5c%2FufIGDtlz%2B5%2FxkCPjVwxuVUEbCHgXMupYqADRCcdhVlreQlf7YA8bMFSJ8tQPhoAqJnC5A8W4Dg2QLkzhYgdjQBobMFyJwtQORoAgJnC5A3W4C40QSEzRYga7YAUaMJbLvPFwKS%2B182BjCIQBUAwQR23uDdAZT%2B4QDaE9h8dxsAaE1g%2B71tAaD0DwfQlECHjf0fgB4CSv6X9O8DoBmBJnvaCkAjAm12tBmAJgQa7Wc7AA0ItNrNvwE0E1DyP7F%2FRwAbE%2Bi2kV0BbEqg3zb2BbCfgZZ7%2BAtAUwEl%2F%2BP9WwPYhkDX7esPYAcDjfduBIBzDfTeuH8BdBdwkoHum3YZBODnDQzYsWEAftLAjO16A2CKgJ9AMGanLjMBvBTBqF0aDOAlCMbt0G8ABgp4ooKRe3NJAPC4grnb8g7AZAHfcjB9Oy5xAG6ikLMJyQCsawAIiOwPAAAEJPcHAAACkvsDAAAByf0BAICA5P4AAEBAcn8AACAguT8AABCQ3P9PAARE9QcAAAKS%2BwMAAAHJ%2Fa8CICCn%2F3UABMT0BwAAApL7fwSAgJD%2BHwIgIKM%2FAAAQkNz%2FEwAEJPT%2FDAABAf0%2FBUDA%2FP6fAyBgfP8vABAwvT8AABCQ3P9LAATM7v81AAJG978BAAGT%2B98CAIG5%2BW8EQMDY%2FjcCIGBq%2F1sBEDC0%2F80ACJjZ%2F3YABIzsfwcABAbmvw8AAfP63weAgHH97wSAwLD89wMgYFb%2F%2BwEQMKr%2FNwAgMCj%2F9wAgMCb%2FdwEQMKX%2FdwEgMCP%2FAwAQmJD%2FIQAI9M%2F%2FIAAEuud%2FGAACvfM%2FAQACnfM%2FBQACffM%2FCQADTes%2FEQACLfM%2FEwAD%2Feo%2FGwADzeq%2FAAAEjeK%2FCgAETeK%2FEgAF%2B7d%2FPQAQ9g3%2Fz%2FoLss%2BRYctbkPAAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAMAAADDpiTIAAAAYFBMVEUPdm4RXln%2F%2F%2F8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACn%2FVrzAAAAIHRSTlP%2F%2F%2F8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOaMvrwAAAivSURBVHja7dsBduO2EkXBBrX%2FPef%2FnEni8ci2ZEkmul9hBSRunQZNynX5gVXWt9aPtBE%2BG0Jpn62gxM9GUOJnIyj1sw2U%2BtkGSv5sAqV%2BtoGSP5tAyZ9NoOTPJlDyZxMo%2BbMJlPzZBEr%2BbAKlf7aAkj%2BbQMmfTaD0zxZQ%2BmcLKPmzCZT%2B2QJK%2F2wBJX82gdI%2FW0Dpny2g9M8WUPpnCyj9swWU%2FNkESv9sAaV%2FtoDSP1tA6Z8tAAAA9E8WUPpnCyj9swWU%2FtkCSv9sAaV%2FtgAAANA%2FWUDpny2g9M8WAAAA%2BicLKP2zBZT%2B2QIAAED%2FZAEAAKB%2FsoDSP1sAAADonywAAAD0TxYAAAD6JwsAAAD9kwUAAID%2ByQIAAED%2FZAEAAKB%2FsgAAAIgDsD5euQCis0dSyAGwHlkpALTPUzAcwHr2AiA4%2FkgEbwGIn4hgHoD1UwuA5PpjDPwHQP1MA1MArPMWAMn12xvoD2DtsboDkD%2BVQGsAa68FQHL9rga6Ali7rp4A5M8l0BDA2n0BEJ2%2FGYFmAFaXBUB0%2FkYE%2Fg9A%2FmQCXQCsjguA6Pw9CLQAsBYBwQBW7wVAdP7tCewOYC0CggGsKWtnAPI7B%2FQnQH4E9CdAfwLkR0B%2FAvQnQH4E9CdAfwLkR0B%2FAvQnQH8C9CdAfgT0J0B%2FAvQnQH8C9CdAfwL0J0B%2FAvQnQH8C9CdAfwL0J0B%2FAvQnYN%2F%2Bx9tFQFb%2F49oiIATA8fECYHz%2F46tFwOT%2Bxy2LgKn9j1sXAdn9CZjY%2F7hvETAMwHF0EaD%2FDvnPJKD%2FHv0JSO9PwBAAx9FNgP575D%2BPgP679CcgvT8BrQEcR1cB%2Bm%2FTn4D0%2FgQEPwB4DDAAjAD9CUjvT0A7AMcxQID%2B%2B%2FQnAAAAovsTkN6fAAAAiO5PQBMAxzFJgP7hAJb%2B%2B%2FQnIPsAcAjEDwAjIH0AGAHhA8AISB8ARkD4ADAC0geAEZDenwAAAIjuTwAAAKT%2BCeAPAQPACIgfAEZA%2BgAwAsIHgBGQPgCMgPABYASkDwAjAAAAkk8AZ0D6ADACwgeAEZA%2BAIyA8AFgBAAAQPQJ4AwIHwBGAAAARJ8AzoDwAWAEAABA9AngDAgfAEYAAABEnwDOgPABYAQAAAAAAOT2JwAAAAAAAAAAQvsTAAAAAAAAAACh%2FQkAAAAAAAAAgAVAtoDQ%2FkYAAAAAAAAA6QAWANkCYvsbAQAAAAAAAGQDWABkCwAAgNT%2BzgAAAAAAAAAAACAWwAIgWwAAAAAAQI%2F%2Bvy7ZQ0AmgDcXDUAggN%2BuGoA4AO8uG4AwAH9cNwBRAK5cOAAAAJDyGuDqpXsRAAAAAAAAAACJz4CeAgEAAAAAUl8EehUIAADB34J8Dcr%2BGux7cPbvQfwiJPIXYS%2FpD0AfAC%2F5TSAAnQD41xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID9BaQDKAAAAAAAAAAAAAAAAAAAAAAA8CbIeyAAAHAGOAEAAAAAAAAAAAAAAAAAAADGCYgGUAAA4AxwAgAAAAAAeAjwCAAAAAAAAAAAAABAgP4AAAAAAAC8ZP26XQDOF3Bi%2FrcE9A8C8NsNAxB3Bry7YydAGIA%2FbhmAqDPgyi07AQAAIAXA1XsGIOch4DoAjwAxI2ATAAUAAAAAQEAogALgLAF73DEAW40AJ0D4GeAESAJwbPAaCICdBHgNmDYCjrM%2FBBQA%2B3wRPgAIBPDuN4EABAo48QfBBQAAAABAQCiAAmAvAQZA%2BAjQHwAAggXoDwAAAACQKkB%2FAADYQkAEgAJgMwEGQPgI0B8AAIIF6A8AAMEC9AcAgI0EzAZQAOwmwAAIHwH6Z48AAyB8BOifPQIMgPARoH%2F2CDAAwkeA%2FnsKGAmgANhOgAEQPgL0zx4BBkC2AP3DDwH9s0eAARA%2BAvTPHgEGQPgI0D9bgP7Zh4ADIHwE6J8tQP9sAfoDAECwAP2zBejfSUBvAAXAfgIMgGwB%2BmcL0D9bgP7ZHwV8AggfAfpnC9A%2FW4D%2B2QL0zxagf%2FafAv4AaC9gdcmf07%2BNAP2zBeifLUD%2FQQLW5vnz%2Bu8uQP9xAta%2B%2BTP7byxA%2F6EC1pb5c%2FufIGDtlz%2B5%2FxkCPjVwxuVUEbCHgXMupYqADRCcdhVlreQlf7YA8bMFSJ8tQPhoAqJnC5A8W4Dg2QLkzhYgdjQBobMFyJwtQORoAgJnC5A3W4C40QSEzRYga7YAUaMJbLvPFwKS%2B182BjCIQBUAwQR23uDdAZT%2B4QDaE9h8dxsAaE1g%2B71tAaD0DwfQlECHjf0fgB4CSv6X9O8DoBmBJnvaCkAjAm12tBmAJgQa7Wc7AA0ItNrNvwE0E1DyP7F%2FRwAbE%2Bi2kV0BbEqg3zb2BbCfgZZ7%2BAtAUwEl%2F%2BP9WwPYhkDX7esPYAcDjfduBIBzDfTeuH8BdBdwkoHum3YZBODnDQzYsWEAftLAjO16A2CKgJ9AMGanLjMBvBTBqF0aDOAlCMbt0G8ABgp4ooKRe3NJAPC4grnb8g7AZAHfcjB9Oy5xAG6ikLMJyQCsawAIiOwPAAAEJPcHAAACkvsDAAAByf0BAICA5P4AAEBAcn8AACAguT8AABCQ3P9PAARE9QcAAAKS%2BwMAAAHJ%2Fa8CICCn%2F3UABMT0BwAAApL7fwSAgJD%2BHwIgIKM%2FAAAQkNz%2FEwAEJPT%2FDAABAf0%2FBUDA%2FP6fAyBgfP8vABAwvT8AABCQ3P9LAATM7v81AAJG978BAAGT%2B98CAIG5%2BW8EQMDY%2FjcCIGBq%2F1sBEDC0%2F80ACJjZ%2F3YABIzsfwcABAbmvw8AAfP63weAgHH97wSAwLD89wMgYFb%2F%2BwEQMKr%2FNwAgMCj%2F9wAgMCb%2FdwEQMKX%2FdwEgMCP%2FAwAQmJD%2FIQAI9M%2F%2FIAAEuud%2FGAACvfM%2FAQACnfM%2FBQACffM%2FCQADTes%2FEQACLfM%2FEwAD%2Feo%2FGwADzeq%2FAAAEjeK%2FCgAETeK%2FEgAF%2B7d%2FPQAQ9g3%2Fz%2FoLss%2BRYctbkPAAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22maskable%22%7D%5D%7D">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>طیبات پرو | مدیریت مرغداری</title>
+<meta name="theme-color" content="#0b3d38">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%D8%B7%DB%8C%D8%A8%D8%A7%D8%AA%20%D9%BE%D8%B1%D9%88%20%E2%80%94%20%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA%20%D9%85%D8%B1%D8%BA%D8%AF%D8%A7%D8%B1%DB%8C%22%2C%22short_name%22%3A%22%D8%B7%DB%8C%D8%A8%D8%A7%D8%AA%20%D9%BE%D8%B1%D9%88%22%2C%22lang%22%3A%22fa%22%2C%22dir%22%3A%22rtl%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23eef3f1%22%2C%22theme_color%22%3A%22%230b3d38%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAMAAADDpiTIAAAAYFBMVEUPdm4RXln%2F%2F%2F8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACn%2FVrzAAAAIHRSTlP%2F%2F%2F8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOaMvrwAAAivSURBVHja7dsBduO2EkXBBrX%2FPef%2FnEni8ci2ZEkmul9hBSRunQZNynX5gVXWt9aPtBE%2BG0Jpn62gxM9GUOJnIyj1sw2U%2BtkGSv5sAqV%2BtoGSP5tAyZ9NoOTPJlDyZxMo%2BbMJlPzZBEr%2BbAKlf7aAkj%2BbQMmfTaD0zxZQ%2BmcLKPmzCZT%2B2QJK%2F2wBJX82gdI%2FW0Dpny2g9M8WUPpnCyj9swWU%2FNkESv9sAaV%2FtoDSP1tA6Z8tAAAA9E8WUPpnCyj9swWU%2FtkCSv9sAaV%2FtgAAANA%2FWUDpny2g9M8WAAAA%2BicLKP2zBZT%2B2QIAAED%2FZAEAAKB%2FsoDSP1sAAADonywAAAD0TxYAAAD6JwsAAAD9kwUAAID%2ByQIAAED%2FZAEAAKB%2FsgAAAIgDsD5euQCis0dSyAGwHlkpALTPUzAcwHr2AiA4%2FkgEbwGIn4hgHoD1UwuA5PpjDPwHQP1MA1MArPMWAMn12xvoD2DtsboDkD%2BVQGsAa68FQHL9rga6Ali7rp4A5M8l0BDA2n0BEJ2%2FGYFmAFaXBUB0%2FkYE%2Fg9A%2FmQCXQCsjguA6Pw9CLQAsBYBwQBW7wVAdP7tCewOYC0CggGsKWtnAPI7B%2FQnQH4E9CdAfwLkR0B%2FAvQnQH4E9CdAfwLkR0B%2FAvQnQH8C9CdAfgT0J0B%2FAvQnQH8C9CdAfwL0J0B%2FAvQnQH8C9CdAfwL0J0B%2FAvQnYN%2F%2Bx9tFQFb%2F49oiIATA8fECYHz%2F46tFwOT%2Bxy2LgKn9j1sXAdn9CZjY%2F7hvETAMwHF0EaD%2FDvnPJKD%2FHv0JSO9PwBAAx9FNgP575D%2BPgP679CcgvT8BrQEcR1cB%2Bm%2FTn4D0%2FgQEPwB4DDAAjAD9CUjvT0A7AMcxQID%2B%2B%2FQnAAAAovsTkN6fAAAAiO5PQBMAxzFJgP7hAJb%2B%2B%2FQnIPsAcAjEDwAjIH0AGAHhA8AISB8ARkD4ADAC0geAEZDenwAAAIjuTwAAAKT%2BCeAPAQPACIgfAEZA%2BgAwAsIHgBGQPgCMgPABYASkDwAjAAAAkk8AZ0D6ADACwgeAEZA%2BAIyA8AFgBAAAQPQJ4AwIHwBGAAAARJ8AzoDwAWAEAABA9AngDAgfAEYAAABEnwDOgPABYAQAAAAAAOT2JwAAAAAAAAAAQvsTAAAAAAAAAACh%2FQkAAAAAAAAAgAVAtoDQ%2FkYAAAAAAAAA6QAWANkCYvsbAQAAAAAAAGQDWABkCwAAgNT%2BzgAAAAAAAAAAACAWwAIgWwAAAAAAQI%2F%2Bvy7ZQ0AmgDcXDUAggN%2BuGoA4AO8uG4AwAH9cNwBRAK5cOAAAAJDyGuDqpXsRAAAAAAAAAACJz4CeAgEAAAAAUl8EehUIAADB34J8Dcr%2BGux7cPbvQfwiJPIXYS%2FpD0AfAC%2F5TSAAnQD41xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID9BaQDKAAAAAAAAAAAAAAAAAAAAAAA8CbIeyAAAHAGOAEAAAAAAAAAAAAAAAAAAADGCYgGUAAA4AxwAgAAAAAAeAjwCAAAAAAAAAAAAABAgP4AAAAAAAC8ZP26XQDOF3Bi%2FrcE9A8C8NsNAxB3Bry7YydAGIA%2FbhmAqDPgyi07AQAAIAXA1XsGIOch4DoAjwAxI2ATAAUAAAAAQEAogALgLAF73DEAW40AJ0D4GeAESAJwbPAaCICdBHgNmDYCjrM%2FBBQA%2B3wRPgAIBPDuN4EABAo48QfBBQAAAABAQCiAAmAvAQZA%2BAjQHwAAggXoDwAAAACQKkB%2FAADYQkAEgAJgMwEGQPgI0B8AAIIF6A8AAMEC9AcAgI0EzAZQAOwmwAAIHwH6Z48AAyB8BOifPQIMgPARoH%2F2CDAAwkeA%2FnsKGAmgANhOgAEQPgL0zx4BBkC2AP3DDwH9s0eAARA%2BAvTPHgEGQPgI0D9bgP7Zh4ADIHwE6J8tQP9sAfoDAECwAP2zBejfSUBvAAXAfgIMgGwB%2BmcL0D9bgP7ZHwV8AggfAfpnC9A%2FW4D%2B2QL0zxagf%2FafAv4AaC9gdcmf07%2BNAP2zBeifLUD%2FQQLW5vnz%2Bu8uQP9xAta%2B%2BTP7byxA%2F6EC1pb5c%2FufIGDtlz%2B5%2FxkCPjVwxuVUEbCHgXMupYqADRCcdhVlreQlf7YA8bMFSJ8tQPhoAqJnC5A8W4Dg2QLkzhYgdjQBobMFyJwtQORoAgJnC5A3W4C40QSEzRYga7YAUaMJbLvPFwKS%2B182BjCIQBUAwQR23uDdAZT%2B4QDaE9h8dxsAaE1g%2B71tAaD0DwfQlECHjf0fgB4CSv6X9O8DoBmBJnvaCkAjAm12tBmAJgQa7Wc7AA0ItNrNvwE0E1DyP7F%2FRwAbE%2Bi2kV0BbEqg3zb2BbCfgZZ7%2BAtAUwEl%2F%2BP9WwPYhkDX7esPYAcDjfduBIBzDfTeuH8BdBdwkoHum3YZBODnDQzYsWEAftLAjO16A2CKgJ9AMGanLjMBvBTBqF0aDOAlCMbt0G8ABgp4ooKRe3NJAPC4grnb8g7AZAHfcjB9Oy5xAG6ikLMJyQCsawAIiOwPAAAEJPcHAAACkvsDAAAByf0BAICA5P4AAEBAcn8AACAguT8AABCQ3P9PAARE9QcAAAKS%2BwMAAAHJ%2Fa8CICCn%2F3UABMT0BwAAApL7fwSAgJD%2BHwIgIKM%2FAAAQkNz%2FEwAEJPT%2FDAABAf0%2FBUDA%2FP6fAyBgfP8vABAwvT8AABCQ3P9LAATM7v81AAJG978BAAGT%2B98CAIG5%2BW8EQMDY%2FjcCIGBq%2F1sBEDC0%2F80ACJjZ%2F3YABIzsfwcABAbmvw8AAfP63weAgHH97wSAwLD89wMgYFb%2F%2BwEQMKr%2FNwAgMCj%2F9wAgMCb%2FdwEQMKX%2FdwEgMCP%2FAwAQmJD%2FIQAI9M%2F%2FIAAEuud%2FGAACvfM%2FAQACnfM%2FBQACffM%2FCQADTes%2FEQACLfM%2FEwAD%2Feo%2FGwADzeq%2FAAAEjeK%2FCgAETeK%2FEgAF%2B7d%2FPQAQ9g3%2Fz%2FoLss%2BRYctbkPAAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAMAAADDpiTIAAAAYFBMVEUPdm4RXln%2F%2F%2F8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACn%2FVrzAAAAIHRSTlP%2F%2F%2F8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOaMvrwAAAivSURBVHja7dsBduO2EkXBBrX%2FPef%2FnEni8ci2ZEkmul9hBSRunQZNynX5gVXWt9aPtBE%2BG0Jpn62gxM9GUOJnIyj1sw2U%2BtkGSv5sAqV%2BtoGSP5tAyZ9NoOTPJlDyZxMo%2BbMJlPzZBEr%2BbAKlf7aAkj%2BbQMmfTaD0zxZQ%2BmcLKPmzCZT%2B2QJK%2F2wBJX82gdI%2FW0Dpny2g9M8WUPpnCyj9swWU%2FNkESv9sAaV%2FtoDSP1tA6Z8tAAAA9E8WUPpnCyj9swWU%2FtkCSv9sAaV%2FtgAAANA%2FWUDpny2g9M8WAAAA%2BicLKP2zBZT%2B2QIAAED%2FZAEAAKB%2FsoDSP1sAAADonywAAAD0TxYAAAD6JwsAAAD9kwUAAID%2ByQIAAED%2FZAEAAKB%2FsgAAAIgDsD5euQCis0dSyAGwHlkpALTPUzAcwHr2AiA4%2FkgEbwGIn4hgHoD1UwuA5PpjDPwHQP1MA1MArPMWAMn12xvoD2DtsboDkD%2BVQGsAa68FQHL9rga6Ali7rp4A5M8l0BDA2n0BEJ2%2FGYFmAFaXBUB0%2FkYE%2Fg9A%2FmQCXQCsjguA6Pw9CLQAsBYBwQBW7wVAdP7tCewOYC0CggGsKWtnAPI7B%2FQnQH4E9CdAfwLkR0B%2FAvQnQH4E9CdAfwLkR0B%2FAvQnQH8C9CdAfgT0J0B%2FAvQnQH8C9CdAfwL0J0B%2FAvQnQH8C9CdAfwL0J0B%2FAvQnYN%2F%2Bx9tFQFb%2F49oiIATA8fECYHz%2F46tFwOT%2Bxy2LgKn9j1sXAdn9CZjY%2F7hvETAMwHF0EaD%2FDvnPJKD%2FHv0JSO9PwBAAx9FNgP575D%2BPgP679CcgvT8BrQEcR1cB%2Bm%2FTn4D0%2FgQEPwB4DDAAjAD9CUjvT0A7AMcxQID%2B%2B%2FQnAAAAovsTkN6fAAAAiO5PQBMAxzFJgP7hAJb%2B%2B%2FQnIPsAcAjEDwAjIH0AGAHhA8AISB8ARkD4ADAC0geAEZDenwAAAIjuTwAAAKT%2BCeAPAQPACIgfAEZA%2BgAwAsIHgBGQPgCMgPABYASkDwAjAAAAkk8AZ0D6ADACwgeAEZA%2BAIyA8AFgBAAAQPQJ4AwIHwBGAAAARJ8AzoDwAWAEAABA9AngDAgfAEYAAABEnwDOgPABYAQAAAAAAOT2JwAAAAAAAAAAQvsTAAAAAAAAAACh%2FQkAAAAAAAAAgAVAtoDQ%2FkYAAAAAAAAA6QAWANkCYvsbAQAAAAAAAGQDWABkCwAAgNT%2BzgAAAAAAAAAAACAWwAIgWwAAAAAAQI%2F%2Bvy7ZQ0AmgDcXDUAggN%2BuGoA4AO8uG4AwAH9cNwBRAK5cOAAAAJDyGuDqpXsRAAAAAAAAAACJz4CeAgEAAAAAUl8EehUIAADB34J8Dcr%2BGux7cPbvQfwiJPIXYS%2FpD0AfAC%2F5TSAAnQD41xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID9BaQDKAAAAAAAAAAAAAAAAAAAAAAA8CbIeyAAAHAGOAEAAAAAAAAAAAAAAAAAAADGCYgGUAAA4AxwAgAAAAAAeAjwCAAAAAAAAAAAAABAgP4AAAAAAAC8ZP26XQDOF3Bi%2FrcE9A8C8NsNAxB3Bry7YydAGIA%2FbhmAqDPgyi07AQAAIAXA1XsGIOch4DoAjwAxI2ATAAUAAAAAQEAogALgLAF73DEAW40AJ0D4GeAESAJwbPAaCICdBHgNmDYCjrM%2FBBQA%2B3wRPgAIBPDuN4EABAo48QfBBQAAAABAQCiAAmAvAQZA%2BAjQHwAAggXoDwAAAACQKkB%2FAADYQkAEgAJgMwEGQPgI0B8AAIIF6A8AAMEC9AcAgI0EzAZQAOwmwAAIHwH6Z48AAyB8BOifPQIMgPARoH%2F2CDAAwkeA%2FnsKGAmgANhOgAEQPgL0zx4BBkC2AP3DDwH9s0eAARA%2BAvTPHgEGQPgI0D9bgP7Zh4ADIHwE6J8tQP9sAfoDAECwAP2zBejfSUBvAAXAfgIMgGwB%2BmcL0D9bgP7ZHwV8AggfAfpnC9A%2FW4D%2B2QL0zxagf%2FafAv4AaC9gdcmf07%2BNAP2zBeifLUD%2FQQLW5vnz%2Bu8uQP9xAta%2B%2BTP7byxA%2F6EC1pb5c%2FufIGDtlz%2B5%2FxkCPjVwxuVUEbCHgXMupYqADRCcdhVlreQlf7YA8bMFSJ8tQPhoAqJnC5A8W4Dg2QLkzhYgdjQBobMFyJwtQORoAgJnC5A3W4C40QSEzRYga7YAUaMJbLvPFwKS%2B182BjCIQBUAwQR23uDdAZT%2B4QDaE9h8dxsAaE1g%2B71tAaD0DwfQlECHjf0fgB4CSv6X9O8DoBmBJnvaCkAjAm12tBmAJgQa7Wc7AA0ItNrNvwE0E1DyP7F%2FRwAbE%2Bi2kV0BbEqg3zb2BbCfgZZ7%2BAtAUwEl%2F%2BP9WwPYhkDX7esPYAcDjfduBIBzDfTeuH8BdBdwkoHum3YZBODnDQzYsWEAftLAjO16A2CKgJ9AMGanLjMBvBTBqF0aDOAlCMbt0G8ABgp4ooKRe3NJAPC4grnb8g7AZAHfcjB9Oy5xAG6ikLMJyQCsawAIiOwPAAAEJPcHAAACkvsDAAAByf0BAICA5P4AAEBAcn8AACAguT8AABCQ3P9PAARE9QcAAAKS%2BwMAAAHJ%2Fa8CICCn%2F3UABMT0BwAAApL7fwSAgJD%2BHwIgIKM%2FAAAQkNz%2FEwAEJPT%2FDAABAf0%2FBUDA%2FP6fAyBgfP8vABAwvT8AABCQ3P9LAATM7v81AAJG978BAAGT%2B98CAIG5%2BW8EQMDY%2FjcCIGBq%2F1sBEDC0%2F80ACJjZ%2F3YABIzsfwcABAbmvw8AAfP63weAgHH97wSAwLD89wMgYFb%2F%2BwEQMKr%2FNwAgMCj%2F9wAgMCb%2FdwEQMKX%2FdwEgMCP%2FAwAQmJD%2FIQAI9M%2F%2FIAAEuud%2FGAACvfM%2FAQACnfM%2FBQACffM%2FCQADTes%2FEQACLfM%2FEwAD%2Feo%2FGwADzeq%2FAAAEjeK%2FCgAETeK%2FEgAF%2B7d%2FPQAQ9g3%2Fz%2FoLss%2BRYctbkPAAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22maskable%22%7D%5D%7D">
 <link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <style>
   :root{
-    --bg:#f5f7f6; --card:#ffffff; --ink:#16211f; --muted:#66786f;
-    --line:#e2e8e5; --brand:#0f766e; --ok:#0d9488; --warn:#b45309; --bad:#be123c;
+    --bg:#eef3f1; --card:#fff; --ink:#0f1b18; --muted:#647a72; --line:#dde7e3;
+    --brand:#0f766e; --brand2:#0b3d38; --ok:#0d9488; --warn:#b45309; --bad:#be123c;
+    --shadow:0 1px 2px rgba(12,40,34,.06),0 6px 18px -12px rgba(12,40,34,.25);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
   body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:Tahoma,"Segoe UI",Vazirmatn,system-ui,sans-serif;
-    font-size:15px;line-height:1.9;padding-bottom:40px;
+    background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Vazirmatn,system-ui,sans-serif;
+    font-size:15px;line-height:1.85;padding-bottom:84px;
   }
-  header{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;padding:16px 16px 14px;text-align:center}
-  header h1{margin:0;font-size:20px;letter-spacing:.3px}
-  header p{margin:2px 0 0;font-size:12.5px;opacity:.85}
-  main{max-width:560px;margin:0 auto;padding:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(18,40,34,.04)}
-  .card h2{margin:0 0 10px;font-size:15px;color:var(--brand)}
-  label{display:block;margin:0 0 9px;font-size:13px;color:var(--muted)}
-  input{display:block;width:100%;margin-top:3px;padding:10px 11px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;background:#fbfcfc;color:var(--ink)}
-  input:focus{outline:2px solid #99f6e4;border-color:var(--brand)}
-  button,.filebtn{display:block;width:100%;margin-top:4px;padding:11px;font:inherit;font-size:15px;font-weight:700;border:0;border-radius:10px;background:var(--brand);color:#fff;cursor:pointer}
+  /* ---------- هدر ---------- */
+  header{
+    background:linear-gradient(135deg,#0f766e,#08302c);color:#fff;padding:12px 14px 14px;
+    position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(8,48,44,.25);
+  }
+  .hrow{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
+  .logo{font-size:20px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+  .logo small{display:block;font-size:10.5px;font-weight:400;opacity:.75;letter-spacing:0}
+  .sel{
+    flex:1;min-width:0;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    color:#fff;border-radius:10px;padding:7px 9px;font:inherit;font-size:13px;appearance:none;
+  }
+  .sel option{color:#0f1b18}
+  /* ---------- محتوا ---------- */
+  main{max-width:640px;margin:0 auto;padding:12px}
+  .tab{display:none}
+  .tab.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;box-shadow:var(--shadow)}
+  .card h2{margin:0 0 10px;font-size:14.5px;color:var(--brand);display:flex;justify-content:space-between;align-items:center}
+  .card h2 .tag{font-size:10.5px;background:#e7f3f1;color:#0b5f58;padding:2px 8px;border-radius:999px;font-weight:400}
+  .sub{font-size:12px;color:var(--muted);margin:-4px 0 10px}
+  /* ---------- کاشی‌ها ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .kpi{background:#f8fbfa;border:1px solid var(--line);border-radius:12px;padding:8px 9px;min-width:0}
+  .kpi b{display:block;font-size:17px;line-height:1.5;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi span{font-size:10.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi.good b{color:var(--ok)} .kpi.warn b{color:var(--warn)} .kpi.bad b{color:var(--bad)}
+  @media(max-width:360px){ .kpis{grid-template-columns:repeat(2,1fr)} }
+  /* ---------- فرم ---------- */
+  label{display:block;margin:0 0 9px;font-size:12.5px;color:var(--muted)}
+  input,select,textarea{
+    display:block;width:100%;margin-top:3px;padding:10px 11px;font:inherit;font-size:15px;
+    border:1px solid var(--line);border-radius:10px;background:#fbfcfc;color:var(--ink);
+  }
+  textarea{min-height:56px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid #99f6e4;border-color:var(--brand)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:11px;font-weight:700;background:var(--brand);color:#fff;width:100%}
   button:active{transform:scale(.99)}
-  .ghost{background:#e7f3f1;color:#0b5f58;font-size:13.5px;font-weight:600}
-  .danger{background:#fdeaee;color:#9f1239;font-size:13px;font-weight:600;margin-top:8px}
+  .btn-ghost{background:#e7f3f1;color:#0b5f58;border:1px solid #cfe8e3;font-weight:600;font-size:13.5px}
+  .btn-dark{background:#25392f}
+  .btn-danger{background:#fdeaee;color:#9f1239;border:1px solid #fecdd3;font-weight:600;font-size:13px}
+  .btn-sm{padding:8px;font-size:13px}
   .row{display:flex;gap:8px;margin-top:8px}
   .row>*{flex:1;margin-top:0}
-  .filebtn{text-align:center}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .stat{background:#f8fbfa;border:1px solid var(--line);border-radius:11px;padding:9px 10px}
-  .stat b{display:block;font-size:19px;line-height:1.5;font-variant-numeric:tabular-nums}
-  .stat span{font-size:11.5px;color:var(--muted)}
-  .stat.good b{color:var(--ok)} .stat.warn b{color:var(--warn)} .stat.bad b{color:var(--bad)}
+  /* ---------- لیست ---------- */
+  .item{border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:8px;background:#fbfdfc;font-size:13.5px}
+  .item .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .item .t b{font-size:13.5px}
+  .item .d{color:var(--muted);font-size:12px}
+  .item .x{background:#fdeaee;color:#9f1239;border:0;width:auto;padding:3px 9px;border-radius:8px;font-size:12px;font-weight:600}
+  .empty{text-align:center;color:var(--muted);font-size:13px;padding:10px 0}
+  /* ---------- جدول ---------- */
   .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  table{width:100%;border-collapse:collapse;font-size:13px;min-width:380px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:420px}
   th,td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
-  th{color:var(--muted);font-weight:600;font-size:11.5px}
-  td button{width:auto;margin:0;padding:2px 8px;font-size:12px;background:#fdeaee;color:#9f1239}
-  .hint{font-size:12px;color:var(--muted);margin:6px 0 0}
-  .empty{text-align:center;color:var(--muted);font-size:13px;padding:12px 0}
-  .alert{border-radius:11px;padding:9px 11px;margin:0 0 7px;font-size:13.5px;line-height:1.8}
-  .alert.bad{background:#fef2f2;border:1px solid #fecdd3;color:#9f1239}
-  .alert.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
-  .alert:last-child{margin-bottom:0}
-  details{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#fbfcfc}
-  details summary{cursor:pointer;font-size:13.5px;color:var(--brand);font-weight:600}
-  details[open] summary{margin-bottom:9px}
-  .rep{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .rep .stat b{font-size:17px}
-  .badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:#e7f3f1;color:#0b5f58;margin-right:5px}
-  #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,80px);opacity:0;background:#16211f;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;transition:.25s;max-width:90vw;text-align:center;pointer-events:none;z-index:9}
+  th{color:var(--muted);font-size:11px;font-weight:600}
+  tbody tr:last-child td{border-bottom:0}
+  /* ---------- هشدار ---------- */
+  .al{border-radius:12px;padding:9px 11px;margin-bottom:7px;font-size:13px;line-height:1.75;border:1px solid}
+  .al.bad{background:#fef2f2;border-color:#fecdd3;color:#9f1239}
+  .al.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+  .al.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+  .al:last-child{margin-bottom:0}
+  /* ---------- نوار پایین ---------- */
+  nav{
+    position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.97);
+    border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    backdrop-filter:blur(8px);
+  }
+  nav button{
+    flex:1;background:none;color:var(--muted);font-size:10.5px;font-weight:600;padding:5px 2px;
+    display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px;
+  }
+  nav button i{font-style:normal;font-size:18px;line-height:1.2}
+  nav button.on{color:var(--brand);background:#eef8f6}
+  /* ---------- مودال تقویم ---------- */
+  .mask{position:fixed;inset:0;background:rgba(9,28,24,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+  .mask.show{display:flex}
+  .sheet{background:#fff;border-radius:18px;padding:14px;width:100%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .cal-h b{font-size:15px}
+  .cal-h button{width:38px;padding:6px;background:#e7f3f1;color:#0b5f58}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .cal-grid span{text-align:center;font-size:11px;color:var(--muted);padding:3px 0}
+  .cal-grid button{padding:7px 0;font-size:13px;font-weight:600;background:#f8fbfa;color:var(--ink);border:1px solid transparent}
+  .cal-grid button.dim{color:#c3cfcb;background:#fbfcfc}
+  .cal-grid button.today{border-color:var(--brand);color:var(--brand)}
+  .cal-grid button.sel{background:var(--brand);color:#fff}
+  #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,90px);opacity:0;background:#0f1b18;color:#fff;padding:10px 16px;border-radius:11px;font-size:13px;transition:.24s;z-index:80;pointer-events:none;max-width:90vw;text-align:center}
   #toast.show{transform:translate(-50%,0);opacity:1}
-  svg{width:100%;height:auto;display:block}
+  .bar{height:7px;background:#eef2f0;border-radius:99px;overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+  .bar i.warn{background:#f59e0b} .bar i.bad{background:#e11d48}
+  @media print{
+    header,nav,.noprint{display:none!important}
+    body{background:#fff;padding:0}
+    .card{box-shadow:none;border-color:#bbb;page-break-inside:avoid}
+    .tab{display:none!important} .tab.on{display:block!important}
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>🐔 طیبات</h1>
-  <p id="today">دفترچه روزانه مرغداری</p>
+  <div class="hrow">
+    <div class="logo">🐔 طیبات <small>مدیریت مرغداری</small></div>
+    <select class="sel" id="cycleSel"></select>
+  </div>
 </header>
 
 <main>
 
-  <section class="card">
-    <h2>۱. گله را معرفی کن (فقط یک‌بار)</h2>
-    <label>نام سالن
-      <input id="fName" placeholder="مثلا سالن ۱" autocomplete="off">
-    </label>
-    <label>تعداد جوجه
-      <input id="fBirds" type="number" inputmode="numeric" min="0" placeholder="مثلا 5000">
-    </label>
-    <label>تاریخ جوجه‌ریزی
-      <input id="fStart" type="date">
-    </label>
-    <button id="saveFarm">ذخیره</button>
-    <p class="hint" id="farmState">هنوز ذخیره نشده.</p>
-
-    <details style="margin-top:10px">
-      <summary>هزینه‌ها (اختیاری) — برای محاسبهٔ قیمت تمام‌شده</summary>
-      <label>قیمت هر جوجه (تومان)
-        <input id="cChick" type="number" inputmode="numeric" min="0" placeholder="مثلا 25000">
-      </label>
-      <label>قیمت هر کیلو دان (تومان)
-        <input id="cFeed" type="number" inputmode="numeric" min="0" placeholder="مثلا 22000">
-      </label>
-      <label>سایر هزینه‌ها، کل دوره (تومان)
-        <input id="cOther" type="number" inputmode="numeric" min="0" placeholder="دارو، واکسن، کارگر، سوخت...">
-      </label>
-      <button class="ghost" id="saveCost">ذخیرهٔ هزینه‌ها</button>
-    </details>
-  </section>
-
-  <section class="card">
-    <h2>وضعیت امروز</h2>
-    <div class="stats">
-      <div class="stat"><b id="sAge">—</b><span>سن گله (روز)</span></div>
-      <div class="stat"><b id="sAlive">—</b><span>تعداد زنده</span></div>
-      <div class="stat"><b id="sMort">—</b><span>تلفات کل / درصد</span></div>
-      <div class="stat"><b id="sFeed">—</b><span>دان خورده (کیلو)</span></div>
-      <div class="stat" id="boxW"><b id="sW">—</b><span>وزن میانگین (گرم)</span></div>
-      <div class="stat" id="boxFcr"><b id="sFcr">—</b><span>ضریب تبدیل FCR</span></div>
+  <!-- ================= خانه ================= -->
+  <section class="tab on" id="tab-home">
+    <div id="homeEmpty" class="card" style="display:none">
+      <h2>شروع کنیم</h2>
+      <p class="sub">اول یک سالن و یک گله بساز. ۲۰ ثانیه بیشتر نیست.</p>
+      <button onclick="go('flock')">+ ساخت سالن و گله</button>
     </div>
-    <p class="hint" id="verdict"></p>
-  </section>
 
-  <section class="card" id="alertCard" style="display:none">
-    <h2>⚠️ هشدارها</h2>
-    <div id="alerts"></div>
-  </section>
+    <div id="homeBody" style="display:none">
+      <div class="card">
+        <h2>وضعیت امروز <span class="tag" id="homeAge">—</span></h2>
+        <div class="kpis" id="kpis"></div>
+        <div id="verdict" class="sub" style="margin:10px 0 0"></div>
+      </div>
 
-  <section class="card">
-    <h2>۲. هر روز فقط این‌ها را بنویس</h2>
-    <form id="dayForm">
-      <label>تاریخ
-        <input id="dDate" type="date" required>
-      </label>
-      <label>تلفات امروز (قطعه)
-        <input id="dMort" type="number" inputmode="numeric" min="0" value="0">
-      </label>
-      <label>دان امروز (کیلوگرم)
-        <input id="dFeed" type="number" inputmode="decimal" min="0" step="0.1" value="0">
-      </label>
-      <label>وزن میانگین (گرم) — اگر وزن نکردی، خالی بگذار
-        <input id="dW" type="number" inputmode="numeric" min="0" placeholder="مثلا 780">
-      </label>
-      <button type="submit">ثبت</button>
-    </form>
-  </section>
+      <div class="card">
+        <h2>هشدارها و کارهای امروز</h2>
+        <div id="alerts"></div>
+      </div>
 
-  <section class="card">
-    <h2>۳. روند وزن در برابر استاندارد</h2>
-    <div id="chart"></div>
-    <p class="hint">خط سبز = گلهٔ تو · خط نقطه‌چین خاکستری = استاندارد راس ۳۰۸</p>
-  </section>
+      <div class="card">
+        <h2>روند وزن و استاندارد</h2>
+        <div id="chartW"></div>
+        <p class="sub" style="margin:6px 0 0">خط سبز: گلهٔ تو · خط‌چین: استاندارد نژاد در زمان جوجه‌ریزی</p>
+      </div>
 
-  <section class="card">
-    <h2>۴. گزارش دوره</h2>
-    <div class="rep">
-      <div class="stat" id="rEpef"><b id="sEpef">—</b><span>EPEF (کارایی)</span></div>
-      <div class="stat"><b id="sCost">—</b><span>قیمت تمام‌شده هر کیلو</span></div>
-      <div class="stat"><b id="sTotalCost">—</b><span>هزینهٔ کل دوره</span></div>
-      <div class="stat" id="rPct"><b id="sPct">—</b><span>درصد استاندارد</span></div>
+      <div class="card">
+        <h2>دان و تلفات ۱۰ روز اخیر</h2>
+        <div id="chartF"></div>
+      </div>
     </div>
-    <p class="hint" id="epefHint"></p>
   </section>
 
-  <section class="card">
-    <h2>۵. دفترچه</h2>
-    <div class="scroll">
-      <table>
-        <thead>
-          <tr><th>تاریخ</th><th>سن</th><th>تلفات</th><th>دان</th><th>وزن</th><th></th></tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
+  <!-- ================= ثبت روزانه ================= -->
+  <section class="tab" id="tab-log">
+    <div class="card">
+      <h2>ثبت امروز</h2>
+      <p class="sub">هر روز فقط همین. ۳۰ ثانیه.</p>
+      <div class="grid2">
+        <label>تاریخ<input id="lDate" readonly placeholder="انتخاب تاریخ"></label>
+        <label>تلفات (قطعه)<input id="lMort" type="number" min="0" inputmode="numeric" value="0"></label>
+      </div>
+      <div class="grid2">
+        <label>حذف / کال (قطعه)<input id="lCull" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label>علت اصلی تلفات
+          <select id="lCause">
+            <option value="">—</option>
+            <option>نامشخص</option><option>گرما</option><option>آسیت</option>
+            <option>تنفسی</option><option>له‌شدگی</option><option>گوارشی</option><option>سایر</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid2">
+        <label>دان (کیلوگرم)<input id="lFeed" type="number" step="0.1" min="0" inputmode="decimal" value="0"></label>
+        <label>آب (لیتر)<input id="lWater" type="number" step="1" min="0" inputmode="numeric" value="0"></label>
+      </div>
+      <div class="grid2">
+        <label>دمای کم (°C)<input id="lTmin" type="number" step="0.5" inputmode="decimal" placeholder="اختیاری"></label>
+        <label>دمای بیش (°C)<input id="lTmax" type="number" step="0.5" inputmode="decimal" placeholder="اختیاری"></label>
+      </div>
+      <label>یادداشت<input id="lNote" placeholder="دارو، اتفاق، توضیح کوتاه"></label>
+      <div class="row">
+        <button id="btnSaveLog">ثبت روز</button>
+        <button class="btn-ghost" id="btnNormalDay" style="flex:.85">امروز عادی بود</button>
+      </div>
     </div>
-    <p class="empty" id="empty">هنوز چیزی ثبت نشده.</p>
-    <div class="row">
-      <button id="expJson" class="ghost">پشتیبان JSON</button>
-      <button id="expCsv" class="ghost">خروجی CSV</button>
+
+    <div class="card">
+      <h2>وزن‌کشی این هفته</h2>
+      <p class="sub">وزن چند جوجه را با کاما بنویس (گرم). میانگین، یکنواختی و خطای نمونه حساب می‌شود.</p>
+      <label>وزن‌ها<input id="wList" placeholder="مثلا 780, 810, 760, 800, 790" inputmode="numeric"></label>
+      <div class="grid2">
+        <label>تاریخ<input id="wDate" readonly placeholder="انتخاب تاریخ"></label>
+        <label>&nbsp;<button class="btn-ghost btn-sm" id="btnSaveW" style="margin-top:3px">ثبت وزن‌کشی</button></label>
+      </div>
+      <div id="wOut" class="sub" style="margin:8px 0 0"></div>
     </div>
-    <label class="filebtn ghost" style="margin-top:8px">بازگردانی از پشتیبان
-      <input id="impJson" type="file" accept=".json,application/json" hidden>
-    </label>
-    <button id="wipe" class="danger">پاک کردن همه اطلاعات</button>
+
+    <div class="card">
+      <h2>دمای فردا <span class="tag" id="heatTag">—</span></h2>
+      <p class="sub">بیشینهٔ دمای فردا را بنویس (پیش‌بینی دستی — بدون اینترنت). برنامه با سن گله مقایسه می‌کند.</p>
+      <div class="grid2">
+        <label>تاریخ<input id="hwDate" readonly placeholder="تاریخ"></label>
+        <label>بیشینه دما (°C)<input id="hwTmax" type="number" step="0.5" inputmode="decimal" placeholder="مثلا 34"></label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnSaveWeather">ثبت پیش‌بینی</button>
+    </div>
+
+    <div class="card">
+      <h2>ژنراتور و برق <span class="tag" id="genTag">—</span></h2>
+      <p class="sub">هر هفته یک‌بار تست کن. روز هشتم بدون تست، هشدار می‌دهد.</p>
+      <div class="grid3">
+        <label>تاریخ<input id="gDate" readonly placeholder="تاریخ"></label>
+        <label>سوخت (٪)<input id="gFuel" type="number" min="0" max="100" inputmode="numeric" placeholder="70"></label>
+        <label>ساعت کارکرد<input id="gHours" type="number" min="0" inputmode="numeric" placeholder="120"></label>
+      </div>
+      <div class="row">
+        <label style="margin:0"><input type="checkbox" id="gTested" style="width:auto;margin-top:6px"> تست شد</label>
+        <label style="margin:0"><input type="checkbox" id="gOutage" style="width:auto;margin-top:6px"> قطعی برق</label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnSaveGen" style="margin-top:8px">ثبت چک‌لیست ژنراتور</button>
+    </div>
+
+    <div class="card">
+      <h2>امنیت زیستی <span class="tag" id="bioTag">—</span></h2>
+      <p class="sub">ورود میهمان و خودرو، دفع لاشه و چک‌لیست ورودی — هر روز.</p>
+      <div class="grid3">
+        <label>تاریخ<input id="bDate" readonly placeholder="تاریخ"></label>
+        <label>میهمان<input id="bVis" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label>خودرو<input id="bVeh" type="number" min="0" inputmode="numeric" value="0"></label>
+      </div>
+      <div class="row">
+        <label style="margin:0"><input type="checkbox" id="bCarcass" style="width:auto;margin-top:6px"> لاشه دفع شد</label>
+        <label style="margin:0"><input type="checkbox" id="bBoots" style="width:auto;margin-top:6px"> چک‌بوت</label>
+        <label style="margin:0"><input type="checkbox" id="bDisin" style="width:auto;margin-top:6px"> ضدعفونی</label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnSaveBio" style="margin-top:8px">ثبت امنیت زیستی</button>
+      <div id="bioList" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2>ثبت‌های اخیر <span class="tag" id="logCount">0</span></h2>
+      <div id="logList"></div>
+    </div>
+  </section>
+
+  <!-- ================= گله ================= -->
+  <section class="tab" id="tab-flock">
+    <div class="card">
+      <h2>سالن‌ها</h2>
+      <div id="houseList"></div>
+      <div class="grid2" style="margin-top:8px">
+        <label>نام سالن<input id="hName" placeholder="سالن ۱"></label>
+        <label>ظرفیت<input id="hCap" type="number" min="0" inputmode="numeric" placeholder="5000"></label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnAddHouse">+ افزودن سالن</button>
+    </div>
+
+    <div class="card">
+      <h2>گلهٔ جدید (جوجه‌ریزی)</h2>
+      <p class="sub">برای هر دورهٔ پرورش یک گله بساز. برنامهٔ واکسن خودکار ساخته می‌شود.</p>
+      <div class="grid2">
+        <label>سالن<select id="cHouse"></select></label>
+        <label>تعداد جوجه<input id="cBirds" type="number" min="0" inputmode="numeric" placeholder="5000"></label>
+      </div>
+      <div class="grid2">
+        <label>تاریخ جوجه‌ریزی<input id="cStart" readonly placeholder="انتخاب تاریخ"></label>
+        <label>قیمت هر جوجه (تومان)<input id="cPrice" type="number" min="0" inputmode="numeric" placeholder="25000"></label>
+      </div>
+      <label>نژاد / استاندارد
+        <select id="cBreed">
+          <option value="ross308">راس ۳۰۸</option>
+          <option value="ross708">راس ۷۰۸</option>
+          <option value="cobb500">کاب ۵۰۰</option>
+          <option value="custom">سایر (همان جدول راس)</option>
+        </select>
+      </label>
+      <button id="btnAddCycle">+ شروع گله</button>
+    </div>
+
+    <div class="card">
+      <h2>برنامهٔ واکسن <span class="tag" id="vacTag">—</span></h2>
+      <div id="vacList"></div>
+      <div class="grid2" style="margin-top:8px">
+        <label>واکسن<input id="vName" placeholder="مثلا نیوکاسل"></label>
+        <label>سن (روز)<input id="vDay" type="number" min="1" inputmode="numeric" placeholder="7"></label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnAddVac">+ افزودن واکسن</button>
+    </div>
+
+    <div class="card">
+      <h2>دارو و دورهٔ پرهیز</h2>
+      <p class="sub">تا پایان پرهیز، فروش این گله قفل می‌شود.</p>
+      <div id="medList"></div>
+      <div class="grid3" style="margin-top:8px">
+        <label>دارو<input id="mName" placeholder="انروفلوکساسین"></label>
+        <label>تاریخ شروع<input id="mStart" readonly placeholder="تاریخ"></label>
+        <label>روز پرهیز<input id="mDays" type="number" min="0" inputmode="numeric" placeholder="10"></label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnAddMed">+ افزودن دورهٔ دارو</button>
+    </div>
+
+    <div class="card">
+      <h2>کارنامهٔ هفتهٔ اول</h2>
+      <p class="sub">وزن جوجه هنگام ورود، تلفات کارتن و وزن روز ۷ — برای مقایسهٔ تأمین‌کننده‌ها.</p>
+      <div class="grid2">
+        <label>تأمین‌کنندهٔ جوجه<input id="w1Supplier" placeholder="مثلا مرغداری الف"></label>
+        <label>وزن ورود (گرم)<input id="w1Arr" type="number" min="0" inputmode="numeric" placeholder="42"></label>
+      </div>
+      <div class="grid2">
+        <label>تلفات کارتن (قطعه)<input id="w1Carton" type="number" min="0" inputmode="numeric" placeholder="8"></label>
+        <label>وزن روز ۷ (گرم)<input id="w1D7" type="number" min="0" inputmode="numeric" placeholder="185"></label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnSaveW1">ثبت کارنامهٔ هفتهٔ اول</button>
+    </div>
+
+    <div class="card">
+      <h2>پروندهٔ کالبدگشایی و آزمایش</h2>
+      <div class="grid2">
+        <label>تاریخ<input id="nDate" readonly placeholder="تاریخ"></label>
+        <label>آزمایشگاه<input id="nLab" placeholder="مثلا آزمایشگاه الف"></label>
+      </div>
+      <div class="grid2">
+        <label>نتیجه<input id="nResult" placeholder="نتیجهٔ آزمایش"></label>
+        <label>تیتر<input id="nTiter" placeholder="مثلا 1:64"></label>
+      </div>
+      <label>توصیهٔ دامپزشک<input id="nAdvice" placeholder="دارو، اقدام، پیگیری"></label>
+      <button class="btn-ghost btn-sm" id="btnAddNec">+ ثبت نمونه</button>
+      <div id="necList" style="margin-top:8px"></div>
+      <button class="btn-ghost btn-sm" id="btnPrintNec" style="margin-top:6px">چاپ / PDF پرونده</button>
+    </div>
+
+    <div class="card">
+      <h2>کارهای بین دو دوره <span class="tag" id="betTag">—</span></h2>
+      <p class="sub">بعد از «بستن دوره» فعال می‌شود. تا کامل نشود، شروع گلهٔ جدید هشدار می‌دهد.</p>
+      <div id="betList"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn-ghost btn-sm" id="btnAddBet">+ افزودن کار</button>
+        <button class="btn-dark btn-sm" id="btnCloseCycle">بستن دوره</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>علت تلفات — تفکیک</h2>
+      <div id="causeTable"></div>
+    </div>
+  </section>
+
+  <!-- ================= پول ================= -->
+  <section class="tab" id="tab-money">
+    <div class="card">
+      <h2>قیمت تمام‌شده و سربه‌سر</h2>
+      <div class="kpis" id="moneyKpis"></div>
+      <p class="sub" id="moneyHint" style="margin:10px 0 0"></p>
+    </div>
+
+    <div class="card">
+      <h2>خرید دان</h2>
+      <div id="feedList"></div>
+      <div class="grid3" style="margin-top:8px">
+        <label>تاریخ<input id="fDate" readonly placeholder="تاریخ"></label>
+        <label>مقدار (کیلو)<input id="fKg" type="number" min="0" inputmode="numeric" placeholder="3000"></label>
+        <label>قیمت هر کیلو<input id="fPrice" type="number" min="0" inputmode="numeric" placeholder="22000"></label>
+      </div>
+      <div class="grid2" style="margin-top:8px">
+        <label>شمارهٔ بچ<input id="fBatch" placeholder="مثلا B-1405-01"></label>
+        <label>برنامهٔ تولید (کیلو)<input id="fPlan" type="number" min="0" inputmode="numeric" placeholder="اختیاری"></label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnAddFeed">+ ثبت خرید دان</button>
+    </div>
+
+    <div class="card">
+      <h2>هزینه‌های دیگر</h2>
+      <div id="costList"></div>
+      <div class="grid3" style="margin-top:8px">
+        <label>شرح<input id="kTitle" placeholder="کارگر، سوخت، دارو"></label>
+        <label>مبلغ<input id="kAmount" type="number" min="0" inputmode="numeric" placeholder="10000000"></label>
+        <label>تاریخ<input id="kDate" readonly placeholder="تاریخ"></label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnAddCost">+ ثبت هزینه</button>
+    </div>
+
+    <div class="card">
+      <h2>فروش</h2>
+      <div id="saleList"></div>
+      <div class="grid3">
+        <label>تاریخ<input id="sDate" readonly placeholder="تاریخ"></label>
+        <label>وزن فارم (باسکول)<input id="sFarmKg" type="number" min="0" inputmode="numeric" placeholder="12000"></label>
+        <label>وزن خریدار (کیلو)<input id="sBuyerKg" type="number" min="0" inputmode="numeric" placeholder="11700"></label>
+      </div>
+      <div class="grid2">
+        <label>نرخ هر کیلو<input id="sPrice" type="number" min="0" inputmode="numeric" placeholder="78000"></label>
+        <label>کسورات (تومان)<input id="sDed" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+      </div>
+      <label>دریافت‌شده (تومان)<input id="sPaid" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+      <button class="btn-ghost btn-sm" id="btnAddSale">+ ثبت فروش</button>
+    </div>
+
+    <div class="card">
+      <h2>بهترین روز فروش</h2>
+      <p class="sub">هزینهٔ کیلوی بعدی (دان حاشیه‌ای) را با قیمت بازار مقایسه می‌کند — بفروش یا نگه‌دار؟</p>
+      <div class="grid2">
+        <label>قیمت بازار امروز (تومان/کیلو)<input id="bdMarket" type="number" min="0" inputmode="numeric" placeholder="78000"></label>
+        <label>&nbsp;<button class="btn-ghost btn-sm" id="btnBestDay" style="margin-top:3px">بررسی</button></label>
+      </div>
+      <div id="bdOut" class="sub" style="margin:8px 0 0"></div>
+    </div>
+
+    <div class="card">
+      <h2>اختلاف باسکول</h2>
+      <p class="sub">وزن فارم در برابر وزن خریدار — اختلاف ۳٪ هشدار می‌دهد.</p>
+      <div id="scaleList"></div>
+    </div>
+
+    <div class="card">
+      <h2>هزینه‌های دیررس <span class="tag" id="lateTag">—</span></h2>
+      <p class="sub">قبض‌ها و تسویه‌های بعد از فروش. دوره تا «قفل نهایی» باز می‌ماند.</p>
+      <div id="lateList"></div>
+      <div class="grid2" style="margin-top:8px">
+        <label>شرح<input id="lcTitle" placeholder="قبض برق، باربری"></label>
+        <label>مبلغ<input id="lcAmount" type="number" min="0" inputmode="numeric"></label>
+      </div>
+      <div class="row">
+        <button class="btn-ghost btn-sm" id="btnAddLate">+ ثبت هزینهٔ دیررس</button>
+        <button class="btn-danger btn-sm" id="btnLockCycle">قفل نهایی حساب</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>سهم تجهیزات مشترک</h2>
+      <p class="sub">ژنراتور، پمپ و ... بین گله‌های هم‌زمان — به نسبت روز-پرنده. جمع سهم‌ها دقیقاً برابر کل هزینه است.</p>
+      <label>عنوان<input id="scTitle" placeholder="گازوئیل ژنراتور"></label>
+      <div class="grid2">
+        <label>مبلغ<input id="scAmount" type="number" min="0" inputmode="numeric"></label>
+        <label>&nbsp;<button class="btn-ghost btn-sm" id="btnAddShared" style="margin-top:3px">+ ثبت</button></label>
+      </div>
+      <div id="scCycles" class="sub" style="margin-top:4px"></div>
+      <div id="scList" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2>فرمول و تولید دان</h2>
+      <p class="sub">قیمت نهاده را وارد کن؛ هزینهٔ هر کیلو فرمول حساب و با خرید واقعی مقایسه می‌شود.</p>
+      <div class="grid3">
+        <label>ذرت (تومان)<input id="mpCorn" type="number" min="0" inputmode="numeric"></label>
+        <label>سویا<input id="mpSoy" type="number" min="0" inputmode="numeric"></label>
+        <label>گندم<input id="mpWheat" type="number" min="0" inputmode="numeric"></label>
+      </div>
+      <div class="grid2">
+        <label>کنسانتره<input id="mpConc" type="number" min="0" inputmode="numeric"></label>
+        <label>سایر<input id="mpOther" type="number" min="0" inputmode="numeric"></label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnSaveMat">ذخیرهٔ قیمت نهاده</button>
+      <div class="grid2" style="margin-top:10px">
+        <label>مرحله<input id="fmStage" placeholder="آغازین / رشد / پایان"></label>
+        <label>برنامهٔ تولید بعدی (کیلو)<input id="fmPlan" type="number" min="0" inputmode="numeric" placeholder="3000"></label>
+      </div>
+      <div class="grid3">
+        <label>ذرت ٪<input id="fmCorn" type="number" min="0" max="100" inputmode="numeric" value="60"></label>
+        <label>سویا ٪<input id="fmSoy" type="number" min="0" max="100" inputmode="numeric" value="30"></label>
+        <label>گندم ٪<input id="fmWheat" type="number" min="0" max="100" inputmode="numeric" value="0"></label>
+      </div>
+      <div class="grid2">
+        <label>کنسانتره ٪<input id="fmConc" type="number" min="0" max="100" inputmode="numeric" value="10"></label>
+        <label>سایر ٪<input id="fmOther" type="number" min="0" max="100" inputmode="numeric" value="0"></label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnAddFormula">+ ثبت فرمول</button>
+      <div id="fmList" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2>مصرف به تفکیک بچ دان</h2>
+      <p class="sub">هر خرید یک شمارهٔ بچ دارد؛ مصرف روزانه از قدیمی‌ترین بچ شروع می‌شود.</p>
+      <div id="batchList"></div>
+    </div>
+  </section>
+
+  <!-- ================= گزارش ================= -->
+  <section class="tab" id="tab-report">
+    <div class="card">
+      <h2>کارنامهٔ گلهٔ جاری</h2>
+      <div id="reportBody"></div>
+      <div class="row noprint">
+        <button class="btn-dark" onclick="window.print()">چاپ / PDF</button>
+        <button class="btn-ghost" id="btnCsvCycle">خروجی CSV</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>مقایسهٔ تأمین‌کننده‌های جوجه <span class="tag" id="supTag">—</span></h2>
+      <p class="sub">کارنامهٔ هفتهٔ اول گله‌ها کنار هم — برای انتخاب تأمین‌کننده. چاپ‌پذیر.</p>
+      <div class="scroll" id="supplierTable"></div>
+    </div>
+    <div class="card">
+      <h2>مقایسهٔ دوره‌ها</h2>
+      <div class="scroll" id="cycleCompare"></div>
+    </div>
+  </section>
+
+  <!-- ================= بیشتر ================= -->
+  <section class="tab" id="tab-more">
+    <div class="card">
+      <h2>پشتیبان و بازگردانی</h2>
+      <p class="sub">هر هفته یک‌بار. فایل را برای خودت در واتساپ/تلگرام بفرست.</p>
+      <div class="row">
+        <button id="btnBackup">پشتیبان JSON</button>
+        <button class="btn-ghost" id="btnCsvAll">خروجی CSV</button>
+      </div>
+      <label class="filebtn" style="margin-top:8px;display:block;text-align:center;background:#e7f3f1;color:#0b5f58;border:1px solid #cfe8e3;border-radius:11px;padding:11px;font-size:13.5px;font-weight:600">
+        بازگردانی از فایل<input id="impFile" type="file" accept=".json,application/json" hidden>
+      </label>
+      <p class="sub" id="backupState" style="margin:8px 0 0"></p>
+    </div>
+
+    <div class="card">
+      <h2>تنظیمات</h2>
+      <div class="grid2">
+        <label>سقف هشدار تلفات روزانه (٪ گله)<input id="setMort" type="number" step="0.05" min="0" inputmode="decimal"></label>
+        <label>قیمت پیش‌فرض هر کیلو دان<input id="setFeedPrice" type="number" min="0" inputmode="numeric"></label>
+      </div>
+      <div class="grid3">
+        <label>آب/دان کمینه<input id="setWRmin" type="number" step="0.1" inputmode="decimal"></label>
+        <label>آب/دان بیشینه<input id="setWRmax" type="number" step="0.1" inputmode="decimal"></label>
+        <label>سقف افت آب (٪)<input id="setWRdrop" type="number" min="0" inputmode="numeric"></label>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnSaveSet">ذخیرهٔ تنظیمات</button>
+    </div>
+
+    <div class="card">
+      <h2>دربارهٔ برنامه</h2>
+      <p class="sub" style="margin:0">
+        طیبات پرو — نسخهٔ ۳ · کاملاً روی گوشی خودت کار می‌کند · هیچ داده‌ای به اینترنت فرستاده نمی‌شود.<br>
+        اطلاعات در حافظهٔ مرورگر ذخیره می‌شود؛ پشتیبان هفتگی یادت نرود.
+      </p>
+      <button class="btn-danger" id="btnWipe" style="margin-top:10px">پاک کردن همهٔ اطلاعات</button>
+    </div>
   </section>
 
 </main>
 
-<div id="storeWarn" style="display:none;background:#fffbeb;border-bottom:1px solid #fcd34d;color:#92400e;padding:9px 12px;font-size:13px;text-align:center">
-  ⚠️ این مرورگر اجازهٔ ذخیره نمی‌دهد. داده‌ها با بستن صفحه پاک می‌شوند — از دکمهٔ «پشتیبان JSON» استفاده کن.
+<nav>
+  <button data-tab="home" class="on"><i>🏠</i>خانه</button>
+  <button data-tab="log"><i>✍️</i>ثبت</button>
+  <button data-tab="flock"><i>🐔</i>گله</button>
+  <button data-tab="money"><i>💰</i>پول</button>
+  <button data-tab="report"><i>📊</i>گزارش</button>
+  <button data-tab="more"><i>⚙️</i>بیشتر</button>
+</nav>
+
+<div class="mask" id="calMask">
+  <div class="sheet">
+    <div class="cal-h">
+      <button id="calPrev">‹</button>
+      <b id="calTitle">—</b>
+      <button id="calNext">›</button>
+    </div>
+    <div class="cal-grid" id="calHead"></div>
+    <div class="cal-grid" id="calBody"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn-ghost btn-sm" id="calToday">امروز</button>
+      <button class="btn-ghost btn-sm" id="calClose">بستن</button>
+    </div>
+  </div>
 </div>
 
 <div id="toast"></div>
 
 <script>
 "use strict";
-var KEY = "teyebat";
-/* استاندارد تقریبی وزن جوجه گوشتی راس 308 (گرم) بر حسب سن */
-var STD = { 7:185, 14:465, 21:900, 28:1450, 35:2100, 42:2800 };
+/* =========================================================================
+   طیبات پرو v3 — تک‌فایل، آفلاین، بدون وابستگی
+   ========================================================================= */
 
-var $ = function (id) { return document.getElementById(id); };
-var db = { farm: { name: "", birds: 0, start: "" }, cost: { chick: 0, feed: 0, other: 0 }, days: [], meta: {} };
+/* ---------------- تقویم جلالی ----------------
+   تبدیل بر پایهٔ تقویم فارسی خود مرورگر (Intl) — بدون حساب دستی، بدون خطا. */
+var _PF = null, _PFBAD = false;
+function pfmt() {
+  if (_PF || _PFBAD) return _PF;
+  try { _PF = new Intl.DateTimeFormat("en-u-ca-persian-nu-latn", { year: "numeric", month: "numeric", day: "numeric", timeZone: "UTC" }); }
+  catch (e) { _PF = null; _PFBAD = true; }
+  return _PF;
+}
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+function toJ(iso) {
+  var f = pfmt();
+  if (!f) { var g = iso.split("-"); return { jy: +g[0], jm: +g[1], jd: +g[2], greg: true }; }
+  var parts = f.formatToParts(new Date(iso + "T12:00:00Z")), o = {};
+  parts.forEach(function (x) { if (x.type !== "literal") o[x.type] = parseInt(x.value, 10); });
+  return { jy: o.year, jm: o.month, jd: o.day };
+}
+var _anchor = {};
+function farAnchor(jy) {
+  if (_anchor[jy]) return _anchor[jy];
+  var gy = jy + 621, d, iso, j;
+  for (d = 17; d <= 24; d++) {
+    iso = gy + "-03-" + pad2(d);
+    j = toJ(iso);
+    if (j.jy === jy && j.jm === 1 && j.jd === 1) { _anchor[jy] = iso; return iso; }
+  }
+  for (d = 17; d <= 24; d++) {
+    iso = gy + "-04-" + pad2(d);
+    j = toJ(iso);
+    if (j.jy === jy && j.jm === 1 && j.jd === 1) { _anchor[jy] = iso; return iso; }
+  }
+  _anchor[jy] = gy + "-03-21";
+  return _anchor[jy];
+}
+function fromJ(jy, jm, jd) {
+  var a = farAnchor(jy), off = 0;
+  if (jm > 1) off += (jm <= 7) ? (jm - 1) * 31 : 186 + (jm - 7) * 30;
+  off += (jd - 1);
+  return addDays(a, off);
+}
+function jMonthLen(jy, jm) {
+  if (jm <= 6) return 31;
+  if (jm <= 11) return 30;
+  var len = diffDays(farAnchor(jy), farAnchor(jy + 1)) - 336;
+  return len === 30 ? 30 : 29;
+}
 
-/* ---------- خواندن و ذخیره ---------- */
-function load() {
-  try {
-    var raw = localStorage.getItem(KEY);
-    if (!raw) return;
-    var o = JSON.parse(raw);
-    if (o && o.farm) db.farm = { name: o.farm.name || "", birds: +o.farm.birds || 0, start: o.farm.start || "" };
-    if (o && o.cost) db.cost = { chick: +o.cost.chick || 0, feed: +o.cost.feed || 0, other: +o.cost.other || 0 };
-    if (o && Array.isArray(o.days)) db.days = o.days;
-    if (o && o.meta) db.meta = o.meta;
-  } catch (e) { /* حافظه در دسترس نیست */ }
+/* ---------------- اعداد و تاریخ ---------------- */
+function toEn(s) {
+  s = String(s == null ? "" : s);
+  var fa = "۰۱۲۳۴۵۶۷۸۹", ar = "٠١٢٣٤٥٦٧٨٩", i, c, out = "";
+  for (i = 0; i < s.length; i++) {
+    c = s.charAt(i);
+    if (fa.indexOf(c) > -1) out += fa.indexOf(c);
+    else if (ar.indexOf(c) > -1) out += ar.indexOf(c);
+    else if (c === "٫" || c === ",") out += ".";
+    else out += c;
+  }
+  return out;
 }
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(db)); }
-  catch (e) { toast("⚠️ ذخیره نشد. از دکمه «پشتیبان JSON» استفاده کن."); }
-}
-
-/* ---------- کمکی ---------- */
-function toast(msg) {
-  var t = $("toast");
-  t.textContent = msg; t.classList.add("show");
-  clearTimeout(t._tm);
-  t._tm = setTimeout(function () { t.classList.remove("show"); }, 2600);
-}
-function todayISO() {
-  var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
-  return d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+function nv(el) { var v = toEn(el && el.value); var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+function fa(n, d) {
+  var v = Number(n) || 0;
+  try { return v.toLocaleString("fa-IR", { maximumFractionDigits: d == null ? 0 : d }); }
+  catch (e) { return String(Math.round(v)); }
 }
 function faDate(iso) {
   if (!iso) return "—";
-  var p = iso.split("-");
-  try {
-    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("fa-IR",
-      { year: "numeric", month: "2-digit", day: "2-digit" });
-  } catch (e) { return iso; }
+  var j = toJ(iso);
+  try { return j.jy.toLocaleString("fa-IR") + "/" + pad2(j.jm).replace(/\d/g, function (x) { return "۰۱۲۳۴۵۶۷۸۹"[+x]; }) + "/" + pad2(j.jd).replace(/\d/g, function (x) { return "۰۱۲۳۴۵۶۷۸۹"[+x]; }); }
+  catch (e) { return iso; }
 }
-function nf(n, d) {
-  d = (d === undefined) ? 0 : d;
-  var v = Number(n) || 0;
-  try { return v.toLocaleString("fa-IR", { maximumFractionDigits: d }); }
-  catch (e) { return String(Math.round(v)); }
-}
+function todayISO() { var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
 function diffDays(a, b) {
   var A = new Date(a + "T00:00:00"), B = new Date(b + "T00:00:00");
   return Math.round((B - A) / 86400000);
 }
-function ageNow() {
-  if (!db.farm.start) return 0;
-  return Math.max(0, diffDays(db.farm.start, todayISO()));
+function addDays(iso, n) {
+  var d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n);
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
 }
-function standard(age) {
-  var keys = Object.keys(STD).map(Number).sort(function (a, b) { return a - b; });
-  var v = 0;
-  keys.forEach(function (k) { if (age >= k) v = STD[k]; });
-  return v;
-}
-function totals() {
-  var mort = 0, feed = 0, i, d;
-  for (i = 0; i < db.days.length; i++) {
-    d = db.days[i];
-    mort += +d.mort || 0;
-    feed += +d.feed || 0;
-  }
-  var birds = +db.farm.birds || 0;
-  var alive = Math.max(0, birds - mort);
-  var wRow = null;
-  for (i = 0; i < db.days.length; i++) {
-    d = db.days[i];
-    if ((+d.w || 0) > 0 && (!wRow || d.date > wRow.date)) wRow = d;
-  }
-  var avgW = wRow ? +wRow.w : 0;
-  var fcr = (feed > 0 && alive > 0 && avgW > 0) ? feed / ((alive * avgW) / 1000) : 0;
-  var age = ageNow();
-  var std = standard(age);
-  var liveKg = (alive * avgW) / 1000;
+
+/* ---------------- استاندارد نژاد ---------------- */
+var STD = { 7: 185, 14: 465, 21: 900, 28: 1450, 35: 2100, 42: 2800 };
+var BREED_NAME = { ross308: "راس ۳۰۸", ross708: "راس ۷۰۸", cobb500: "کاب ۵۰۰", custom: "سایر" };
+var VAC_TEMPLATE = [
+  { day: 1, name: "برونشیت H120 + نیوکاسل (قطره)" },
+  { day: 7, name: "نیوکاسل B1 (قطره/اسپری)" },
+  { day: 12, name: "گامبورو (قطره)" },
+  { day: 18, name: "گامبورو (تزریق)" },
+  { day: 21, name: "نیوکاسل لاسوتا (آب)" },
+  { day: 24, name: "برونشیت (آب)" },
+  { day: 28, name: "نیوکاسل (آب)" }
+];
+
+/* ---------------- ذخیره‌سازی ---------------- */
+var KEY = "teyebat-pro";
+var KEY_OLD = "teyebat";
+var S = null;
+var uidn = 0;
+function uid(p) { uidn++; return p + Date.now().toString(36) + uidn.toString(36); }
+function blank() {
   return {
-    mort: mort, feed: feed, birds: birds, alive: alive, avgW: avgW, fcr: fcr,
-    age: age, std: std, liveKg: liveKg,
-    mortPct: birds ? (mort / birds) * 100 : 0,
-    pct: std ? (avgW / std) * 100 : 0,
-    livability: birds ? (alive / birds) * 100 : 0
+    v: 3, house: [], cycle: [], log: [], vac: [], med: [], feed: [], cost: [], sale: [],
+    farm: [], weather: [], gen: [], necropsy: [], biosec: [], between: [],
+    feedFormula: [], feedBatch: [], batchUse: [], lateCost: [], sharedCost: [], permit: [],
+    syncQueue: [], audit: [],
+    waterRule: { ratioMin: 1.6, ratioMax: 2.2, dropPct: 15 },
+    settings: { mortTh: 0.2, feedPrice: 0 }, meta: {}
   };
 }
-/* EPEF = (درصد زنده‌ماندگی × وزن زنده به کیلو) ÷ (سن × FCR) × 100 */
-function epef(t) {
-  if (!t.age || !t.fcr || !t.avgW || !t.birds) return 0;
-  return (t.livability * (t.avgW / 1000)) / (t.age * t.fcr) * 100;
+function canStore() {
+  try { localStorage.setItem("tbt", "1"); localStorage.removeItem("tbt"); return true; } catch (e) { return false; }
 }
-function costs(t) {
-  var c = db.cost;
-  var chick = (+c.chick || 0) * t.birds;
-  var feed = (+c.feed || 0) * t.feed;
-  var other = +c.other || 0;
-  if (chick + feed + other <= 0) return { has: false, total: 0, perKg: 0 };
-  var total = chick + feed + other;
-  return { has: true, total: total, perKg: t.liveKg > 0 ? total / t.liveKg : 0, chick: chick, feed: feed, other: other };
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); return true; }
+  catch (e) { toast("⚠️ ذخیره نشد — حافظه پر است یا اجازه ندارد."); return false; }
+}
+function migrateOld() {
+  var raw;
+  try { raw = localStorage.getItem(KEY_OLD); } catch (e) { return false; }
+  if (!raw) return false;
+  var o;
+  try { o = JSON.parse(raw); } catch (e) { return false; }
+  if (!o || !o.farm || !o.farm.start) return false;
+  var hid = uid("h"), cid = uid("c");
+  S.house.push({ id: hid, name: o.farm.name || "سالن ۱", cap: +o.farm.birds || 0 });
+  S.cycle.push({
+    id: cid, houseId: hid, start: o.farm.start, birds: +o.farm.birds || 0,
+    chickPrice: (o.cost && +o.cost.chick) || 0, breed: "ross308",
+    std: JSON.parse(JSON.stringify(STD)), status: "open", createdAt: todayISO() || ""
+  });
+  (o.days || []).forEach(function (d) {
+    S.log.push({ id: uid("l"), cycleId: cid, date: d.date, mort: +d.mort || 0, cull: 0, cause: "", feed: +d.feed || 0, water: 0, w: +d.w || 0, ws: null, note: "" });
+  });
+  var totalFeed = 0, i;
+  for (i = 0; i < S.log.length; i++) totalFeed += S.log[i].feed;
+  if (o.cost && +o.cost.feed > 0 && totalFeed > 0) {
+    S.feed.push({ id: uid("f"), cycleId: cid, date: o.farm.start, kg: totalFeed, price: +o.cost.feed });
+  }
+  if (o.cost && +o.cost.other > 0) {
+    S.cost.push({ id: uid("k"), cycleId: cid, date: todayISO(), title: "سایر هزینه‌ها (منتقل‌شده)", amount: +o.cost.other });
+  }
+  if (o.meta && o.meta.lastBackup) S.meta.lastBackup = o.meta.lastBackup;
+  return true;
+}
+var DID_MIGRATE = false;
+function load() {
+  var raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
+  if (raw) {
+    try {
+      var o = JSON.parse(raw);
+      if (o && o.v === 3) { S = o; }
+    } catch (e) { /* خراب */ }
+  }
+  if (!S) {
+    S = blank();
+    if (migrateOld()) DID_MIGRATE = true;
+  }
+  ["house", "cycle", "log", "vac", "med", "feed", "cost", "sale",
+   "farm", "weather", "gen", "necropsy", "biosec", "between",
+   "feedFormula", "feedBatch", "batchUse", "lateCost", "sharedCost", "permit",
+   "syncQueue", "audit"].forEach(function (k) {
+    if (!Array.isArray(S[k])) S[k] = [];
+  });
+  if (!S.settings) S.settings = { mortTh: 0.2, feedPrice: 0 };
+  if (!S.waterRule) S.waterRule = { ratioMin: 1.6, ratioMax: 2.2, dropPct: 15 };
+  if (!S.meta) S.meta = {};
 }
 
-/* ---------- هشدارها ---------- */
-function alerts(t) {
-  var out = [], i;
-  if (!db.farm.start) return out;
+/* ---------------- محاسبات ---------------- */
+var ACTIVE = null;
 
-  /* تلفات روزانه — سه روز آخر بررسی می‌شود */
-  var days = db.days.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-  var window3 = days.slice(-3);
-  var worst = null;
-  for (i = 0; i < window3.length; i++) {
-    var aliveBefore = (t.alive + (+window3[i].mort || 0)) || 1;
-    var dailyPct = ((+window3[i].mort || 0) / aliveBefore) * 100;
-    if (!worst || dailyPct > worst.pct) worst = { pct: dailyPct, row: window3[i] };
+function cyclesSorted() {
+  return S.cycle.slice().sort(function (a, b) { return a.start < b.start ? 1 : -1; });
+}
+function houseName(id) {
+  for (var i = 0; i < S.house.length; i++) if (S.house[i].id === id) return S.house[i].name;
+  return "—";
+}
+function cycleOf(id) {
+  for (var i = 0; i < S.cycle.length; i++) if (S.cycle[i].id === id) return S.cycle[i];
+  return null;
+}
+function logsOf(cid) {
+  return S.log.filter(function (l) { return l.cycleId === cid; })
+    .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+}
+function standardFor(cy, age) {
+  var std = (cy && cy.std) || STD;
+  var keys = Object.keys(std).map(Number).sort(function (a, b) { return a - b; });
+  var v = 0;
+  keys.forEach(function (k) { if (age >= k) v = std[k]; });
+  return v;
+}
+function calc(cid) {
+  var cy = cycleOf(cid);
+  if (!cy) return null;
+  var logs = logsOf(cid);
+  var mort = 0, cull = 0, feed = 0, water = 0, i, l;
+  for (i = 0; i < logs.length; i++) {
+    l = logs[i];
+    mort += +l.mort || 0; cull += +l.cull || 0;
+    feed += +l.feed || 0; water += +l.water || 0;
   }
-  if (worst && worst.pct >= 0.4) {
-    out.push({ level: "bad", text: "🚨 تلفات " + faDate(worst.row.date) + ": " + nf(worst.row.mort) + " قطعه (" + nf(worst.pct, 2) + "٪ گله). بالاتر از حد معمول — دما، تهویه و آب را چک کن و به دامپزشک خبر بده." });
-  } else if (worst && worst.pct >= 0.2) {
-    out.push({ level: "warn", text: "⚠️ تلفات " + faDate(worst.row.date) + ": " + nf(worst.pct, 2) + "٪ گله. کمی بالاست — زیر نظر بگیر." });
+  var birds = +cy.birds || 0;
+  var alive = Math.max(0, birds - mort - cull);
+  var lastW = null, lastWs = null;
+  for (i = 0; i < logs.length; i++) {
+    if ((+logs[i].w || 0) > 0) { lastW = +logs[i].w; lastWs = logs[i].ws || null; }
+  }
+  var age = Math.max(0, diffDays(cy.start, todayISO()));
+  var std = standardFor(cy, age);
+  var fcr = (feed > 0 && alive > 0 && lastW > 0) ? feed / ((alive * lastW) / 1000) : 0;
+  var liveKg = (alive * lastW) / 1000;
+  var livability = birds ? (alive / birds) * 100 : 0;
+  var epef = (age > 0 && fcr > 0 && lastW > 0) ? (livability * (lastW / 1000)) / (age * fcr) * 100 : 0;
+
+  /* پول */
+  var chickCost = birds * (+cy.chickPrice || 0);
+  var feedKg = 0, feedCost = 0;
+  S.feed.filter(function (f) { return f.cycleId === cid; }).forEach(function (f) {
+    feedKg += +f.kg || 0; feedCost += (+f.kg || 0) * (+f.price || 0);
+  });
+  var otherCost = 0;
+  S.cost.filter(function (k) { return k.cycleId === cid; }).forEach(function (k) { otherCost += +k.amount || 0; });
+  arr("lateCost").filter(function (k) { return k.cycleId === cid; }).forEach(function (k) { otherCost += +k.amount || 0; });
+  otherCost += sharedAlloc(cid);
+  var totalCost = chickCost + feedCost + otherCost;
+  var saleKg = 0, saleAmount = 0, received = 0;
+  S.sale.filter(function (s) { return s.cycleId === cid; }).forEach(function (s) {
+    var kg = +s.kg || 0, price = +s.price || 0, ded = +s.ded || 0, paid = +s.paid || 0;
+    saleKg += kg; saleAmount += kg * price - ded; received += paid;
+  });
+  var costPerKg = liveKg > 0 ? totalCost / liveKg : 0;
+  var stock = feedKg - feed;
+  var last7 = logs.slice(-7), sum7 = 0;
+  last7.forEach(function (x) { sum7 += +x.feed || 0; });
+  var dailyFeed = last7.length ? sum7 / last7.length : 0;
+  var daysLeft = dailyFeed > 0 ? stock / dailyFeed : 0;
+
+  return {
+    cy: cy, logs: logs, birds: birds, alive: alive, mort: mort, cull: cull,
+    mortPct: birds ? (mort + cull) / birds * 100 : 0,
+    feed: feed, water: water, avgW: lastW || 0, ws: lastWs,
+    age: age, std: std, pct: std ? (lastW || 0) / std * 100 : 0,
+    fcr: fcr, epef: epef, liveKg: liveKg, livability: livability,
+    chickCost: chickCost, feedKg: feedKg, feedCost: feedCost, otherCost: otherCost,
+    totalCost: totalCost, costPerKg: costPerKg,
+    saleKg: saleKg, saleAmount: saleAmount, received: received,
+    balance: saleAmount - received,
+    profit: saleAmount - totalCost,
+    stock: stock, daysLeft: daysLeft,
+    lastDate: logs.length ? logs[logs.length - 1].date : null
+  };
+}
+
+/* ---------------- فاز ۱: توابع عملیاتی ---------------- */
+function arr(k) { return Array.isArray(S[k]) ? S[k] : []; }
+function heatThreshold(age) { return age >= 28 ? 31 : age >= 14 ? 32 : 33; }
+function tomorrowISO() { return addDays(todayISO(), 1); }
+function weatherOn(date) {
+  var w = arr("weather"), i;
+  for (i = 0; i < w.length; i++) if (w[i].date === date) return w[i];
+  return null;
+}
+function lastGenTest() {
+  var g = arr("gen"), best = null, i;
+  for (i = 0; i < g.length; i++) if (g[i].tested && (!best || g[i].date > best)) best = g[i].date;
+  return best;
+}
+function supplierTable() {
+  var map = {}, out = [];
+  arr("cycle").forEach(function (cy) {
+    var s = (cy.chickSupplier || "").trim();
+    if (!s) return;
+    if (!map[s]) map[s] = { supplier: s, n: 0, arr: 0, arrN: 0, cart: 0, cartN: 0, d7: 0, d7N: 0 };
+    var m = map[s]; m.n++;
+    if (+cy.arrivalWeight > 0) { m.arr += +cy.arrivalWeight; m.arrN++; }
+    if (cy.cartonDead != null && cy.cartonDead !== "" && +cy.birds > 0) { m.cart += (+cy.cartonDead / +cy.birds) * 100; m.cartN++; }
+    if (+cy.day7Weight > 0) { m.d7 += +cy.day7Weight; m.d7N++; }
+  });
+  Object.keys(map).forEach(function (k) {
+    var m = map[k];
+    out.push({ supplier: m.supplier, n: m.n, avgArr: m.arrN ? m.arr / m.arrN : 0, avgCart: m.cartN ? m.cart / m.cartN : 0, avgD7: m.d7N ? m.d7 / m.d7N : 0 });
+  });
+  return out;
+}
+function biosecPct(b) {
+  var done = 0;
+  if (b.carcassBurned) done++;
+  if (b.boots) done++;
+  if (b.disinfect) done++;
+  return Math.round(done / 3 * 100);
+}
+function necropsiesOf(cid) {
+  return arr("necropsy").filter(function (n) { return n.cycleId === cid; })
+    .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+}
+function betweenOf(cid) {
+  var b = arr("between"), i;
+  for (i = 0; i < b.length; i++) if (b[i].cycleId === cid) return b[i];
+  return null;
+}
+function betweenProgress(cid) {
+  var e = betweenOf(cid);
+  if (!e || !e.items.length) return null;
+  return { done: e.items.filter(function (x) { return x.done; }).length, total: e.items.length };
+}
+function sharedAlloc(cid) { return 0; } /* فاز ۲ — هنوز پیاده نشده */
+
+/* ---------------- فاز ۲: توابع مالی و انبار ---------------- */
+var MATS = ["ذرت", "سویا", "گندم", "کنسانتره", "سایر"];
+function matPrices() {
+  var m = (S.settings && S.settings.mat) || null;
+  if (!m) m = { "ذرت": 22000, "سویا": 35000, "گندم": 20000, "کنسانتره": 30000, "سایر": 0 };
+  return m;
+}
+function formulaCost(f) {
+  var mp = matPrices(), sum = 0;
+  (f.parts || []).forEach(function (p) {
+    sum += (Math.min(100, Math.max(0, +p.pct || 0)) / 100) * (+mp[p.mat] || 0);
+  });
+  return sum;
+}
+function avgBuyPrice(cid) {
+  var fs = arr("feed").filter(function (f) { return f.cycleId === cid; });
+  if (!fs.length) return 0;
+  var kg = 0, cost = 0;
+  fs.forEach(function (f) { kg += +f.kg || 0; cost += (+f.kg || 0) * (+f.price || 0); });
+  return kg > 0 ? cost / kg : 0;
+}
+function batchReport(cid) {
+  var fs = arr("feed").filter(function (f) { return f.cycleId === cid; })
+    .map(function (f) { return { id: f.id, date: f.date, kg: +f.kg || 0, price: +f.price || 0, batch: f.batch || "بدون بچ", plan: +f.planKg || 0, used: 0, left: 0 }; })
+    .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  var qi = 0, remain = fs.map(function (f) { return f.kg; });
+  logsOf(cid).forEach(function (l) {
+    var need = +l.feed || 0;
+    while (need > 0.001 && qi < fs.length) {
+      var take = Math.min(need, remain[qi]);
+      remain[qi] -= take; need -= take; fs[qi].used += take;
+      if (remain[qi] <= 0.001) qi++;
+    }
+  });
+  fs.forEach(function (f) { f.left = f.kg - f.used; });
+  return fs;
+}
+function scaleDiff(s) {
+  var farm = +s.farmKg || 0, buyer = +s.buyerKg || 0;
+  if (farm <= 0 || buyer <= 0) return null;
+  return { farm: farm, buyer: buyer, kg: buyer - farm, pct: (buyer - farm) / farm * 100 };
+}
+function nextKgCost(c) {
+  if (!c) return 0;
+  var last7 = c.logs.slice(-7), sum = 0;
+  last7.forEach(function (x) { sum += +x.feed || 0; });
+  var feedDay = last7.length ? sum / last7.length : 0;
+  var fp = +S.settings.feedPrice || 0;
+  if (!fp) {
+    var fs = arr("feed").filter(function (f) { return f.cycleId === c.cy.id; });
+    if (fs.length) fp = +fs[fs.length - 1].price || 0;
+  }
+  var wpts = c.logs.filter(function (l) { return (+l.w || 0) > 0; });
+  var gainBird = 0;
+  if (wpts.length >= 2) {
+    var a = wpts[wpts.length - 2], b = wpts[wpts.length - 1];
+    var dd = diffDays(a.date, b.date);
+    if (dd > 0) gainBird = ((+b.w) - (+a.w)) / dd;
+  }
+  var gainFlockKg = gainBird * (c.alive || 0) / 1000;
+  if (feedDay <= 0 || fp <= 0 || gainFlockKg <= 0) return 0;
+  return (feedDay * fp) / gainFlockKg;
+}
+function birdDays(cid) {
+  var cy = cycleOf(cid); if (!cy) return 0;
+  var logs = logsOf(cid), alive = +cy.birds || 0, i, sum = 0;
+  if (!logs.length) return alive * Math.max(1, diffDays(cy.start, todayISO()) + 1);
+  for (i = 0; i < logs.length; i++) {
+    alive = Math.max(0, alive - (+logs[i].mort || 0) - (+logs[i].cull || 0));
+    sum += alive;
+  }
+  var extra = diffDays(logs[logs.length - 1].date, todayISO());
+  if (extra > 0) sum += alive * extra;
+  return sum;
+}
+function sharedShares(sc) {
+  var ids = (sc.cycleIds || []).filter(function (x) { return cycleOf(x); });
+  var out = [], bd = {}, sum = 0, i;
+  for (i = 0; i < ids.length; i++) { bd[ids[i]] = birdDays(ids[i]); sum += bd[ids[i]]; }
+  var acc = 0;
+  for (i = 0; i < ids.length; i++) {
+    var a;
+    if (i === ids.length - 1) a = (+sc.amount || 0) - acc;
+    else { a = sum > 0 ? Math.round((+sc.amount || 0) * bd[ids[i]] / sum) : 0; acc += a; }
+    out.push({ cycleId: ids[i], amount: a, birdDays: bd[ids[i]] });
+  }
+  return out;
+}
+function sharedAlloc(cid) {
+  var total = 0;
+  arr("sharedCost").forEach(function (sc) {
+    if (!Array.isArray(sc.cycleIds) || sc.cycleIds.indexOf(cid) < 0) return;
+    sharedShares(sc).forEach(function (s) { if (s.cycleId === cid) total += s.amount; });
+  });
+  return total;
+}
+function locked() {
+  var cy = ACTIVE ? cycleOf(ACTIVE) : null;
+  if (cy && cy.locked) { toast("🚫 این دوره قفل شده — ویرایش ممنوع."); return true; }
+  return false;
+}
+
+/* ---------------- هشدارها ---------------- */
+function alertsOf(cid) {
+  var c = calc(cid), out = [], i;
+  if (!c) return out;
+  var today = todayISO();
+
+  /* ثبت نشده */
+  if (c.age >= 1 && c.lastDate !== today) {
+    out.push({ lv: "warn", t: "📝 امروز ثبت نشده. «صفر تلفات» با «ثبت نشده» فرق دارد — همین حالا ثبت کن." });
   }
 
-  /* تلفات تجمعی */
-  if (t.mortPct >= 5) {
-    out.push({ level: "bad", text: "🚨 تلفات کل به " + nf(t.mortPct, 1) + "٪ رسیده. در یک دورهٔ سالم باید زیر ۵٪ بماند. علت را ریشه‌یابی کن." });
-  } else if (t.mortPct >= 3.5) {
-    out.push({ level: "warn", text: "⚠️ تلفات کل " + nf(t.mortPct, 1) + "٪ است. زیر ۵٪ نگهش دار." });
+  /* تلفات غیرعادی */
+  var logs = c.logs, n = logs.length;
+  if (n >= 4) {
+    var last = logs[n - 1], prev = logs.slice(Math.max(0, n - 4), n - 1);
+    var sum = 0;
+    prev.forEach(function (x) { sum += (+x.mort || 0) + (+x.cull || 0); });
+    var avg = sum / (prev.length || 1);
+    var aliveBefore = Math.max(1, c.alive + (+last.mort || 0) + (+last.cull || 0));
+    var pctToday = ((+last.mort || 0) + (+last.cull || 0)) / aliveBefore * 100;
+    var th = +S.settings.mortTh || 0.2;
+    if (pctToday > Math.max(th, avg * 1.5) && pctToday > 0) {
+      out.push({ lv: "bad", t: "🚨 تلفات " + faDate(last.date) + ": " + fa(pctToday, 2) + "٪ گله (میانگین سه روز قبل " + fa((avg / aliveBefore) * 100, 2) + "٪). دما، تهویه و آب را چک کن و به دامپزشک خبر بده." });
+    }
+  } else if (n >= 1) {
+    var l0 = logs[n - 1];
+    var pb = ((+l0.mort || 0) + (+l0.cull || 0)) / Math.max(1, c.alive + (+l0.mort || 0) + (+l0.cull || 0)) * 100;
+    if (pb > (+S.settings.mortTh || 0.2) * 2) {
+      out.push({ lv: "bad", t: "🚨 تلفات " + faDate(l0.date) + " برابر " + fa(pb, 2) + "٪ گله است — بالاتر از سقف." });
+    }
   }
 
   /* وزن */
-  if (t.avgW && t.std) {
-    if (t.pct < 90) {
-      out.push({ level: "bad", text: "🚨 وزن گله فقط " + nf(t.pct, 0) + "٪ استاندارد است. عقب‌ماندگی جدی — سریع با دامپزشک تماس بگیر و دان و دما را بازبینی کن." });
-    } else if (t.pct < 95) {
-      out.push({ level: "warn", text: "⚠️ وزن گله " + nf(t.pct, 0) + "٪ استاندارد است. کمی عقب است." });
+  if (c.avgW && c.std) {
+    if (c.pct < 90) out.push({ lv: "bad", t: "🚨 وزن " + fa(c.pct, 0) + "٪ استاندارد. عقب‌ماندگی جدی — دان، دما و سلامت را بازبینی کن." });
+    else if (c.pct < 95) out.push({ lv: "warn", t: "⚠️ وزن " + fa(c.pct, 0) + "٪ استاندارد. کمی عقب است." });
+  } else if (c.age >= 7) {
+    out.push({ lv: "warn", t: "⚠️ وزنی ثبت نشده. هفته‌ای یک‌بار ۱۰ تا ۲۰ جوجه را وزن کن." });
+  }
+
+  /* واکسن */
+  var vs = S.vac.filter(function (v) { return v.cycleId === cid; });
+  var over = [], soon = [];
+  vs.forEach(function (v) {
+    if (v.done) return;
+    var dd = diffDays(today, v.date);
+    if (dd <= 0) over.push(v); else if (dd <= 2) soon.push(v);
+  });
+  if (over.length) {
+    out.push({ lv: "bad", t: "💉 واکسن عقب‌افتاده: " + over.map(function (v) { return v.name + " (سن " + fa(v.day) + ")"; }).join("، ") });
+  }
+  if (soon.length) {
+    out.push({ lv: "warn", t: "💉 واکسن نزدیک: " + soon.map(function (v) { return v.name + " — " + faDate(v.date); }).join("، ") });
+  }
+
+  /* دان */
+  if (c.stock <= 0) {
+    out.push({ lv: "warn", t: "🌾 موجودی دان صفر یا منفی است. دان مصرفی از خرید بیشتر شده — خرید را ثبت کن." });
+  } else if (c.daysLeft > 0 && c.daysLeft < 2) {
+    out.push({ lv: "warn", t: "🌾 دان فقط برای " + fa(c.daysLeft, 1) + " روز دیگر است. خرید را هماهنگ کن." });
+  }
+
+  /* پرهیز دارو */
+  var act = activeWithdrawal(cid);
+  if (act) out.push({ lv: "bad", t: "🚫 دورهٔ پرهیز «" + act.name + "» فعال است تا " + faDate(act.end) + " — فروش این گله قفل است." });
+
+  /* افت آب (فاز ۱) */
+  var wr = S.waterRule || { ratioMin: 1.6, ratioMax: 2.2, dropPct: 15 };
+  var ratios = [];
+  c.logs.forEach(function (l) {
+    if ((+l.feed || 0) > 0 && (+l.water || 0) > 0) ratios.push({ date: l.date, r: (+l.water) / (+l.feed) });
+  });
+  if (ratios.length) {
+    var lastR = ratios[ratios.length - 1];
+    var prevR = ratios.slice(Math.max(0, ratios.length - 4), ratios.length - 1);
+    var sumR = 0; prevR.forEach(function (x) { sumR += x.r; });
+    var avgR = prevR.length ? sumR / prevR.length : 0;
+    var rMin = +wr.ratioMin || 1.6, rMax = +wr.ratioMax || 2.2, rDrop = +wr.dropPct || 15;
+    if (lastR.r < rMin || lastR.r > rMax) {
+      out.push({ lv: "warn", t: "💧 نسبت آب به دان در " + faDate(lastR.date) + " برابر " + fa(lastR.r, 2) + " شد (سالم: " + fa(rMin, 1) + " تا " + fa(rMax, 1) + "). کنتور و نیپل‌ها را چک کن." });
+    } else if (avgR > 0 && lastR.r < avgR * (1 - rDrop / 100)) {
+      out.push({ lv: "bad", t: "🚨 افت ناگهانی مصرف آب در " + faDate(lastR.date) + ": نسبت " + fa(lastR.r, 2) + " در برابر میانگین " + fa(avgR, 2) + " — بیش از " + fa(rDrop, 0) + "٪ کاهش. آب و فشار آب را فوراً چک کن." });
     }
   }
 
-  /* FCR */
-  if (t.fcr && t.age >= 25 && t.fcr > 2) {
-    out.push({ level: "warn", text: "⚠️ ضریب تبدیل " + nf(t.fcr, 2) + " است — بالاتر از حد مطلوب. هدر رفتن دان را چک کن (دان‌ریزی، کیفیت دان، بیماری)." });
+  /* گرمای فردا (فاز ۱) */
+  var wf = weatherOn(tomorrowISO());
+  if (wf && +wf.tmax > 0) {
+    var thH = heatThreshold(c.age);
+    if (+wf.tmax >= thH + 2) out.push({ lv: "bad", t: "🌡️ پیش‌بینی فردا " + fa(+wf.tmax, 0) + "° — بالاتر از حد تحمل این سن (" + fa(thH) + "°). از امشب تهویه، سایه و آب را آماده کن." });
+    else if (+wf.tmax >= thH) out.push({ lv: "warn", t: "🌡️ پیش‌بینی فردا " + fa(+wf.tmax, 0) + "° در برابر حد " + fa(thH) + "° برای سن " + fa(c.age) + " روز. آماده باش." });
   }
 
-  /* نبود وزن‌کشی */
-  var lastW = null;
-  for (i = 0; i < db.days.length; i++) {
-    if ((+db.days[i].w || 0) > 0 && (!lastW || db.days[i].date > lastW)) lastW = db.days[i].date;
-  }
-  var ageN = ageNow();
-  if (ageN >= 7) {
-    if (!lastW) {
-      out.push({ level: "warn", text: "⚠️ هنوز هیچ وزنی ثبت نکرده‌ای. هفته‌ای یک‌بار ۱۰ جوجه را وزن کن — بدون وزن، مقایسه با استاندارد ممکن نیست." });
-    } else if (diffDays(lastW, todayISO()) > 7) {
-      out.push({ level: "warn", text: "⚠️ " + nf(diffDays(lastW, todayISO())) + " روز است وزن ثبت نکرده‌ای. وزن‌کشی هفتگی را انجام بده." });
+  /* ژنراتور (فاز ۱) */
+  var gT = lastGenTest();
+  if (!gT) out.push({ lv: "warn", t: "⚙️ هنوز تست ژنراتور ثبت نشده — هر هفته یک‌بار تست، سوخت و آژیر را چک کن." });
+  else if (diffDays(gT, today) >= 8) out.push({ lv: "warn", t: "⚙️ " + fa(diffDays(gT, today)) + " روز است ژنراتور تست نشده (حد نرمال: هفتگی). امروز تست کن." });
+
+  /* کارهای بین دو دوره (فاز ۱) */
+  var prevC = arr("cycle").filter(function (x) { return x.houseId === c.cy.houseId && x.id !== cid && x.start < c.cy.start; })
+    .sort(function (a, b) { return b.start < a.start ? -1 : 1; });
+  if (prevC.length) {
+    if (prevC[0].status !== "closed") {
+      out.push({ lv: "warn", t: "🧹 دورهٔ قبلی همین سالن (" + faDate(prevC[0].start) + ") هنوز بسته نشده. «بستن دوره» و چک‌لیست بین دو دوره را انجام بده." });
+    } else {
+      var bpA = betweenProgress(prevC[0].id);
+      if (bpA && bpA.done < bpA.total) out.push({ lv: "bad", t: "🧹 چک‌لیست بین دو دورهٔ قبلی " + fa(bpA.total - bpA.done) + " مورد از " + fa(bpA.total) + " مانده (تخلیه، شست‌وشو، ضدعفونی، استراحت). گلهٔ جدید را بدون آن ادامه نده." });
     }
   }
+
+  /* اختلاف باسکول (فاز ۲) */
+  arr("sale").forEach(function (s) {
+    if (s.cycleId !== cid) return;
+    var sd = scaleDiff(s);
+    if (!sd) return;
+    var ap = Math.abs(sd.pct);
+    if (ap >= 3) out.push({ lv: "bad", t: "⚖️ اختلاف باسکول " + faDate(s.date) + ": فارم " + fa(sd.farm) + " در برابر خریدار " + fa(sd.buyer) + " کیلو — " + fa(sd.pct, 1) + "٪ (حدود " + fa(Math.abs(sd.kg) * (+s.price || 0)) + " تومان). اعتراض و پیگیری کن." });
+    else if (ap >= 1.5) out.push({ lv: "warn", t: "⚖️ اختلاف باسکول " + faDate(s.date) + ": " + fa(sd.pct, 1) + "٪ — زیر نظر بگیر." });
+  });
 
   /* پشتیبان */
-  if (db.meta && db.meta.lastBackup) {
-    var sinceB = diffDays(db.meta.lastBackup, todayISO());
-    if (sinceB > 7) out.push({ level: "warn", text: "⚠️ " + nf(sinceB) + " روز است پشتیبان نگرفته‌ای. یک بار «پشتیبان JSON» را بزن و فایل را برای خودت بفرست." });
-  } else if (db.days.length >= 3) {
-    out.push({ level: "warn", text: "⚠️ هنوز پشتیبان نگرفته‌ای. اگر حافظهٔ مرورگر پاک شود، همهٔ این داده‌ها می‌رود." });
+  var lastB = S.meta.lastBackup;
+  if (lastB) {
+    var sb = diffDays(lastB, today);
+    if (sb > 7) out.push({ lv: "warn", t: "💾 " + fa(sb) + " روز است پشتیبان نگرفته‌ای." });
+  } else if (S.log.length >= 3) {
+    out.push({ lv: "warn", t: "💾 هنوز پشتیبان نگرفته‌ای. اگر حافظهٔ مرورگر پاک شود همه‌چیز می‌رود." });
   }
 
+  if (!out.length) out.push({ lv: "ok", t: "✅ همه‌چیز مرتب است. ثبت امروز انجام شده و هشداری نیست." });
   return out;
 }
-
-/* ---------- نمودار ---------- */
-function drawChart(t) {
-  var box = $("chart");
-  if (!db.farm.start || !db.days.length) {
-    box.innerHTML = "<p class=\"empty\">بعد از ثبت اولین وزن، نمودار اینجا کشیده می‌شود.</p>";
-    return;
+function activeWithdrawal(cid) {
+  var today = todayISO(), i, m, end;
+  for (i = 0; i < S.med.length; i++) {
+    m = S.med[i];
+    if (m.cycleId !== cid) continue;
+    end = addDays(m.start, +m.days || 0);
+    if (diffDays(today, end) >= 0) return { name: m.name, end: end };
   }
-  var pts = [];
-  db.days.forEach(function (d) {
-    var w = +d.w || 0;
-    if (w > 0) pts.push({ x: diffDays(db.farm.start, d.date), y: w });
-  });
-  pts.sort(function (a, b) { return a.x - b.x; });
-  if (!pts.length) {
-    box.innerHTML = "<p class=\"empty\">وزنی ثبت نشده. هفته‌ای یک‌بار وزن میانگین را وارد کن.</p>";
-    return;
-  }
+  return null;
+}
 
-  var W = 340, H = 200, L = 40, R = 8, T = 10, B = 26;
-  var maxX = Math.max(42, pts[pts.length - 1].x);
+/* ---------------- نمودارها ---------------- */
+function svgWeight(c) {
+  var wpts = [];
+  c.logs.forEach(function (l) { if ((+l.w || 0) > 0) wpts.push({ x: diffDays(c.cy.start, l.date), y: +l.w }); });
+  if (!wpts.length) return "<p class=\"empty\">بعد از اولین وزن‌کشی، نمودار اینجا کشیده می‌شود.</p>";
+  var W = 340, H = 190, L = 42, R = 8, T = 12, B = 24;
+  var maxX = Math.max(42, wpts[wpts.length - 1].x);
   var maxY = 3000;
-  pts.forEach(function (p) { if (p.y > maxY) maxY = p.y * 1.15; });
-
+  wpts.forEach(function (p) { if (p.y > maxY) maxY = p.y * 1.15; });
   function px(x) { return L + (x / maxX) * (W - L - R); }
   function py(y) { return H - B - (y / maxY) * (H - T - B); }
-
-  var svg = "<svg viewBox=\"0 0 " + W + " " + H + "\" role=\"img\" aria-label=\"نمودار وزن\">";
-  /* خطوط افقی */
-  var gy = [0, 500, 1000, 1500, 2000, 2500, 3000];
-  gy.forEach(function (v) {
+  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" style=\"width:100%;height:auto\">";
+  [0, 500, 1000, 1500, 2000, 2500, 3000].forEach(function (v) {
     if (v > maxY) return;
-    svg += "<line x1=\"" + L + "\" y1=\"" + py(v) + "\" x2=\"" + (W - R) + "\" y2=\"" + py(v) +
-      "\" stroke=\"#e8eeeb\" stroke-width=\"1\"/>";
-    svg += "<text x=\"" + (L - 4) + "\" y=\"" + (py(v) + 3.5) +
-      "\" font-size=\"8\" fill=\"#8aa09a\" text-anchor=\"end\">" + v + "</text>";
+    s += "<line x1=\"" + L + "\" y1=\"" + py(v) + "\" x2=\"" + (W - R) + "\" y2=\"" + py(v) + "\" stroke=\"#e8eeeb\"/>";
+    s += "<text x=\"" + (L - 4) + "\" y=\"" + (py(v) + 3.5) + "\" font-size=\"8\" fill=\"#8aa09a\" text-anchor=\"end\">" + v + "</text>";
   });
-  /* خطوط عمودی سن */
   [7, 14, 21, 28, 35, 42].forEach(function (d) {
     if (d > maxX) return;
-    svg += "<text x=\"" + px(d) + "\" y=\"" + (H - B + 12) +
-      "\" font-size=\"8\" fill=\"#8aa09a\" text-anchor=\"middle\">" + d + "</text>";
+    s += "<text x=\"" + px(d) + "\" y=\"" + (H - B + 12) + "\" font-size=\"8\" fill=\"#8aa09a\" text-anchor=\"middle\">" + d + "</text>";
   });
-
-  /* استاندارد */
-  var stdKeys = Object.keys(STD).map(Number).sort(function (a, b) { return a - b; });
-  var sp = stdKeys.filter(function (k) { return k <= maxX || k === stdKeys[0]; })
-    .map(function (k) { return px(k) + "," + py(STD[k]); }).join(" ");
-  svg += "<polyline points=\"" + sp + "\" fill=\"none\" stroke=\"#b6c7c2\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>";
-
-  /* گلهٔ تو */
-  if (pts.length > 1) {
-    var ap = pts.map(function (p) { return px(p.x) + "," + py(p.y); }).join(" ");
-    svg += "<polyline points=\"" + ap + "\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>";
+  var std = c.cy.std || STD;
+  var keys = Object.keys(std).map(Number).sort(function (a, b) { return a - b; });
+  var sp = keys.filter(function (k) { return k <= maxX; }).map(function (k) { return px(k) + "," + py(std[k]); }).join(" ");
+  if (sp) s += "<polyline points=\"" + sp + "\" fill=\"none\" stroke=\"#b6c7c2\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>";
+  if (wpts.length > 1) {
+    s += "<polyline points=\"" + wpts.map(function (p) { return px(p.x) + "," + py(p.y); }).join(" ") + "\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>";
   }
-  pts.forEach(function (p) {
-    svg += "<circle cx=\"" + px(p.x) + "\" cy=\"" + py(p.y) + "\" r=\"3.2\" fill=\"#0f766e\"/>";
+  wpts.forEach(function (p) { s += "<circle cx=\"" + px(p.x) + "\" cy=\"" + py(p.y) + "\" r=\"3.2\" fill=\"#0f766e\"/>"; });
+  return s + "</svg>";
+}
+function svgFeedMort(c) {
+  var logs = c.logs.slice(-10);
+  if (!logs.length) return "<p class=\"empty\">هنوز ثبتی نیست.</p>";
+  var W = 340, H = 130, L = 26, R = 6, T = 8, B = 22;
+  var maxF = 1;
+  logs.forEach(function (l) { if ((+l.feed || 0) > maxF) maxF = +l.feed; });
+  var bw = (W - L - R) / logs.length;
+  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" style=\"width:100%;height:auto\">";
+  logs.forEach(function (l, i) {
+    var h = ((+l.feed || 0) / maxF) * (H - T - B);
+    var x = L + i * bw + bw * 0.15;
+    var w = bw * 0.7;
+    s += "<rect x=\"" + x + "\" y=\"" + (H - B - h) + "\" width=\"" + w + "\" height=\"" + Math.max(1, h) + "\" rx=\"2\" fill=\"#0f766e\" opacity=\".75\"/>";
+    if ((+l.mort || 0) + (+l.cull || 0) > 0) {
+      s += "<rect x=\"" + x + "\" y=\"" + (T) + "\" width=\"" + w + "\" height=\"4\" rx=\"2\" fill=\"#e11d48\"/>";
+    }
+    var j = toJ(l.date);
+    s += "<text x=\"" + (x + w / 2) + "\" y=\"" + (H - B + 12) + "\" font-size=\"7.5\" fill=\"#8aa09a\" text-anchor=\"middle\">" + j.jd + "</text>";
   });
-
-  svg += "<text x=\"" + (W - R) + "\" y=\"" + (T + 8) + "\" font-size=\"8\" fill=\"#8aa09a\" text-anchor=\"end\">گرم</text>";
-  svg += "</svg>";
-  box.innerHTML = svg;
+  s += "<text x=\"" + L + "\" y=\"" + (T + 1) + "\" font-size=\"7.5\" fill=\"#8aa09a\">دان (سبز) · روزهای با تلفات (قرمز)</text>";
+  return s + "</svg>";
 }
 
-/* ---------- نمایش ---------- */
-function render() {
-  var t = totals();
+/* ---------------- ابزار رابط ---------------- */
+function $(id) { return document.getElementById(id); }
+function toast(m) {
+  var t = $("toast"); t.textContent = m; t.classList.add("show");
+  clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove("show"); }, 2600);
+}
+function go(tab) {
+  document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("on", t.id === "tab-" + tab); });
+  document.querySelectorAll("nav button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === tab); });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-  $("sAge").textContent = db.farm.start ? nf(t.age) : "—";
-  $("sAlive").textContent = t.birds ? nf(t.alive) : "—";
-  $("sMort").textContent = t.birds ? nf(t.mort) + " / " + nf(t.mortPct, 1) + "٪" : "—";
-  $("sFeed").textContent = t.feed ? nf(t.feed, 1) : "—";
-  $("sW").textContent = t.avgW ? nf(t.avgW) : "—";
-  $("sFcr").textContent = t.fcr ? nf(t.fcr, 2) : "—";
-
-  $("boxW").className = "stat";
-  $("boxFcr").className = "stat";
-  $("verdict").textContent = "";
-
-  if (t.avgW && t.std) {
-    var p = t.pct;
-    var cls = p >= 95 ? "good" : (p >= 90 ? "warn" : "bad");
-    $("boxW").className = "stat " + cls;
-    if (p >= 95) $("verdict").textContent = "✅ وزن گله " + nf(p, 0) + "٪ استاندارد است. خوب پیش می‌روی.";
-    else if (p >= 90) $("verdict").textContent = "⚠️ وزن گله " + nf(p, 0) + "٪ استاندارد است. کمی عقب است.";
-    else $("verdict").textContent = "🚨 وزن گله فقط " + nf(p, 0) + "٪ استاندارد است. عقب‌ماندگی جدی.";
-  } else if (db.farm.start && t.age > 0 && !t.avgW) {
-    $("verdict").textContent = "برای مقایسه با استاندارد، وزن میانگین را ثبت کن.";
+/* ---------------- تقویم ---------------- */
+var calY = 1405, calM = 1, calTarget = null;
+function openCal(input) {
+  calTarget = input;
+  var iso = input.value || todayISO();
+  var j = toJ(iso);
+  calY = j.jy; calM = j.jm;
+  drawCal();
+  $("calMask").classList.add("show");
+}
+function drawCal() {
+  $("calTitle").textContent = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"][calM - 1] + " " + calY.toLocaleString("fa-IR");
+  $("calHead").innerHTML = ["ش", "ی", "د", "س", "چ", "پ", "ج"].map(function (x) { return "<span>" + x + "</span>"; }).join("");
+  var first = fromJ(calY, calM, 1);
+  var wd = new Date(first + "T00:00:00").getDay();
+  var offset = (wd + 1) % 7;
+  var len = jMonthLen(calY, calM);
+  var todayJ = toJ(todayISO());
+  var selIso = calTarget ? (calTarget.value || "") : "";
+  var html = "", i;
+  for (i = 0; i < offset; i++) html += "<button class=\"dim\" disabled></button>";
+  for (i = 1; i <= len; i++) {
+    var iso = fromJ(calY, calM, i);
+    var cls = "";
+    if (todayJ.jy === calY && todayJ.jm === calM && todayJ.jd === i) cls += " today";
+    if (selIso === iso) cls += " sel";
+    html += "<button class=\"" + cls + "\" data-iso=\"" + iso + "\">" + i.toLocaleString("fa-IR") + "</button>";
   }
+  $("calBody").innerHTML = html;
+}
 
-  if (t.fcr) {
-    $("boxFcr").className = "stat " + (t.fcr <= 1.7 ? "good" : (t.fcr <= 2.0 ? "warn" : "bad"));
+/* ---------------- رندر: سرصفحه و انتخاب گله ---------------- */
+function renderCycleSelect() {
+  var sel = $("cycleSel");
+  var cs = cyclesSorted();
+  if (!cs.length) {
+    sel.innerHTML = "<option>بدون گله</option>";
+    ACTIVE = null;
+    return;
   }
+  var found = false;
+  sel.innerHTML = cs.map(function (c) {
+    var tag = houseName(c.houseId) + " · " + faDate(c.start) + " · " + fa(c.birds);
+    if (c.id === ACTIVE) found = true;
+    return "<option value=\"" + c.id + "\">" + tag + "</option>";
+  }).join("");
+  if (!found) ACTIVE = cs[0].id;
+  sel.value = ACTIVE;
+}
 
-  /* هشدارها */
-  var al = alerts(t);
-  $("alertCard").style.display = al.length ? "block" : "none";
-  $("alerts").innerHTML = al.map(function (a) {
-    return "<div class=\"alert " + a.level + "\">" + a.text + "</div>";
+/* ---------------- رندر: خانه ---------------- */
+function renderHome() {
+  var has = !!ACTIVE;
+  $("homeEmpty").style.display = has ? "none" : "block";
+  $("homeBody").style.display = has ? "block" : "none";
+  if (!has) return;
+  var c = calc(ACTIVE);
+  $("homeAge").textContent = "سن " + fa(c.age) + " روز · " + houseName(c.cy.houseId);
+  var k = [];
+  k.push(kpi(fa(c.alive), "تعداد زنده", ""));
+  k.push(kpi(fa(c.mortPct, 1) + "٪", "تلفات کل", c.mortPct >= 5 ? "bad" : c.mortPct >= 3.5 ? "warn" : "good"));
+  k.push(kpi(c.avgW ? fa(c.avgW) : "—", "وزن (گرم)", c.pct ? (c.pct >= 95 ? "good" : c.pct >= 90 ? "warn" : "bad") : ""));
+  k.push(kpi(c.pct ? fa(c.pct, 0) + "٪" : "—", "درصد استاندارد", c.pct ? (c.pct >= 95 ? "good" : c.pct >= 90 ? "warn" : "bad") : ""));
+  k.push(kpi(c.fcr ? fa(c.fcr, 2) : "—", "ضریب تبدیل", c.fcr ? (c.fcr <= 1.7 ? "good" : c.fcr <= 2 ? "warn" : "bad") : ""));
+  k.push(kpi(c.epef ? fa(c.epef, 0) : "—", "EPEF", c.epef ? (c.epef >= 350 ? "good" : c.epef >= 250 ? "warn" : "bad") : ""));
+  k.push(kpi(fa(c.feed, 0), "دان (کیلو)", ""));
+  k.push(kpi(c.daysLeft > 0 ? fa(c.daysLeft, 1) : "—", "روز دان باقی", c.daysLeft > 0 && c.daysLeft < 2 ? "bad" : ""));
+  k.push(kpi(c.costPerKg ? fa(c.costPerKg) : "—", "تمام‌شده/کیلو", ""));
+  $("kpis").innerHTML = k.join("");
+
+  var v = "";
+  if (c.avgW && c.std) {
+    if (c.pct >= 95) v = "✅ وزن گله " + fa(c.pct, 0) + "٪ استاندارد است.";
+    else if (c.pct >= 90) v = "⚠️ وزن " + fa(c.pct, 0) + "٪ استاندارد — کمی عقب.";
+    else v = "🚨 وزن فقط " + fa(c.pct, 0) + "٪ استاندارد — عقب‌ماندگی جدی.";
+  } else if (c.age >= 7) v = "برای مقایسه با استاندارد، وزن‌کشی هفتگی را انجام بده.";
+  $("verdict").textContent = v;
+
+  $("alerts").innerHTML = alertsOf(ACTIVE).map(function (a) {
+    return "<div class=\"al " + a.lv + "\">" + a.t + "</div>";
   }).join("");
 
-  /* گزارش */
-  var e = epef(t);
-  $("sEpef").textContent = e ? nf(e, 0) : "—";
-  $("rEpef").className = "stat" + (e ? (e >= 350 ? " good" : (e >= 250 ? " warn" : " bad")) : "");
-  if (e) {
-    $("epefHint").textContent = e >= 350
-      ? "EPEF " + nf(e, 0) + " — عملکرد خوب است (مزرعهٔ خوب معمولاً ۳۵۰ تا ۴۲۰)."
-      : (e >= 250 ? "EPEF " + nf(e, 0) + " — متوسط. جای بهبود دارد." : "EPEF " + nf(e, 0) + " — پایین. تلفات، وزن و ضریب تبدیل را با هم بازبینی کن.");
-  } else {
-    $("epefHint").textContent = "EPEF ترکیب تلفات، وزن، سن و ضریب تبدیل در یک عدد است. برای محاسبه، وزن میانگین لازم است.";
-  }
-  $("sPct").textContent = t.pct ? nf(t.pct, 0) + "٪" : "—";
-  $("rPct").className = "stat" + (t.pct ? (t.pct >= 95 ? " good" : (t.pct >= 90 ? " warn" : " bad")) : "");
-
-  var c = costs(t);
-  $("sCost").textContent = c.has && c.perKg ? nf(c.perKg) : "—";
-  $("sTotalCost").textContent = c.has ? nf(c.total) : "—";
-
-  /* دفترچه */
-  var rows = db.days.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-  var html = "";
-  rows.forEach(function (d) {
-    var age = db.farm.start ? diffDays(db.farm.start, d.date) : "";
-    html += "<tr><td>" + faDate(d.date) + "</td>" +
-      "<td>" + (age === "" ? "—" : nf(age)) + "</td>" +
-      "<td>" + nf(d.mort) + "</td>" +
-      "<td>" + nf(d.feed, 1) + "</td>" +
-      "<td>" + (d.w ? nf(d.w) : "—") + "</td>" +
-      "<td><button data-del=\"" + d.date + "\">حذف</button></td></tr>";
-  });
-  $("tbody").innerHTML = html;
-  $("empty").style.display = rows.length ? "none" : "block";
-  $("farmState").textContent = db.farm.start
-    ? "ذخیره شد: " + (db.farm.name || "بدون نام") + " — " + nf(db.farm.birds) + " قطعه — شروع " + faDate(db.farm.start)
-    : "هنوز ذخیره نشده.";
-
-  drawChart(t);
+  $("chartW").innerHTML = svgWeight(c);
+  $("chartF").innerHTML = svgFeedMort(c);
+}
+function kpi(val, label, cls) {
+  return "<div class=\"kpi " + (cls || "") + "\"><b>" + val + "</b><span>" + label + "</span></div>";
 }
 
-/* ---------- رویدادها ---------- */
-$("saveFarm").onclick = function () {
-  var birds = +$("fBirds").value || 0;
-  var start = $("fStart").value;
-  if (!birds) { toast("تعداد جوجه را بنویس."); return; }
-  if (!start) { toast("تاریخ جوجه‌ریزی را انتخاب کن."); return; }
-  db.farm = { name: $("fName").value.trim(), birds: birds, start: start };
-  save(); render(); toast("✅ گله ذخیره شد.");
-};
+/* ---------------- رندر: ثبت ---------------- */
+function renderLog() {
+  /* فاز ۱: برچسب‌های دما، ژنراتور، امنیت زیستی (Independent از گله) */
+  var hw = weatherOn(tomorrowISO());
+  $("heatTag").textContent = hw && +hw.tmax ? fa(+hw.tmax, 0) + "° فردا" : "—";
+  var gT2 = lastGenTest();
+  $("genTag").textContent = gT2 ? "آخرین تست: " + faDate(gT2) : "تست نشده";
+  var bioToday = null, bi;
+  for (bi = 0; bi < arr("biosec").length; bi++) if (arr("biosec")[bi].date === todayISO()) bioToday = arr("biosec")[bi];
+  $("bioTag").textContent = bioToday ? "امروز " + fa(biosecPct(bioToday)) + "٪" : "امروز ثبت نشده";
+  var bioRows = arr("biosec").slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 7);
+  $("bioList").innerHTML = bioRows.length ? bioRows.map(function (b) {
+    return "<div class=\"item\"><div class=\"t\"><b>" + faDate(b.date) + "</b><span class=\"d\">" + fa(biosecPct(b)) + "٪ تکمیل</span></div>" +
+      "<div class=\"d\">میهمان " + fa(b.visitors || 0) + " · خودرو " + fa(b.vehicles || 0) + (b.carcassBurned ? " · لاشه دفع شد" : " · لاشه ثبت نشده") + "</div></div>";
+  }).join("") : "<p class=\"empty\">هنوز ثبتی نیست.</p>";
+  if (!ACTIVE) { $("logList").innerHTML = "<p class=\"empty\">اول یک گله بساز.</p>"; $("logCount").textContent = "۰"; return; }
+  var c = calc(ACTIVE);
+  var rows = c.logs.slice().reverse().slice(0, 30);
+  $("logCount").textContent = fa(c.logs.length);
+  if (!rows.length) { $("logList").innerHTML = "<p class=\"empty\">هنوز ثبتی نیست.</p>"; return; }
+  $("logList").innerHTML = rows.map(function (l) {
+    var age = diffDays(c.cy.start, l.date);
+    var bits = [];
+    if (+l.mort) bits.push("تلفات " + fa(l.mort));
+    if (+l.cull) bits.push("حذف " + fa(l.cull));
+    if (+l.feed) bits.push("دان " + fa(l.feed, 1) + " کیلو");
+    if (+l.water) bits.push("آب " + fa(l.water) + " لیتر");
+    if (+l.w) bits.push("وزن " + fa(l.w) + " گرم");
+    if (l.cause) bits.push("علت: " + l.cause);
+    if (l.tmin || l.tmax) bits.push("دما " + fa(l.tmin, 0) + "–" + fa(l.tmax, 0));
+    return "<div class=\"item\"><div class=\"t\"><b>" + faDate(l.date) + " · سن " + fa(age) + "</b>" +
+      "<button class=\"x\" data-del-log=\"" + l.id + "\">حذف</button></div>" +
+      "<div class=\"d\">" + (bits.join(" · ") || "بدون عدد") + (l.note ? " — " + l.note : "") + "</div></div>";
+  }).join("");
+}
 
-$("saveCost").onclick = function () {
-  db.cost = {
-    chick: +$("cChick").value || 0,
-    feed: +$("cFeed").value || 0,
-    other: +$("cOther").value || 0
+/* ---------------- رندر: گله ---------------- */
+function renderFlock() {
+  $("houseList").innerHTML = S.house.length
+    ? S.house.map(function (h) {
+      var n = S.cycle.filter(function (c) { return c.houseId === h.id; }).length;
+      return "<div class=\"item\"><div class=\"t\"><b>" + h.name + "</b>" +
+        "<button class=\"x\" data-del-house=\"" + h.id + "\">حذف</button></div>" +
+        "<div class=\"d\">ظرفیت " + fa(h.cap) + " · " + fa(n) + " گله</div></div>";
+    }).join("")
+    : "<p class=\"empty\">هنوز سالنی نیست.</p>";
+
+  var hs = $("cHouse");
+  hs.innerHTML = S.house.length
+    ? S.house.map(function (h) { return "<option value=\"" + h.id + "\">" + h.name + "</option>"; }).join("")
+    : "<option value=\"\">اول سالن بساز</option>";
+
+  /* واکسن */
+  if (ACTIVE) {
+    var vs = S.vac.filter(function (v) { return v.cycleId === ACTIVE; })
+      .sort(function (a, b) { return a.day - b.day; });
+    var done = vs.filter(function (v) { return v.done; }).length;
+    $("vacTag").textContent = fa(done) + " از " + fa(vs.length);
+    $("vacList").innerHTML = vs.length ? vs.map(function (v) {
+      var st = v.done ? "ok" : (diffDays(todayISO(), v.date) <= 0 ? "bad" : "");
+      var lbl = v.done ? "✅ انجام شد" : (diffDays(todayISO(), v.date) <= 0 ? "⌛ عقب‌افتاده" : "🗓 " + faDate(v.date));
+      return "<div class=\"item\"><div class=\"t\"><b>" + v.name + "</b>" +
+        "<button class=\"x\" data-toggle-vac=\"" + v.id + "\">" + (v.done ? "برگردان" : "انجام شد") + "</button></div>" +
+        "<div class=\"d\">سن " + fa(v.day) + " روز · " + lbl + "</div></div>";
+    }).join("") : "<p class=\"empty\">واکسن اضافه کن یا گلهٔ جدید بساز تا خودکار ساخته شود.</p>";
+  } else {
+    $("vacTag").textContent = "—";
+    $("vacList").innerHTML = "<p class=\"empty\">گله‌ای انتخاب نشده.</p>";
+  }
+
+  /* دارو */
+  if (ACTIVE) {
+    var ms = S.med.filter(function (m) { return m.cycleId === ACTIVE; });
+    $("medList").innerHTML = ms.length ? ms.map(function (m) {
+      var end = addDays(m.start, +m.days || 0);
+      var act = diffDays(todayISO(), end) >= 0;
+      return "<div class=\"item\"><div class=\"t\"><b>" + m.name + "</b>" +
+        "<button class=\"x\" data-del-med=\"" + m.id + "\">حذف</button></div>" +
+        "<div class=\"d\">" + faDate(m.start) + " · " + fa(m.days) + " روز · " +
+        (act ? "🚫 پرهیز فعال تا " + faDate(end) : "آزاد شد " + faDate(end)) + "</div></div>";
+    }).join("") : "<p class=\"empty\">دورهٔ دارویی ثبت نشده.</p>";
+  } else $("medList").innerHTML = "";
+
+  /* علت تلفات */
+  if (ACTIVE) {
+    var c = calc(ACTIVE), map = {}, total = 0;
+    c.logs.forEach(function (l) {
+      var n = (+l.mort || 0) + (+l.cull || 0);
+      if (!n) return;
+      var k = l.cause || "نامشخص";
+      map[k] = (map[k] || 0) + n; total += n;
+    });
+    var keys = Object.keys(map).sort(function (a, b) { return map[b] - map[a]; });
+    if (!keys.length) $("causeTable").innerHTML = "<p class=\"empty\">تلفاتی ثبت نشده.</p>";
+    else $("causeTable").innerHTML = keys.map(function (k) {
+      var v = map[k], pc = total ? v / total * 100 : 0;
+      return "<div style=\"margin-bottom:8px\"><div class=\"d\" style=\"display:flex;justify-content:space-between;font-size:12.5px\">" +
+        "<span>" + k + "</span><span>" + fa(v) + " قطعه · " + fa(pc, 0) + "٪</span></div>" +
+        "<div class=\"bar\"><i class=\"" + (pc > 50 ? "bad" : pc > 25 ? "warn" : "") + "\" style=\"width:" + pc + "%\"></i></div></div>";
+    }).join("");
+  } else $("causeTable").innerHTML = "";
+
+  /* فاز ۱: کارنامهٔ هفتهٔ اول — پرکردن از گلهٔ جاری */
+  if (ACTIVE) {
+    var cyW1 = cycleOf(ACTIVE);
+    $("w1Supplier").value = cyW1.chickSupplier || "";
+    $("w1Arr").value = cyW1.arrivalWeight || "";
+    $("w1Carton").value = (cyW1.cartonDead != null ? cyW1.cartonDead : "");
+    $("w1D7").value = cyW1.day7Weight || "";
+  }
+
+  /* فاز ۱: خط زمانی کالبدگشایی */
+  var nec = ACTIVE ? necropsiesOf(ACTIVE) : [];
+  $("necList").innerHTML = nec.length ? nec.map(function (x) {
+    return "<div class=\"item\"><div class=\"t\"><b>" + faDate(x.date) + (x.lab ? " · " + x.lab : "") + "</b>" +
+      "<button class=\"x\" data-del-nec=\"" + x.id + "\">حذف</button></div>" +
+      "<div class=\"d\">نتیجه: " + (x.result || "—") + (x.titer ? " · تیتر " + x.titer : "") + (x.advice ? " · " + x.advice : "") + "</div></div>";
+  }).join("") : "<p class=\"empty\">هنوز نمونه‌ای ثبت نشده.</p>";
+
+  /* فاز ۱: چک‌لیست بین دو دوره */
+  var bpF = ACTIVE ? betweenProgress(ACTIVE) : null;
+  $("betTag").textContent = bpF ? fa(bpF.done) + " از " + fa(bpF.total) : "—";
+  if (!ACTIVE) $("betList").innerHTML = "<p class=\"empty\">گله‌ای انتخاب نشده.</p>";
+  else if (cycleOf(ACTIVE).status !== "closed") $("betList").innerHTML = "<p class=\"empty\">دوره هنوز باز است. بعد از پایان پرورش «بستن دوره» را بزن تا چک‌لیست فعال شود.</p>";
+  else {
+    var beF = betweenOf(ACTIVE);
+    $("betList").innerHTML = beF && beF.items ? beF.items.map(function (x, ix) {
+      return "<div class=\"item\"><div class=\"t\"><b>" +
+        "<label style=\"margin:0;color:inherit\"><input type=\"checkbox\" data-toggle-bet=\"" + ix + "\"" + (x.done ? " checked" : "") + " style=\"width:auto;margin:0 6px 0 0\">" + x.k + "</label></b>" +
+        "<span class=\"d\">" + (x.date ? faDate(x.date) : "—") + "</span></div>" +
+        "<div class=\"d\">مسئول: <input data-bet-who=\"" + ix + "\" value=\"" + String(x.who || "").replace(/"/g, "&quot;") + "\" style=\"width:60%;display:inline-block;margin:0;padding:4px 6px;font-size:12px\" placeholder=\"نام\"></div></div>";
+    }).join("") : "<p class=\"empty\">چک‌لیستی ساخته نشده.</p>";
+  }
+}
+
+/* ---------------- رندر: پول ---------------- */
+function renderMoney() {
+  if (!ACTIVE) {
+    $("moneyKpis").innerHTML = "<p class=\"empty\">گله‌ای انتخاب نشده.</p>";
+    $("moneyHint").textContent = "";
+    ["feedList", "costList", "saleList", "scaleList", "lateList", "scList", "fmList", "batchList"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("scCycles").innerHTML = ""; $("bdOut").textContent = ""; $("lateTag").textContent = "—";
+    return;
+  }
+  var c = calc(ACTIVE);
+  $("moneyKpis").innerHTML =
+    kpi(c.costPerKg ? fa(c.costPerKg) : "—", "تمام‌شده هر کیلو", "") +
+    kpi(fa(c.totalCost), "هزینهٔ کل", "") +
+    kpi(fa(c.chickCost), "جوجه", "") +
+    kpi(fa(c.feedCost), "دان", "") +
+    kpi(fa(c.otherCost), "سایر", "") +
+    kpi(c.saleKg ? fa(c.saleKg) : "—", "فروش (کیلو)", "") +
+    kpi(c.saleAmount ? fa(c.saleAmount) : "—", "مبلغ فروش", "") +
+    kpi(c.balance ? fa(c.balance) : "—", "ماندهٔ خریدار", c.balance > 0 ? "warn" : "") +
+    kpi(c.profit ? fa(c.profit) : "—", "سود تا امروز", c.profit > 0 ? "good" : c.profit < 0 ? "bad" : "");
+
+  var hint = "وزن زندهٔ فعلی: " + fa(c.liveKg, 1) + " کیلوگرم";
+  if (c.costPerKg) hint += " · سربه‌سر: هر کیلو " + fa(c.costPerKg) + " تومان";
+  if (c.saleKg && c.saleAmount) hint += " · میانگین فروش: " + fa(c.saleAmount / c.saleKg) + " تومان";
+  $("moneyHint").textContent = hint;
+
+  $("feedList").innerHTML = S.feed.filter(function (f) { return f.cycleId === ACTIVE; }).length
+    ? S.feed.filter(function (f) { return f.cycleId === ACTIVE; }).map(function (f) {
+      return "<div class=\"item\"><div class=\"t\"><b>" + fa(f.kg) + " کیلو</b>" +
+        "<button class=\"x\" data-del-feed=\"" + f.id + "\">حذف</button></div>" +
+        "<div class=\"d\">" + faDate(f.date) + " · " + fa(f.price) + " تومان/کیلو · جمع " + fa((+f.kg) * (+f.price)) + "</div></div>";
+    }).join("") : "<p class=\"empty\">خرید دان ثبت نشده.</p>";
+
+  $("costList").innerHTML = S.cost.filter(function (k) { return k.cycleId === ACTIVE; }).length
+    ? S.cost.filter(function (k) { return k.cycleId === ACTIVE; }).map(function (k) {
+      return "<div class=\"item\"><div class=\"t\"><b>" + k.title + "</b>" +
+        "<button class=\"x\" data-del-cost=\"" + k.id + "\">حذف</button></div>" +
+        "<div class=\"d\">" + faDate(k.date) + " · " + fa(k.amount) + " تومان</div></div>";
+    }).join("") : "<p class=\"empty\">هزینهٔ دیگری ثبت نشده.</p>";
+
+  $("saleList").innerHTML = S.sale.filter(function (s) { return s.cycleId === ACTIVE; }).length
+    ? S.sale.filter(function (s) { return s.cycleId === ACTIVE; }).map(function (s) {
+      var net = (+s.kg) * (+s.price) - (+s.ded || 0);
+      var sdp = scaleDiff(s);
+      return "<div class=\"item\"><div class=\"t\"><b>" + fa(s.kg) + " کیلو × " + fa(s.price) + "</b>" +
+        "<button class=\"x\" data-del-sale=\"" + s.id + "\">حذف</button></div>" +
+        "<div class=\"d\">" + faDate(s.date) + " · خالص " + fa(net) + " · دریافت‌شده " + fa(s.paid) +
+        (sdp ? " · باسکول: فارم " + fa(sdp.farm) + " / خریدار " + fa(sdp.buyer) + " (" + fa(sdp.pct, 1) + "٪)" : "") + "</div></div>";
+    }).join("") : "<p class=\"empty\">فروشی ثبت نشده.</p>";
+
+  /* فاز ۲: بهترین روز فروش */
+  var nkc = nextKgCost(c);
+  var mkp = +S.settings.marketPrice || 0;
+  if (mkp > 0 && nkc > 0) {
+    $("bdOut").innerHTML = "هزینهٔ کیلوی بعدی: <b>" + fa(nkc) + "</b> تومان · قیمت بازار: <b>" + fa(mkp) + "</b> تومان → " +
+      (mkp >= nkc
+        ? "<b style=\"color:#0d9488\">بفروش</b> — بازار بالاتر از هزینهٔ نگه‌داری است."
+        : "<b style=\"color:#be123c\">نگه‌دار</b> — هزینهٔ نگه‌داری از بازار بیشتر است.");
+  } else $("bdOut").textContent = nkc ? "برای مقایسه، قیمت بازار را بنویس." : "برای محاسبه به وزن‌کشی اخیر، دان و قیمت دان نیاز است.";
+
+  /* فاز ۲: اختلاف باسکول */
+  var sds = S.sale.filter(function (s) { return s.cycleId === ACTIVE && scaleDiff(s); });
+  $("scaleList").innerHTML = sds.length ? sds.map(function (s) {
+    var sd2 = scaleDiff(s), ap2 = Math.abs(sd2.pct);
+    return "<div class=\"item\"><div class=\"t\"><b>" + faDate(s.date) + " — اختلاف " + fa(sd2.pct, 1) + "٪</b>" +
+      "<span>" + (ap2 >= 3 ? "🚨" : ap2 >= 1.5 ? "⚠️" : "✅") + "</span></div>" +
+      "<div class=\"d\">فارم " + fa(sd2.farm) + " · خریدار " + fa(sd2.buyer) + " کیلو (" + fa(sd2.kg) + " کیلو، " + fa(Math.abs(sd2.kg) * (+s.price || 0)) + " تومان)</div></div>";
+  }).join("") : "<p class=\"empty\">برای ثبت فروش، وزن فارم و خریدار را جدا وارد کن.</p>";
+
+  /* فاز ۲: هزینه‌های دیررس */
+  var cyL = cycleOf(ACTIVE);
+  $("lateTag").textContent = cyL.locked ? "🔒 قفل شد" : (cyL.status === "closed" ? "باز تا قفل" : "بعد از فروش");
+  var lates = arr("lateCost").filter(function (k) { return k.cycleId === ACTIVE; });
+  $("lateList").innerHTML = lates.length ? lates.map(function (k) {
+    return "<div class=\"item\"><div class=\"t\"><b>" + k.title + " — " + fa(k.amount) + " تومان</b>" +
+      (cyL.locked ? "" : "<button class=\"x\" data-del-late=\"" + k.id + "\">حذف</button>") + "</div>" +
+      "<div class=\"d\">" + faDate(k.date) + " · " + (k.open ? "باز" : "بسته") + "</div></div>";
+  }).join("") : "<p class=\"empty\">هزینهٔ دیررسی ثبت نشده.</p>";
+
+  /* فاز ۲: تجهیزات مشترک */
+  $("scCycles").innerHTML = cyclesSorted().map(function (cy) {
+    return "<label style=\"display:inline-block;margin:0 8px 0 0;font-size:12px\"><input type=\"checkbox\" class=\"scCycle\" value=\"" + cy.id + "\" style=\"width:auto;margin-top:5px\"> " + houseName(cy.houseId) + " " + faDate(cy.start) + "</label>";
+  }).join("");
+  $("scList").innerHTML = arr("sharedCost").length ? arr("sharedCost").map(function (sc) {
+    var parts = sharedShares(sc);
+    var mine = parts.filter(function (p) { return p.cycleId === ACTIVE; })[0];
+    var sumParts = parts.reduce(function (a, b) { return a + b.amount; }, 0);
+    return "<div class=\"item\"><div class=\"t\"><b>" + sc.title + " — " + fa(sc.amount) + " تومان</b>" +
+      "<button class=\"x\" data-del-shared=\"" + sc.id + "\">حذف</button></div>" +
+      "<div class=\"d\">سهم این گله: <b>" + (mine ? fa(mine.amount) : "—") + "</b> تومان · جمع تخصیص‌ها: " + fa(sumParts) + " (دقیقاً برابر کل)</div></div>";
+  }).join("") : "<p class=\"empty\">هزینهٔ مشترکی ثبت نشده.</p>";
+
+  /* فاز ۲: فرمول دان */
+  var mpv = matPrices();
+  if (!$("mpCorn").value) $("mpCorn").value = mpv["ذرت"] || "";
+  if (!$("mpSoy").value) $("mpSoy").value = mpv["سویا"] || "";
+  if (!$("mpWheat").value) $("mpWheat").value = mpv["گندم"] || "";
+  if (!$("mpConc").value) $("mpConc").value = mpv["کنسانتره"] || "";
+  if (!$("mpOther").value) $("mpOther").value = mpv["سایر"] || "";
+  var buyAvg = avgBuyPrice(ACTIVE);
+  $("fmList").innerHTML = arr("feedFormula").length ? arr("feedFormula").map(function (f) {
+    var cost = formulaCost(f);
+    var cmp = buyAvg ? (cost <= buyAvg ? "✅ ارزان‌تر یا برابر خرید واقعی (" + fa(buyAvg) + ")" : "⚠️ گران‌تر از خرید واقعی (" + fa(buyAvg) + ")") : "";
+    return "<div class=\"item\"><div class=\"t\"><b>" + (f.stage || "بدون مرحله") + " — " + fa(cost) + " تومان/کیلو</b>" +
+      "<button class=\"x\" data-del-formula=\"" + f.id + "\">حذف</button></div>" +
+      "<div class=\"d\">" + (f.parts || []).map(function (p) { return p.mat + " " + fa(p.pct) + "٪"; }).join(" · ") + (cmp ? " · " + cmp : "") + "</div></div>";
+  }).join("") : "<p class=\"empty\">هنوز فرمولی ثبت نشده.</p>";
+
+  /* فاز ۲: مصرف به تفکیک بچ */
+  var br = batchReport(ACTIVE);
+  $("batchList").innerHTML = br.length ? br.map(function (b) {
+    var planNote = b.plan ? "برنامه " + fa(b.plan) + (Math.abs(b.kg - b.plan) > 1 ? (b.kg > b.plan ? " ⚠️ بیشتر از برنامه" : " ⚠️ کمتر از برنامه") : " ✅") : "";
+    return "<div class=\"item\"><div class=\"t\"><b>" + b.batch + " — " + fa(b.kg) + " کیلو</b><span class=\"d\">" + planNote + "</span></div>" +
+      "<div class=\"d\">" + faDate(b.date) + " · مصرف " + fa(b.used, 1) + " · باقی " + fa(b.left, 1) + " کیلو · " + fa(b.price) + " تومان/کیلو</div></div>";
+  }).join("") : "<p class=\"empty\">خرید دانی ثبت نشده.</p>";
+}
+
+/* ---------------- رندر: گزارش ---------------- */
+function renderReport() {
+  if (!ACTIVE) { $("reportBody").innerHTML = "<p class=\"empty\">گله‌ای انتخاب نشده.</p>"; }
+  else {
+    var c = calc(ACTIVE);
+    var rows = [
+      ["سالن", houseName(c.cy.houseId)],
+      ["تاریخ جوجه‌ریزی", faDate(c.cy.start)],
+      ["سن فعلی", fa(c.age) + " روز"],
+      ["تعداد جوجه", fa(c.birds)],
+      ["تلفات", fa(c.mort) + " قطعه (" + fa(c.mortPct, 2) + "٪)"],
+      ["حذف / کال", fa(c.cull) + " قطعه"],
+      ["زندهٔ فعلی", fa(c.alive) + " قطعه"],
+      ["دان مصرفی", fa(c.feed, 1) + " کیلوگرم"],
+      ["آب مصرفی", fa(c.water) + " لیتر"],
+      ["وزن میانگین", c.avgW ? fa(c.avgW) + " گرم" : "ثبت نشده"],
+      ["استاندارد نژاد", c.std ? fa(c.std) + " گرم" : "—"],
+      ["درصد استاندارد", c.pct ? fa(c.pct, 1) + "٪" : "—"],
+      ["ضریب تبدیل (FCR)", c.fcr ? fa(c.fcr, 2) : "—"],
+      ["EPEF", c.epef ? fa(c.epef, 0) : "—"],
+      ["زنده‌ماندگی", fa(c.livability, 1) + "٪"],
+      ["هزینهٔ جوجه", fa(c.chickCost)],
+      ["هزینهٔ دان", fa(c.feedCost)],
+      ["سایر هزینه‌ها", fa(c.otherCost)],
+      ["هزینهٔ کل", fa(c.totalCost)],
+      ["قیمت تمام‌شده هر کیلو", c.costPerKg ? fa(c.costPerKg) : "—"],
+      ["فروش", c.saleKg ? fa(c.saleKg) + " کیلو · " + fa(c.saleAmount) + " تومان" : "—"],
+      ["ماندهٔ خریدار", fa(c.balance)],
+      ["سود تخمینی", fa(c.profit)]
+    ];
+    $("reportBody").innerHTML = "<div class=\"scroll\"><table>" + rows.map(function (r) {
+      return "<tr><th style=\"text-align:right;width:45%\">" + r[0] + "</th><td style=\"text-align:left\">" + r[1] + "</td></tr>";
+    }).join("") + "</table></div>";
+  }
+
+  var sup = supplierTable();
+  $("supTag").textContent = sup.length ? fa(sup.length) + " تأمین‌کننده" : "—";
+  $("supplierTable").innerHTML = sup.length
+    ? "<table><tr><th>تأمین‌کننده</th><th>گله</th><th>وزن ورود</th><th>تلفات کارتن ٪</th><th>وزن روز ۷</th></tr>" +
+      sup.map(function (s) {
+        return "<tr><td>" + s.supplier + "</td><td>" + fa(s.n) + "</td><td>" +
+          (s.avgArr ? fa(s.avgArr, 1) + " گرم" : "—") + "</td><td>" +
+          (s.avgCart || s.avgCart === 0 ? fa(s.avgCart, 1) : "—") + "</td><td>" +
+          (s.avgD7 ? fa(s.avgD7) + " گرم" : "—") + "</td></tr>";
+      }).join("") + "</table>"
+    : "<p class=\"empty\">هنوز تأمین‌کننده‌ای ثبت نشده — کارنامهٔ هفتهٔ اول را در تب گله وارد کن.</p>";
+
+  var cs = cyclesSorted();
+  if (!cs.length) { $("cycleCompare").innerHTML = "<p class=\"empty\">دوره‌ای نیست.</p>"; return; }
+  var head = "<tr><th>گله</th><th>سن</th><th>تلفات٪</th><th>وزن</th><th>٪استاندارد</th><th>FCR</th><th>EPEF</th><th>تمام‌شده</th></tr>";
+  var body = cs.map(function (cy) {
+    var c = calc(cy.id);
+    return "<tr><td>" + houseName(cy.houseId) + " " + faDate(cy.start) + "</td>" +
+      "<td>" + fa(c.age) + "</td><td>" + fa(c.mortPct, 1) + "</td>" +
+      "<td>" + (c.avgW ? fa(c.avgW) : "—") + "</td>" +
+      "<td>" + (c.pct ? fa(c.pct, 0) : "—") + "</td>" +
+      "<td>" + (c.fcr ? fa(c.fcr, 2) : "—") + "</td>" +
+      "<td>" + (c.epef ? fa(c.epef, 0) : "—") + "</td>" +
+      "<td>" + (c.costPerKg ? fa(c.costPerKg) : "—") + "</td></tr>";
+  }).join("");
+  $("cycleCompare").innerHTML = "<table>" + head + body + "</table>";
+}
+
+/* ---------------- رندر: بیشتر ---------------- */
+function renderMore() {
+  $("setMort").value = S.settings.mortTh;
+  $("setFeedPrice").value = S.settings.feedPrice || "";
+  var wr0 = S.waterRule || { ratioMin: 1.6, ratioMax: 2.2, dropPct: 15 };
+  $("setWRmin").value = wr0.ratioMin;
+  $("setWRmax").value = wr0.ratioMax;
+  $("setWRdrop").value = wr0.dropPct;
+  $("backupState").textContent = S.meta.lastBackup
+    ? "آخرین پشتیبان: " + faDate(S.meta.lastBackup) + " (" + fa(Math.max(0, diffDays(S.meta.lastBackup, todayISO()))) + " روز پیش)"
+    : "هنوز پشتیبانی نگرفته‌ای.";
+}
+
+function renderAll() {
+  renderCycleSelect();
+  renderHome(); renderLog(); renderFlock(); renderMoney(); renderReport(); renderMore();
+}
+
+/* ---------------- عملیات ---------------- */
+function upsertLog(cid, date, patch) {
+  var i, found = null;
+  for (i = 0; i < S.log.length; i++) if (S.log[i].cycleId === cid && S.log[i].date === date) found = S.log[i];
+  if (!found) {
+    found = { id: uid("l"), cycleId: cid, date: date, mort: 0, cull: 0, cause: "", feed: 0, water: 0, w: 0, ws: null, tmin: null, tmax: null, note: "" };
+    S.log.push(found);
+  }
+  Object.keys(patch).forEach(function (k) { found[k] = patch[k]; });
+  return found;
+}
+function saveDaily(normal) {
+  if (!ACTIVE) { toast("اول یک گله بساز."); return; }
+  if (locked()) return;
+  var date = $("lDate").value || todayISO();
+  var prev = null, i;
+  var logs = logsOf(ACTIVE);
+  for (i = logs.length - 1; i >= 0; i--) if (logs[i].date < date) { prev = logs[i]; break; }
+  var patch;
+  if (normal) {
+    patch = {
+      mort: 0, cull: 0, cause: "", note: "امروز عادی بود",
+      feed: prev ? (+prev.feed || 0) : 0,
+      water: prev ? (+prev.water || 0) : 0
+    };
+  } else {
+    patch = {
+      mort: nv($("lMort")), cull: nv($("lCull")), cause: $("lCause").value,
+      feed: nv($("lFeed")), water: nv($("lWater")),
+      tmin: $("lTmin").value === "" ? null : nv($("lTmin")),
+      tmax: $("lTmax").value === "" ? null : nv($("lTmax")),
+      note: $("lNote").value.trim()
+    };
+  }
+  upsertLog(ACTIVE, date, patch);
+  save(); renderAll();
+  if (!normal) { $("lMort").value = "0"; $("lCull").value = "0"; $("lFeed").value = "0"; $("lWater").value = "0"; $("lNote").value = ""; }
+  toast(normal ? "✅ «امروز عادی بود» ثبت شد." : "✅ ثبت شد.");
+}
+function saveWeight() {
+  if (!ACTIVE) { toast("اول یک گله بساز."); return; }
+  if (locked()) return;
+  var raw = toEn($("wList").value || "");
+  var arr = raw.split(/[,\s;]+/).map(function (x) { return parseFloat(x); }).filter(function (x) { return !isNaN(x) && x > 0; });
+  if (!arr.length) { toast("چند وزن بنویس، با کاما جدا کن."); return; }
+  var n = arr.length, sum = 0, i;
+  for (i = 0; i < n; i++) sum += arr[i];
+  var mean = sum / n, sq = 0;
+  for (i = 0; i < n; i++) sq += Math.pow(arr[i] - mean, 2);
+  var sd = n > 1 ? Math.sqrt(sq / (n - 1)) : 0;
+  var cv = mean > 0 ? sd / mean * 100 : 0;
+  var se = n > 0 ? sd / Math.sqrt(n) : 0;
+  var need = cv > 0 ? Math.ceil(Math.pow(1.96 * cv / 2, 2)) : 1;
+  var date = $("wDate").value || todayISO();
+  upsertLog(ACTIVE, date, { w: Math.round(mean), ws: { n: n, mean: Math.round(mean), sd: Math.round(sd), cv: +cv.toFixed(1), need: need } });
+  save(); renderAll();
+  $("wOut").innerHTML = "میانگین <b>" + fa(Math.round(mean)) + "</b> گرم از " + fa(n) + " نمونه · یکنواختی (CV) <b>" +
+    fa(cv, 1) + "٪</b> · خطای نمونه ±" + fa(se, 1) + " گرم" +
+    (need > n ? " · برای دقت ±۲٪ بهتر است " + fa(need) + " قطعه وزن شود." : " · تعداد نمونه کافی است.");
+  toast("✅ وزن‌کشی ثبت شد.");
+}
+
+/* ---------------- رویدادها ---------------- */
+function bind() {
+  document.querySelectorAll("nav button").forEach(function (b) {
+    b.onclick = function () { go(b.getAttribute("data-tab")); };
+  });
+  $("cycleSel").onchange = function () { ACTIVE = this.value; renderAll(); };
+
+  ["lDate", "wDate", "cStart", "mStart", "fDate", "kDate", "sDate", "hwDate", "gDate", "bDate", "nDate"].forEach(function (id) {
+    var el = $(id);
+    if (el) el.onclick = function () { openCal(el); };
+  });
+
+  $("calPrev").onclick = function () { calM--; if (calM < 1) { calM = 12; calY--; } drawCal(); };
+  $("calNext").onclick = function () { calM++; if (calM > 12) { calM = 1; calY++; } drawCal(); };
+  $("calClose").onclick = function () { $("calMask").classList.remove("show"); };
+  $("calToday").onclick = function () { if (calTarget) calTarget.value = todayISO(); $("calMask").classList.remove("show"); };
+  $("calBody").onclick = function (e) {
+    var b = e.target.closest("button[data-iso]");
+    if (!b) return;
+    if (calTarget) calTarget.value = b.getAttribute("data-iso");
+    $("calMask").classList.remove("show");
   };
-  save(); render(); toast("✅ هزینه‌ها ذخیره شد.");
-};
 
-$("dayForm").onsubmit = function (ev) {
-  ev.preventDefault();
-  var date = $("dDate").value;
-  if (!date) { toast("تاریخ را انتخاب کن."); return; }
-  var row = {
-    date: date,
-    mort: +$("dMort").value || 0,
-    feed: +$("dFeed").value || 0,
-    w: +$("dW").value || 0
+  $("btnSaveLog").onclick = function () { saveDaily(false); };
+  $("btnNormalDay").onclick = function () { saveDaily(true); };
+  $("btnSaveW").onclick = saveWeight;
+
+  $("btnAddHouse").onclick = function () {
+    var name = $("hName").value.trim();
+    if (!name) { toast("نام سالن را بنویس."); return; }
+    S.house.push({ id: uid("h"), name: name, cap: nv($("hCap")) });
+    $("hName").value = ""; $("hCap").value = "";
+    save(); renderAll(); toast("✅ سالن اضافه شد.");
   };
-  var idx = -1, i;
-  for (i = 0; i < db.days.length; i++) if (db.days[i].date === date) idx = i;
-  if (idx > -1) { db.days[idx] = row; toast("این تاریخ بود، به‌روز شد."); }
-  else { db.days.push(row); toast("✅ ثبت شد."); }
-  save(); render();
-  $("dMort").value = 0; $("dFeed").value = 0; $("dW").value = "";
-};
+  $("btnAddCycle").onclick = function () {
+    var hid = $("cHouse").value;
+    if (!hid) { toast("اول یک سالن بساز."); return; }
+    var birds = nv($("cBirds")), start = $("cStart").value;
+    if (!birds) { toast("تعداد جوجه را بنویس."); return; }
+    if (!start) { toast("تاریخ جوجه‌ریزی را انتخاب کن."); return; }
+    var cid = uid("c");
+    S.cycle.push({
+      id: cid, houseId: hid, start: start, birds: birds,
+      chickPrice: nv($("cPrice")), breed: $("cBreed").value,
+      std: JSON.parse(JSON.stringify(STD)), status: "open", createdAt: todayISO()
+    });
+    VAC_TEMPLATE.forEach(function (v) {
+      S.vac.push({ id: uid("v"), cycleId: cid, name: v.name, day: v.day, date: addDays(start, v.day - 1), done: false });
+    });
+    /* فاز ۱: هشدار چک‌لیست بین دو دورهٔ قبلی همین سالن */
+    var _prevB = S.cycle.filter(function (x) { return x.houseId === hid && x.start < start; })
+      .sort(function (a, b) { return b.start < a.start ? -1 : 1; });
+    if (_prevB.length && _prevB[0].status === "closed") {
+      var _be = betweenOf(_prevB[0].id);
+      var _itemsB = _be ? _be.items : [];
+      var _undoneB = _itemsB.filter(function (x) { return !x.done; }).length;
+      if (_itemsB.length && _undoneB) setTimeout(function () { toast("🧹 چک‌لیست بین دو دورهٔ قبلی " + fa(_undoneB) + " مورد مانده — قبل از ادامه کاملش کن."); }, 500);
+    }
+    ACTIVE = cid;
+    $("cBirds").value = ""; $("cPrice").value = ""; $("cStart").value = "";
+    save(); renderAll(); toast("✅ گله ساخته شد و برنامهٔ واکسن خودکار ساخته شد.");
+  };
+  $("btnAddVac").onclick = function () {
+    if (!ACTIVE) { toast("گله‌ای انتخاب نشده."); return; }
+    if (locked()) return;
+    var name = $("vName").value.trim(), day = nv($("vDay"));
+    if (!name || !day) { toast("نام واکسن و سن را بنویس."); return; }
+    var cy = cycleOf(ACTIVE);
+    S.vac.push({ id: uid("v"), cycleId: ACTIVE, name: name, day: day, date: addDays(cy.start, day - 1), done: false });
+    $("vName").value = ""; $("vDay").value = "";
+    save(); renderAll(); toast("✅ واکسن اضافه شد.");
+  };
+  $("btnAddMed").onclick = function () {
+    if (!ACTIVE) { toast("گله‌ای انتخاب نشده."); return; }
+    if (locked()) return;
+    var name = $("mName").value.trim();
+    if (!name) { toast("نام دارو را بنویس."); return; }
+    S.med.push({ id: uid("m"), cycleId: ACTIVE, name: name, start: $("mStart").value || todayISO(), days: nv($("mDays")) });
+    $("mName").value = ""; $("mDays").value = "";
+    save(); renderAll(); toast("✅ دورهٔ دارو ثبت شد.");
+  };
+  $("btnAddFeed").onclick = function () {
+    if (!ACTIVE) { toast("گله‌ای انتخاب نشده."); return; }
+    if (locked()) return;
+    var kg = nv($("fKg")), price = nv($("fPrice"));
+    if (!kg) { toast("مقدار دان را بنویس."); return; }
+    S.feed.push({ id: uid("f"), cycleId: ACTIVE, date: $("fDate").value || todayISO(), kg: kg, price: price,
+      batch: $("fBatch").value.trim(), planKg: nv($("fPlan")) });
+    $("fKg").value = ""; $("fPrice").value = ""; $("fBatch").value = ""; $("fPlan").value = "";
+    save(); renderAll(); toast("✅ خرید دان ثبت شد.");
+  };
+  $("btnAddCost").onclick = function () {
+    if (!ACTIVE) { toast("گله‌ای انتخاب نشده."); return; }
+    if (locked()) return;
+    var t = $("kTitle").value.trim(), a = nv($("kAmount"));
+    if (!t || !a) { toast("شرح و مبلغ را بنویس."); return; }
+    S.cost.push({ id: uid("k"), cycleId: ACTIVE, date: $("kDate").value || todayISO(), title: t, amount: a });
+    $("kTitle").value = ""; $("kAmount").value = "";
+    save(); renderAll(); toast("✅ هزینه ثبت شد.");
+  };
+  $("btnAddSale").onclick = function () {
+    if (!ACTIVE) { toast("گله‌ای انتخاب نشده."); return; }
+    if (locked()) return;
+    var w = activeWithdrawal(ACTIVE);
+    if (w) { toast("🚫 دورهٔ پرهیز «" + w.name + "» تا " + faDate(w.end) + " — فروش قفل است."); return; }
+    var farmKg = nv($("sFarmKg")), buyerKg = nv($("sBuyerKg")), price = nv($("sPrice"));
+    var kg = buyerKg || farmKg;
+    if (!kg) { toast("وزن فارم یا خریدار را بنویس."); return; }
+    S.sale.push({
+      id: uid("s"), cycleId: ACTIVE, date: $("sDate").value || todayISO(),
+      kg: kg, farmKg: farmKg, buyerKg: buyerKg, price: price, ded: nv($("sDed")), paid: nv($("sPaid"))
+    });
+    $("sFarmKg").value = ""; $("sBuyerKg").value = ""; $("sPrice").value = ""; $("sDed").value = ""; $("sPaid").value = "";
+    save(); renderAll(); toast("✅ فروش ثبت شد.");
+  };
 
-$("tbody").onclick = function (ev) {
-  var b = ev.target.closest("button[data-del]");
-  if (!b) return;
-  var date = b.getAttribute("data-del");
-  if (!confirm("ثبت " + faDate(date) + " حذف شود؟")) return;
-  db.days = db.days.filter(function (d) { return d.date !== date; });
-  save(); render(); toast("حذف شد.");
-};
+  $("btnSaveWeather").onclick = function () {
+    var d = $("hwDate").value || tomorrowISO();
+    var t = nv($("hwTmax"));
+    if (!t) { toast("بیشینهٔ دمای فردا را بنویس."); return; }
+    var found = weatherOn(d);
+    if (found) { found.tmax = t; found.source = "manual"; }
+    else S.weather.push({ date: d, tmax: t, source: "manual" });
+    $("hwTmax").value = "";
+    save(); renderAll(); toast("✅ پیش‌بینی دما ثبت شد.");
+  };
+  $("btnSaveGen").onclick = function () {
+    S.gen.push({ date: $("gDate").value || todayISO(), tested: !!$("gTested").checked, fuelPct: nv($("gFuel")), hours: nv($("gHours")), outage: !!$("gOutage").checked });
+    $("gFuel").value = ""; $("gHours").value = ""; $("gTested").checked = false; $("gOutage").checked = false;
+    save(); renderAll(); toast("✅ چک‌لیست ژنراتور ثبت شد.");
+  };
+  $("btnSaveBio").onclick = function () {
+    var d = $("bDate").value || todayISO();
+    var rec = null, i;
+    for (i = 0; i < arr("biosec").length; i++) if (arr("biosec")[i].date === d) rec = arr("biosec")[i];
+    if (!rec) { rec = { date: d }; S.biosec.push(rec); }
+    rec.visitors = nv($("bVis")); rec.vehicles = nv($("bVeh"));
+    rec.carcassBurned = !!$("bCarcass").checked; rec.boots = !!$("bBoots").checked; rec.disinfect = !!$("bDisin").checked;
+    save(); renderAll(); toast("✅ امنیت زیستی ثبت شد.");
+  };
+  $("btnSaveW1").onclick = function () {
+    if (!ACTIVE) { toast("اول یک گله بساز."); return; }
+    if (locked()) return;
+    var cy1 = cycleOf(ACTIVE);
+    cy1.chickSupplier = $("w1Supplier").value.trim();
+    cy1.arrivalWeight = nv($("w1Arr"));
+    cy1.cartonDead = nv($("w1Carton"));
+    cy1.day7Weight = nv($("w1D7"));
+    save(); renderAll(); toast("✅ کارنامهٔ هفتهٔ اول ثبت شد.");
+  };
+  $("btnAddNec").onclick = function () {
+    if (!ACTIVE) { toast("اول یک گله بساز."); return; }
+    S.necropsy.push({ id: uid("n"), cycleId: ACTIVE, date: $("nDate").value || todayISO(),
+      lab: $("nLab").value.trim(), result: $("nResult").value.trim(), titer: $("nTiter").value.trim(), advice: $("nAdvice").value.trim() });
+    $("nLab").value = ""; $("nResult").value = ""; $("nTiter").value = ""; $("nAdvice").value = "";
+    save(); renderAll(); toast("✅ نمونه ثبت شد.");
+  };
+  $("btnPrintNec").onclick = function () { window.print(); };
+  $("btnCloseCycle").onclick = function () {
+    if (!ACTIVE) { toast("گله‌ای انتخاب نشده."); return; }
+    var cyC = cycleOf(ACTIVE);
+    if (cyC.status === "closed") { toast("این دوره قبلاً بسته شده."); return; }
+    if (!confirm("دوره بسته شود؟ بعد از آن چک‌لیست بین دو دوره فعال می‌شود.")) return;
+    cyC.status = "closed"; cyC.closedAt = todayISO();
+    if (!betweenOf(ACTIVE)) {
+      S.between.push({ cycleId: ACTIVE, items: [
+        { k: "تخلیهٔ بستر", who: "", date: "", done: false },
+        { k: "شست‌وشوی سالن", who: "", date: "", done: false },
+        { k: "ضدعفونی", who: "", date: "", done: false },
+        { k: "استراحت سالن (حداقل ۷ روز)", who: "", date: "", done: false }
+      ] });
+    }
+    save(); renderAll(); toast("✅ دوره بسته شد — چک‌لیست بین دو دوره فعال شد.");
+  };
+  $("btnAddBet").onclick = function () {
+    if (!ACTIVE || cycleOf(ACTIVE).status !== "closed") { toast("اول دوره را ببند."); return; }
+    var k = prompt("نام کار را بنویس:");
+    if (!k || !String(k).trim()) return;
+    var beA = betweenOf(ACTIVE);
+    if (!beA) { beA = { cycleId: ACTIVE, items: [] }; S.between.push(beA); }
+    beA.items.push({ k: String(k).trim(), who: "", date: "", done: false });
+    save(); renderAll();
+  };
+  document.body.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var a = t.getAttribute("data-toggle-bet");
+    if (a != null) {
+      var ix = +a, be = betweenOf(ACTIVE);
+      if (!be || !be.items[ix]) return;
+      be.items[ix].done = !!t.checked;
+      be.items[ix].date = be.items[ix].done ? todayISO() : "";
+      save(); renderAll();
+      return;
+    }
+    var w = t.getAttribute("data-bet-who");
+    if (w != null) {
+      var be2 = betweenOf(ACTIVE);
+      if (be2 && be2.items[+w]) { be2.items[+w].who = t.value; save(); }
+    }
+  });
+  document.body.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    var a;
+    if ((a = b.getAttribute("data-del-log"))) { if (locked()) return; S.log = S.log.filter(function (x) { return x.id !== a; }); save(); renderAll(); toast("حذف شد."); }
+    else if ((a = b.getAttribute("data-del-house"))) {
+      if (locked()) return;
+      if (!confirm("سالن و همهٔ گله‌هایش حذف شود؟")) return;
+      var cids = S.cycle.filter(function (c) { return c.houseId === a; }).map(function (c) { return c.id; });
+      S.house = S.house.filter(function (h) { return h.id !== a; });
+      S.cycle = S.cycle.filter(function (c) { return c.houseId !== a; });
+      S.log = S.log.filter(function (l) { return cids.indexOf(l.cycleId) < 0; });
+      S.vac = S.vac.filter(function (v) { return cids.indexOf(v.cycleId) < 0; });
+      S.med = S.med.filter(function (m) { return cids.indexOf(m.cycleId) < 0; });
+      S.feed = S.feed.filter(function (f) { return cids.indexOf(f.cycleId) < 0; });
+      S.cost = S.cost.filter(function (k) { return cids.indexOf(k.cycleId) < 0; });
+      S.sale = S.sale.filter(function (s) { return cids.indexOf(s.cycleId) < 0; });
+      ACTIVE = null; save(); renderAll(); toast("سالن حذف شد.");
+    }
+    else if ((a = b.getAttribute("data-toggle-vac"))) {
+      if (locked()) return;
+      S.vac.forEach(function (v) { if (v.id === a) v.done = !v.done; });
+      save(); renderAll();
+    }
+    else if ((a = b.getAttribute("data-del-med"))) { if (locked()) return; S.med = S.med.filter(function (x) { return x.id !== a; }); save(); renderAll(); }
+    else if ((a = b.getAttribute("data-del-nec"))) { S.necropsy = S.necropsy.filter(function (x) { return x.id !== a; }); save(); renderAll(); }
+    else if ((a = b.getAttribute("data-del-feed"))) { if (locked()) return; S.feed = S.feed.filter(function (x) { return x.id !== a; }); save(); renderAll(); }
+    else if ((a = b.getAttribute("data-del-cost"))) { if (locked()) return; S.cost = S.cost.filter(function (x) { return x.id !== a; }); save(); renderAll(); }
+    else if ((a = b.getAttribute("data-del-sale"))) { if (locked()) return; S.sale = S.sale.filter(function (x) { return x.id !== a; }); save(); renderAll(); }
+    else if ((a = b.getAttribute("data-del-late"))) { if (locked()) return; S.lateCost = S.lateCost.filter(function (x) { return x.id !== a; }); save(); renderAll(); }
+    else if ((a = b.getAttribute("data-del-shared"))) { S.sharedCost = S.sharedCost.filter(function (x) { return x.id !== a; }); save(); renderAll(); }
+    else if ((a = b.getAttribute("data-del-formula"))) { S.feedFormula = S.feedFormula.filter(function (x) { return x.id !== a; }); save(); renderAll(); }
+  });
 
+  $("btnBestDay").onclick = function () {
+    if (!ACTIVE) { toast("گله‌ای انتخاب نشده."); return; }
+    var mk = nv($("bdMarket"));
+    if (!mk) { toast("قیمت بازار را بنویس."); return; }
+    S.settings.marketPrice = mk;
+    save(); renderAll();
+    var nk = nextKgCost(calc(ACTIVE));
+    toast(nk ? (mk >= nk
+      ? "✅ بفروش — بازار " + fa(mk) + " بالاتر از هزینهٔ کیلوی بعدی (" + fa(nk) + ") است."
+      : "⏳ نگه‌دار — هزینهٔ کیلوی بعدی (" + fa(nk) + ") از بازار بیشتر است.")
+      : "دادهٔ کافی برای محاسبه نیست — وزن‌کشی و خرید دان لازم است.");
+  };
+  $("btnAddLate").onclick = function () {
+    if (!ACTIVE) { toast("گله‌ای انتخاب نشده."); return; }
+    if (locked()) return;
+    var cyL2 = cycleOf(ACTIVE);
+    if (cyL2.status !== "closed") { toast("اول دوره را ببند، بعد قبض‌ها را ثبت کن."); return; }
+    var t = $("lcTitle").value.trim(), a2 = nv($("lcAmount"));
+    if (!t || !a2) { toast("شرح و مبلغ را بنویس."); return; }
+    S.lateCost.push({ id: uid("lc"), cycleId: ACTIVE, date: todayISO(), title: t, amount: a2, open: true });
+    $("lcTitle").value = ""; $("lcAmount").value = "";
+    save(); renderAll(); toast("✅ هزینهٔ دیررس ثبت شد.");
+  };
+  $("btnLockCycle").onclick = function () {
+    if (!ACTIVE) { toast("گله‌ای انتخاب نشده."); return; }
+    var cyL3 = cycleOf(ACTIVE);
+    if (cyL3.locked) { toast("قبلاً قفل شده."); return; }
+    if (cyL3.status !== "closed") { toast("اول دوره را ببند (تب گله ← بستن دوره)."); return; }
+    if (!confirm("حساب دوره قفل شود؟ بعد از آن هیچ ویرایشی ممکن نیست.")) return;
+    cyL3.locked = true;
+    S.lateCost.forEach(function (k) { if (k.cycleId === ACTIVE) k.open = false; });
+    save(); renderAll(); toast("🔒 حساب دوره قفل شد.");
+  };
+  $("btnAddShared").onclick = function () {
+    var title = $("scTitle").value.trim(), amount = nv($("scAmount"));
+    if (!title || !amount) { toast("عنوان و مبلغ را بنویس."); return; }
+    var ids = [];
+    document.querySelectorAll(".scCycle:checked").forEach(function (x) { ids.push(x.value); });
+    if (!ids.length) { toast("حداقل یک گله را انتخاب کن."); return; }
+    S.sharedCost.push({ id: uid("sc"), title: title, amount: amount, cycleIds: ids, basis: "bird-days" });
+    $("scTitle").value = ""; $("scAmount").value = "";
+    save(); renderAll(); toast("✅ ثبت شد — سهم هر گله حساب شد.");
+  };
+  $("btnSaveMat").onclick = function () {
+    S.settings.mat = { "ذرت": nv($("mpCorn")), "سویا": nv($("mpSoy")), "گندم": nv($("mpWheat")), "کنسانتره": nv($("mpConc")), "سایر": nv($("mpOther")) };
+    save(); renderAll(); toast("✅ قیمت نهاده ذخیره شد.");
+  };
+  $("btnAddFormula").onclick = function () {
+    var parts = [
+      { mat: "ذرت", pct: nv($("fmCorn")) }, { mat: "سویا", pct: nv($("fmSoy")) },
+      { mat: "گندم", pct: nv($("fmWheat")) }, { mat: "کنسانتره", pct: nv($("fmConc")) },
+      { mat: "سایر", pct: nv($("fmOther")) }
+    ].filter(function (p) { return p.pct > 0; });
+    var sumPct = parts.reduce(function (x, y) { return x + y.pct; }, 0);
+    if (!parts.length) { toast("درصد نهاده‌ها را بنویس."); return; }
+    if (Math.abs(sumPct - 100) > 0.5) { toast("جمع درصدها باید ۱۰۰ شود — الان " + fa(sumPct) + "٪ است."); return; }
+    S.feedFormula.push({ id: uid("fp"), stage: $("fmStage").value.trim(), parts: parts, planKg: nv($("fmPlan")) });
+    $("fmStage").value = "";
+    save(); renderAll(); toast("✅ فرمول ثبت شد.");
+  };
+  $("btnSaveSet").onclick = function () {
+    S.settings.mortTh = nv($("setMort")) || 0.2;
+    S.settings.feedPrice = nv($("setFeedPrice"));
+    S.waterRule = { ratioMin: nv($("setWRmin")) || 1.6, ratioMax: nv($("setWRmax")) || 2.2, dropPct: nv($("setWRdrop")) || 15 };
+    save(); renderAll(); toast("✅ ذخیره شد.");
+  };
+  $("btnBackup").onclick = function () {
+    S.meta.lastBackup = todayISO();
+    save();
+    download(JSON.stringify(S, null, 2), "teyebat-backup-" + todayISO() + ".json", "application/json");
+    renderMore();
+  };
+  $("btnCsvAll").onclick = function () {
+    var csv = "\uFEFFتاریخ,گله,سن,تلفات,حذف,علت,دان,آب,وزن,یادداشت\n";
+    S.log.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).forEach(function (l) {
+      var cy = cycleOf(l.cycleId);
+      csv += [l.date, cy ? houseName(cy.houseId) : "", cy ? diffDays(cy.start, l.date) : "", l.mort, l.cull, l.cause || "", l.feed, l.water, l.w || "", (l.note || "").replace(/,/g, " ")].join(",") + "\n";
+    });
+    download(csv, "teyebat-logs-" + todayISO() + ".csv", "text/csv");
+  };
+  $("btnCsvCycle").onclick = function () {
+    if (!ACTIVE) { toast("گله‌ای انتخاب نشده."); return; }
+    var cy = cycleOf(ACTIVE);
+    var csv = "\uFEFFتاریخ,سن,تلفات,حذف,علت,دان,آب,وزن\n";
+    logsOf(ACTIVE).forEach(function (l) {
+      csv += [l.date, diffDays(cy.start, l.date), l.mort, l.cull, l.cause || "", l.feed, l.water, l.w || ""].join(",") + "\n";
+    });
+    download(csv, "teyebat-cycle-" + cy.start + ".csv", "text/csv");
+  };
+  $("impFile").onchange = function (ev) {
+    var f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var o = JSON.parse(String(r.result));
+        if (!o || !Array.isArray(o.cycle)) throw new Error("bad");
+        if (!confirm("اطلاعات فعلی با فایل پشتیبان جایگزین شود؟")) return;
+        S = o; if (!S.v) S.v = 3;
+        ["house", "cycle", "log", "vac", "med", "feed", "cost", "sale",
+         "farm", "weather", "gen", "necropsy", "biosec", "between",
+         "feedFormula", "feedBatch", "batchUse", "lateCost", "sharedCost", "permit",
+         "syncQueue", "audit"].forEach(function (k) { if (!Array.isArray(S[k])) S[k] = []; });
+        if (!S.settings) S.settings = { mortTh: 0.2, feedPrice: 0 };
+        if (!S.waterRule) S.waterRule = { ratioMin: 1.6, ratioMax: 2.2, dropPct: 15 };
+        ACTIVE = S.cycle.length ? cyclesSorted()[0].id : null;
+        save(); renderAll(); toast("✅ بازگردانی شد.");
+      } catch (e) { toast("فایل معتبر نیست."); }
+    };
+    r.readAsText(f);
+    ev.target.value = "";
+  };
+  $("btnWipe").onclick = function () {
+    if (!confirm("همهٔ سالن‌ها، گله‌ها و ثبت‌ها پاک شود؟")) return;
+    if (!confirm("مطمئنی؟ اول پشتیبان بگیر!")) return;
+    S = blank(); ACTIVE = null; save(); renderAll(); toast("پاک شد.");
+  };
+}
 function download(text, name, type) {
   try {
     var blob = new Blob([text], { type: (type || "text/plain") + ";charset=utf-8" });
     var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
+    a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
     toast("دانلود شد: " + name);
-  } catch (e) { toast("دانلود نشد. از دکمهٔ پشتیبان استفاده کن."); }
+  } catch (e) { toast("دانلود نشد."); }
 }
 
-$("expJson").onclick = function () {
-  db.meta = db.meta || {};
-  db.meta.lastBackup = todayISO();
-  save();
-  download(JSON.stringify(db, null, 2), "teyebat-backup-" + todayISO() + ".json", "application/json");
-  render();
-};
-$("expCsv").onclick = function () {
-  var rows = db.days.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-  var csv = "\uFEFF" + "تاریخ,سن,تلفات,دان(کیلو),وزن(گرم)\n";
-  rows.forEach(function (d) {
-    var age = db.farm.start ? diffDays(db.farm.start, d.date) : "";
-    csv += [d.date, age, d.mort, d.feed, d.w || ""].join(",") + "\n";
-  });
-  download(csv, "teyebat-" + todayISO() + ".csv", "text/csv");
-};
-$("impJson").onchange = function (ev) {
-  var f = ev.target.files && ev.target.files[0];
-  if (!f) return;
-  var r = new FileReader();
-  r.onload = function () {
-    try {
-      var o = JSON.parse(String(r.result));
-      if (!o || !o.farm || !Array.isArray(o.days)) throw new Error("bad");
-      if (!confirm("اطلاعات فعلی با فایل پشتیبان جایگزین شود؟")) return;
-      db = { farm: o.farm, cost: o.cost || { chick: 0, feed: 0, other: 0 }, days: o.days, meta: o.meta || {} };
-      save(); init(true); render(); toast("✅ بازگردانی شد.");
-    } catch (e) { toast("فایل معتبر نیست."); }
-  };
-  r.readAsText(f);
-  ev.target.value = "";
-};
-$("wipe").onclick = function () {
-  if (!confirm("همه اطلاعات پاک شود؟ این کار برگشت ندارد.")) return;
-  if (!confirm("مطمئنی؟ اول پشتیبان بگیر!")) return;
-  db = { farm: { name: "", birds: 0, start: "" }, cost: { chick: 0, feed: 0, other: 0 }, days: [], meta: {} };
-  save(); init(true); render(); toast("پاک شد.");
-};
-
-/* ---------- شروع ---------- */
-function init(force) {
-  if (force || !$("fName").value) $("fName").value = db.farm.name || "";
-  if (force || !$("fBirds").value) $("fBirds").value = db.farm.birds || "";
-  if (force || !$("fStart").value) $("fStart").value = db.farm.start || "";
-  if (force || !$("dDate").value) $("dDate").value = todayISO();
-  if (force) {
-    $("cChick").value = (db.cost && db.cost.chick) || "";
-    $("cFeed").value = (db.cost && db.cost.feed) || "";
-    $("cOther").value = (db.cost && db.cost.other) || "";
-  }
-  try {
-    $("today").textContent = new Date().toLocaleDateString("fa-IR",
-      { weekday: "long", year: "numeric", month: "long", day: "numeric" });
-  } catch (e) { $("today").textContent = todayISO(); }
-}
-
-var CAN_STORE = (function () {
-  try {
-    localStorage.setItem("teyebat-test", "1");
-    localStorage.removeItem("teyebat-test");
-    return true;
-  } catch (e) { return false; }
-})();
-if (!CAN_STORE) {
-  var sw = $("storeWarn");
-  if (sw) sw.style.display = "block";
-}
-
+/* ---------------- شروع ---------------- */
 load();
-init(true);
-render();
+if (DID_MIGRATE) save();
+ACTIVE = S.cycle.length ? cyclesSorted()[0].id : null;
 
-/* ثبت سرویس‌ورکر برای کار آفلاین */
+function initDates() {
+  ["lDate", "wDate", "fDate", "kDate", "sDate"].forEach(function (id) {
+    var el = $(id); if (el && !el.value) el.value = todayISO();
+  });
+  var y = $("cStart"); if (y && !y.value) y.value = todayISO();
+  var m = $("mStart"); if (m && !m.value) m.value = todayISO();
+  var h = $("hwDate"); if (h && !h.value) h.value = tomorrowISO();
+}
+bind();
+initDates();
+renderAll();
+
+if (!canStore()) {
+  var w = document.createElement("div");
+  w.style.cssText = "background:#fffbeb;color:#92400e;padding:9px 12px;font-size:12.5px;text-align:center;border-bottom:1px solid #fcd34d";
+  w.textContent = "⚠️ این مرورگر اجازهٔ ذخیره نمی‌دهد — داده‌ها با بستن صفحه پاک می‌شوند.";
+  document.body.insertBefore(w, document.body.firstChild);
+}
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () { /* در پیش‌نمایش محلی کار نمی‌کند */ });
+    navigator.serviceWorker.register("sw.js").catch(function () {});
   });
 }
+
+/* قلاب تست */
+window.__T = {
+  toJ: toJ, fromJ: fromJ, addDays: addDays, diffDays: diffDays,
+  calc: calc, alertsOf: alertsOf, jMonthLen: jMonthLen, S: function () { return S; },
+  setS: function (x) { S = x; }, setActive: function (x) { ACTIVE = x; }, renderAll: renderAll,
+  arr: arr, heatThreshold: heatThreshold, supplierTable: supplierTable, biosecPct: biosecPct,
+  necropsiesOf: necropsiesOf, betweenOf: betweenOf, betweenProgress: betweenProgress,
+  tomorrowISO: tomorrowISO, weatherOn: weatherOn, lastGenTest: lastGenTest, activeWithdrawal: activeWithdrawal,
+  nextKgCost: nextKgCost, scaleDiff: scaleDiff, batchReport: batchReport, sharedShares: sharedShares,
+  birdDays: birdDays, formulaCost: formulaCost, matPrices: matPrices, avgBuyPrice: avgBuyPrice,
+  sharedAlloc: sharedAlloc, locked: locked, cycleOf: cycleOf
+};
+
 </script>
 </body>
 </html>
