@@ -1,5 +1,5 @@
 /* طیبات — سرویس‌ورکر: فایل‌ها را ذخیره می‌کند تا برنامه بدون اینترنت هم باز شود */
-var CACHE = "teyebat-v1";
+var CACHE = "teyebat-v2";
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
